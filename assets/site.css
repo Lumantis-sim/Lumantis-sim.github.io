@@ -843,6 +843,23 @@ strong { font-weight: 620; }
 @media (min-width: 641px) and (max-width: 1100px) {
     #prestations .autres-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.navigation a.langue { color: var(--encre); font-weight: 620; }
+.langue-mobile { display: none; }
+@media (max-width: 900px) {
+    .langue-mobile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 44px;
+        margin-left: auto;
+        margin-right: -8px;
+        color: var(--encre);
+        font-weight: 620;
+        font-size: 0.95rem;
+        text-decoration: none;
+    }
+}
 
 /* --- Pages de prestation ------------------------------------------------------ */
 .fil { margin: 0 0 20px; color: var(--discret); font-size: 0.92rem; }

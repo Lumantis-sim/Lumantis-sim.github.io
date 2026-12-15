@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenFOAM CFD studies: airflow and heat transfer | Lumantis</title>
+<meta name="description" content="Independent CFD engineer near Paris: airflow and heat transfer studies in OpenFOAM, from meshing to report, with quantified numerical uncertainty.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Raoutsi Gueddoura">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/">
+<meta property="og:title" content="OpenFOAM CFD studies: airflow and heat transfer | Lumantis">
+<meta property="og:description" content="Independent CFD engineer near Paris: airflow and heat transfer studies in OpenFOAM, from meshing to report, with quantified numerical uncertainty.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/hero/coupe_ete.webp" as="image">
+
+<style>
+/* ==========================================================================
+   Polices : Archivo (licence OFL), hébergée avec le site, aucun appel externe.
+   Un seul fichier variable : graisse 100–900, largeur 62–125 %.
+   ========================================================================== */
+@font-face {
+    font-family: "Archivo";
+    src: url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations"),
+         url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================================
+   1. Repères
+   Couleurs tirées du logo : bleu nuit du mot, froid/chaud du triangle,
+   réservés aux températures.
+   ========================================================================== */
+:root {
+    color-scheme: light;
+    --papier: #f4f6f8;
+    --plaque: #ffffff;
+    --encre: #13213a;
+    --nuit: #16325c;
+    --nuit-fonce: #0f2747;
+    --doux: #4e5f74;
+    --discret: #5d6d81;
+    --filet: #d5dde6;
+    --filet-fort: #b8c4d1;
+    --froid: #2c6aa3;
+    --chaud: #b9412a;
+    --conforme: #1d6b52;
+    --soufflage: #0b6e4f;
+    --focus: #1b7a99;
+
+    --largeur: 1180px;
+    --marge: clamp(16px, 4vw, 40px);
+    --rayon: 8px;
+    --police: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--encre);
+    font-family: var(--police);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    font-stretch: 100%;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--encre);
+    font-family: var(--police);
+    text-wrap: balance;
+}
+h1 {
+    font-size: clamp(2.45rem, 6.2vw, 4.7rem);
+    font-stretch: 70%;
+    font-weight: 640;
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+}
+h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    font-stretch: 72%;
+    font-weight: 630;
+    line-height: 1.04;
+    letter-spacing: -0.008em;
+}
+h3 {
+    font-size: 1.2rem;
+    font-stretch: 86%;
+    font-weight: 620;
+    line-height: 1.25;
+}
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--nuit); text-underline-offset: 3px; }
+strong { font-weight: 620; }
+
+::selection { background: rgba(44, 106, 163, 0.22); }
+
+:where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.conteneur {
+    max-width: var(--largeur);
+    margin-inline: auto;
+    padding-inline: var(--marge);
+}
+
+.invisible {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.lien-evitement {
+    position: absolute;
+    left: 16px; top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--nuit);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.lien-evitement:focus { top: 12px; }
+
+/* --- Boutons -------------------------------------------------------------- */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--nuit);
+    border-radius: 6px;
+    background: var(--nuit);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    font-stretch: 92%;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.bouton:hover { background: var(--nuit-fonce); }
+.bouton-clair { background: transparent; color: var(--nuit); }
+.bouton-clair:hover { background: rgba(22, 50, 92, 0.07); }
+
+/* ==========================================================================
+   2. En-tête
+   ========================================================================== */
+.entete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 246, 248, 0.94);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+@supports (backdrop-filter: blur(8px)) {
+    .entete { background: rgba(244, 246, 248, 0.82); backdrop-filter: saturate(140%) blur(10px); }
+}
+.entete.decollee { border-bottom-color: var(--filet); }
+.entete .conteneur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 68px;
+}
+
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.marque .icone { width: 34px; height: 34px; }
+.marque .mot { width: auto; height: 17px; }
+
+.navigation { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+.navigation a:not(.bouton) {
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--doux);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+.navigation a:not(.bouton):hover { color: var(--encre); }
+.navigation a:not(.bouton)[aria-current="true"] { color: var(--encre); border-bottom-color: var(--nuit); }
+.navigation .bouton { min-height: 38px; padding: 0 16px; font-size: 0.95rem; }
+
+.bouton-menu {
+    display: none;
+    width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--filet-fort);
+    border-radius: 6px;
+    background: var(--plaque);
+    color: var(--encre);
+    cursor: pointer;
+}
+.bouton-menu svg { width: 20px; height: 20px; }
+.bouton-menu .fermer { display: none; }
+.bouton-menu[aria-expanded="true"] .ouvrir { display: none; }
+.bouton-menu[aria-expanded="true"] .fermer { display: block; }
+
+.menu-mobile {
+    display: none;
+    border-top: 1px solid var(--filet);
+    background: var(--papier);
+}
+.menu-mobile.ouvert { display: block; }
+.menu-mobile a {
+    display: block;
+    padding: 14px var(--marge);
+    border-bottom: 1px solid var(--filet);
+    color: var(--encre);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   3. Accueil et sonde virtuelle
+   ========================================================================== */
+.accueil { padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 96px); }
+.accueil h1 { max-width: 15em; }
+.chapeau {
+    max-width: 60ch;
+    margin: 22px 0 28px;
+    color: var(--doux);
+    font-size: clamp(1.06rem, 1.5vw, 1.2rem);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.preuves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--doux);
+    font-size: 0.95rem;
+}
+.preuves li { position: relative; padding-left: 16px; }
+.preuves li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.62em;
+    width: 7px; height: 7px;
+    background: var(--nuit);
+}
+.precision { margin-top: 18px; color: var(--discret); font-size: 0.92rem; }
+
+.sonde { margin: clamp(40px, 6vw, 64px) 0 0; }
+.sonde-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin-bottom: 14px;
+}
+.sonde-titre { margin: 0; font-weight: 620; font-stretch: 88%; font-size: 1.05rem; }
+.sonde-titre span { display: block; color: var(--discret); font-weight: 400; font-stretch: 100%; font-size: 0.9rem; }
+
+.saisons {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--filet-fort);
+    border-radius: 999px;
+    background: var(--plaque);
+}
+.saisons button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--doux);
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.saisons button::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--point);
+}
+.saisons [data-saison="ete"] { --point: var(--chaud); }
+.saisons [data-saison="hiver"] { --point: var(--froid); }
+.saisons button[aria-pressed="true"] { background: var(--encre); color: #fff; }
+
+.champ-zone { position: relative; }
+.champ {
+    position: relative;
+    aspect-ratio: 2400 / 900;
+    overflow: hidden;
+    border: 1px solid var(--filet-fort);
+    border-radius: var(--rayon);
+    background: #e7ecf1;
+    cursor: crosshair;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.champ img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.champ img[hidden] { display: none; }
+
+.bouche { position: absolute; width: 6px; pointer-events: none; }
+.bouche-souf { left: 0; top: 6.67%; height: 10%; background: var(--soufflage); }
+.bouche-rep { right: 0; top: 83.33%; height: 13.33%; background: #4a5462; }
+.repere {
+    position: absolute;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--encre);
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+}
+.repere-souf { left: 12px; top: 19%; }
+.repere-rep { right: 14px; bottom: 19%; }
+
+.viseur {
+    position: absolute;
+    left: 25%; top: 30%;
+    width: 22px; height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(19, 33, 58, 0.8), 0 1px 5px rgba(19, 33, 58, 0.35);
+    pointer-events: none;
+}
+.viseur::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 4px; height: 4px;
+    margin: -2px;
+    border-radius: 50%;
+    background: var(--encre);
+}
+
+.lecture {
+    position: absolute;
+    left: 0; top: 0;
+    z-index: 2;
+    min-width: 168px;
+    padding: 10px 13px 11px;
+    border: 1px solid var(--filet);
+    border-radius: 6px;
+    background: var(--plaque);
+    box-shadow: 0 8px 24px rgba(19, 33, 58, 0.16);
+    pointer-events: none;
+}
+.lecture-t {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 650;
+    font-stretch: 78%;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.lecture-pos { display: block; margin-top: 5px; color: var(--discret); font-size: 0.8rem; line-height: 1.35; }
+.lecture-etat { display: block; margin-top: 6px; font-size: 0.82rem; font-weight: 620; }
+.etat-froid { color: var(--froid); }
+.etat-chaud { color: var(--chaud); }
+.etat-ok { color: var(--conforme); }
+
+.sonde-pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px 32px;
+    margin-top: 16px;
+}
+.echelle { position: relative; flex: 0 1 460px; min-width: 260px; padding-top: 6px; }
+.echelle-barre {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #16325c 0%, #7fb2d8 28.57%, #f4f1ea 50%, #f2b880 71.43%, #8c1c13 100%);
+}
+.echelle-plage {
+    position: absolute;
+    left: 28.57%; top: 1px;
+    width: 42.86%; height: 20px;
+    border: 1.5px solid var(--encre);
+    border-radius: 3px;
+}
+.echelle-graduations {
+    position: relative;
+    height: 22px;
+    color: var(--discret);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+.echelle-graduations span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; }
+.echelle-graduations span:first-child { transform: none; }
+.echelle-graduations span:last-child { transform: translateX(-100%); }
+.echelle-legende { margin: 2px 0 0; color: var(--discret); font-size: 0.85rem; }
+.sonde-aide { flex: 1 1 280px; max-width: 46ch; margin: 0; color: var(--doux); font-size: 0.95rem; }
+
+/* ==========================================================================
+   4. Sections
+   ========================================================================== */
+.section {
+    padding-block: clamp(64px, 9vw, 112px);
+    border-top: 1px solid var(--filet);
+}
+.section-tete { max-width: 64ch; margin-bottom: clamp(28px, 4vw, 48px); }
+.section-tete p { margin-top: 14px; color: var(--doux); }
+
+/* --- Prestations ---------------------------------------------------------- */
+.blocs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+}
+.bloc { padding-top: 18px; border-top: 2px solid var(--encre); }
+.bloc h3 { margin-bottom: 8px; }
+.bloc p { color: var(--doux); }
+.bloc ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--doux); font-size: 0.98rem; }
+.bloc li { margin-bottom: 6px; }
+.bloc li::marker { color: var(--discret); }
+
+.domaines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px clamp(20px, 2.6vw, 32px);
+    margin: clamp(40px, 5vw, 60px) 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--filet);
+}
+.domaines div { margin: 0; }
+.domaines dt { font-weight: 620; font-stretch: 88%; }
+.domaines dd { margin: 2px 0 0; color: var(--discret); font-size: 0.93rem; }
+
+/* --- Étude de cas ------------------------------------------------------------ */
+.cas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+.fiche { display: grid; gap: 18px; margin: 0; }
+.fiche div { padding-top: 14px; border-top: 1px solid var(--filet); }
+.fiche dt { margin-bottom: 4px; font-weight: 620; font-stretch: 88%; }
+.fiche dd { margin: 0; color: var(--doux); font-size: 0.98rem; }
+.resultats { margin: 0; padding: 0; list-style: none; }
+.resultats li { margin-bottom: 6px; }
+.resultats strong { color: var(--encre); font-variant-numeric: tabular-nums; }
+
+.onglets {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--filet);
+    scrollbar-width: none;
+}
+.onglets button {
+    flex: none;
+    margin-bottom: -1px;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--doux);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.onglets button:hover { color: var(--encre); }
+.onglets button[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--nuit); }
+.panneau[hidden] { display: none; }
+
+.planche { margin: 0; }
+.planche-cadre {
+    display: block;
+    padding: clamp(8px, 1.2vw, 14px);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--plaque);
+}
+.planche-cadre img { width: 100%; height: auto; }
+.planche figcaption { margin-top: 10px; color: var(--discret); font-size: 0.9rem; }
+
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.videos figure { margin: 0; }
+.videos video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    background: #0e1726;
+}
+.videos figcaption { margin-top: 8px; color: var(--discret); font-size: 0.9rem; }
+
+.cas-suite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: clamp(28px, 3.5vw, 40px);
+}
+.cas-suite p { margin: 0; max-width: 58ch; color: var(--doux); }
+
+.etiquette {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 3px 10px;
+    border: 1px solid var(--filet-fort);
+    border-radius: 4px;
+    color: var(--doux);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* --- Cas de validation -------------------------------------------------------- */
+.validation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+.tableau { margin: 0; }
+.tableau table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+    font-variant-numeric: tabular-nums;
+}
+.tableau th, .tableau td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--filet);
+    text-align: right;
+    vertical-align: top;
+}
+.tableau th:first-child, .tableau td:first-child { padding-left: 0; text-align: left; }
+.tableau thead th {
+    border-bottom: 1.5px solid var(--encre);
+    color: var(--discret);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.tableau tbody th { font-weight: 500; }
+.tableau figcaption { margin-top: 10px; color: var(--discret); font-size: 0.88rem; }
+.lecture-validation { margin-top: 22px; color: var(--doux); }
+.lecture-validation strong { color: var(--encre); }
+.figure-validation { margin: clamp(32px, 4vw, 48px) 0 0; }
+.figure-validation .planche-cadre img { width: 100%; height: auto; }
+.projet-image.libre { aspect-ratio: auto; background: var(--plaque); }
+.projet-image.libre img { height: auto; object-fit: contain; }
+
+/* --- Méthode ---------------------------------------------------------------- */
+.etapes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: etape;
+}
+.etapes li { position: relative; padding-top: 54px; }
+.etapes li::before {
+    counter-increment: etape;
+    content: counter(etape);
+    position: absolute;
+    left: 0; top: 0;
+    display: grid;
+    place-items: center;
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--encre);
+    border-radius: 50%;
+    background: var(--papier);
+    font-weight: 650;
+    font-stretch: 80%;
+}
+.etapes li::after {
+    content: "";
+    position: absolute;
+    left: 48px; right: -10px; top: 19px;
+    height: 1px;
+    background: var(--filet-fort);
+}
+.etapes li:last-child::after { display: none; }
+.etapes h3 { margin-bottom: 8px; }
+.etapes p { color: var(--doux); font-size: 0.98rem; }
+.engagement { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 620; }
+
+.formats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 32px);
+    margin-top: clamp(44px, 5.5vw, 68px);
+}
+.format {
+    padding: clamp(20px, 2.6vw, 28px);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--plaque);
+}
+.format h3 { margin-bottom: 8px; }
+.format p { color: var(--doux); }
+.format .pour { margin-top: 12px; color: var(--discret); font-size: 0.92rem; }
+
+.cadre-pro {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px clamp(20px, 2.6vw, 32px);
+    margin: clamp(28px, 3.5vw, 40px) 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--filet);
+}
+.cadre-pro div { margin: 0; }
+.cadre-pro dt { color: var(--discret); font-size: 0.88rem; }
+.cadre-pro dd { margin: 2px 0 0; font-weight: 620; font-stretch: 92%; }
+
+/* --- Travaux ---------------------------------------------------------------- */
+.projets { display: grid; gap: clamp(52px, 7vw, 88px); }
+.projet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: start;
+}
+.projet-image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: #dfe5ec;
+}
+.projet-image img { width: 100%; height: 100%; object-fit: cover; }
+.projet-image.entier { background: #fff; }
+.projet-image.entier img { object-fit: contain; }
+.vues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vues button {
+    padding: 5px 11px;
+    border: 1px solid var(--filet-fort);
+    border-radius: 999px;
+    background: var(--plaque);
+    color: var(--doux);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.vues button[aria-pressed="true"] { border-color: var(--encre); background: var(--encre); color: #fff; }
+.mots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.mots li {
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(22, 50, 92, 0.07);
+    color: var(--nuit);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.projet h3 { margin-bottom: 10px; font-size: 1.32rem; }
+.projet p { color: var(--doux); }
+.projet .cadre-travail { margin-top: 12px; color: var(--discret); font-size: 0.9rem; }
+.avertissement { max-width: 72ch; margin: clamp(44px, 5.5vw, 64px) 0 0; color: var(--discret); font-size: 0.92rem; }
+
+/* --- À propos et questions ----------------------------------------------------- */
+.apropos {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+.apropos-texte { max-width: 66ch; color: var(--doux); }
+.apropos-texte strong { color: var(--encre); }
+.faits { display: grid; gap: 16px; margin: 0; }
+.faits div { padding-top: 12px; border-top: 1px solid var(--filet); }
+.faits dt { font-weight: 620; font-stretch: 88%; }
+.faits dd { margin: 2px 0 0; color: var(--doux); font-size: 0.95rem; }
+
+.questions { max-width: 820px; }
+.questions details { border-top: 1px solid var(--filet); }
+.questions details:last-child { border-bottom: 1px solid var(--filet); }
+.questions summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after {
+    content: "+";
+    flex: none;
+    color: var(--discret);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+.questions details[open] summary::after { content: "\2212"; }
+.questions details p { margin: 0 0 18px; max-width: 68ch; color: var(--doux); }
+
+/* --- Contact ------------------------------------------------------------------ */
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+.contact-texte h2 { margin-bottom: 16px; }
+.contact-texte p { max-width: 56ch; color: var(--doux); }
+.contact-texte .actions { margin-top: 24px; }
+.coordonnees {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--plaque);
+}
+.coordonnees div { margin: 0; }
+.coordonnees dt { color: var(--discret); font-size: 0.88rem; }
+.coordonnees dd { margin: 2px 0 0; font-weight: 600; word-break: break-word; }
+.coordonnees dd a { color: var(--encre); }
+.copier {
+    margin-left: 8px;
+    padding: 3px 10px;
+    border: 1px solid var(--filet-fort);
+    border-radius: 999px;
+    background: var(--plaque);
+    color: var(--doux);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.copier.fait { border-color: var(--conforme); color: var(--conforme); }
+
+/* --- Pied de page --------------------------------------------------------------- */
+.pied {
+    padding-block: 36px 52px;
+    border-top: 1px solid var(--filet);
+    color: var(--discret);
+    font-size: 0.9rem;
+}
+.pied .conteneur { display: grid; gap: 14px; }
+.pied p { margin: 0; }
+.mentions summary { cursor: pointer; font-weight: 600; color: var(--doux); }
+.mentions-corps { max-width: 72ch; margin-top: 12px; line-height: 1.7; }
+.mentions-corps p { margin-bottom: 8px; }
+
+/* ==========================================================================
+   5. Petits écrans
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .navigation { gap: 16px; }
+    .navigation a:not(.bouton) { font-size: 0.9rem; }
+}
+@media (max-width: 1020px) {
+    .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+    .etapes li:nth-child(2)::after { display: none; }
+    .blocs, .cadre-pro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .formats { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+    .navigation { display: none; }
+    .bouton-menu { display: inline-flex; }
+    .cas, .projet, .apropos, .contact, .validation { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+    .etapes, .videos, .blocs { grid-template-columns: 1fr; }
+    .etapes li::after { display: none; }
+    .cadre-pro { grid-template-columns: 1fr; }
+    .tableau table { font-size: 0.9rem; }
+    .tableau th, .tableau td { padding: 9px 4px; }
+    .actions .bouton { flex: 1 1 100%; }
+    .repere { font-size: 0.7rem; padding: 1px 5px; }
+    .lecture {
+        position: static;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 14px;
+        margin-top: 10px;
+        min-width: 0;
+        box-shadow: none;
+    }
+    .lecture-t { grid-row: span 2; }
+    .lecture-pos { margin-top: 0; }
+    .lecture-etat { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+@media print {
+    .entete, .menu-mobile, .sonde-aide, .vues, .onglets { display: none !important; }
+    .panneau[hidden] { display: block !important; }
+    .section { padding-block: 24px; }
+}
+.autres-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.autres-services a {
+    display: block;
+    height: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--filet-fort);
+    border-radius: var(--rayon);
+    background: var(--plaque);
+    color: var(--encre);
+    font-weight: 620;
+    font-stretch: 90%;
+    text-decoration: none;
+}
+.autres-services a:hover { border-color: var(--nuit); }
+.autres-services a span {
+    display: block;
+    margin-top: 4px;
+    color: var(--discret);
+    font-size: 0.92rem;
+    font-weight: 400;
+    font-stretch: 100%;
+}
+.services-titre { margin: clamp(40px, 5vw, 56px) 0 16px; }
+.domaines dt a { color: inherit; text-decoration-color: var(--filet-fort); }
+.domaines dt a:hover { text-decoration-color: var(--nuit); }
+@media (min-width: 641px) and (max-width: 1100px) {
+    #prestations .autres-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.navigation a.langue { color: var(--encre); font-weight: 620; }
+.langue-mobile { display: none; }
+@media (max-width: 900px) {
+    .langue-mobile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        height: 44px;
+        margin-left: auto;
+        margin-right: -8px;
+        color: var(--encre);
+        font-weight: 620;
+        font-size: 0.95rem;
+        text-decoration: none;
+    }
+}
+</style>
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="#" class="marque" aria-label="Lumantis, back to top">
+            <img class="icone" src="/assets/lumantis-icone.png" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#prestations" data-section>Services</a>
+            <a href="#demonstration" data-section>Case study</a>
+            <a href="#validation" data-section>Validation</a>
+            <a href="#methode" data-section>Method</a>
+            <a href="#travaux" data-section>Research</a>
+            <a href="#apropos" data-section>About</a>
+            <a href="/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="#prestations">Services</a>
+        <a href="#demonstration">Case study</a>
+        <a href="#validation">Validation case</a>
+        <a href="#methode">Method</a>
+        <a href="#travaux">Research</a>
+        <a href="#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="accueil" aria-labelledby="titre-accueil">
+        <div class="conteneur">
+            <h1 id="titre-accueil">CFD with OpenFOAM, as extra capacity for your engineering team</h1>
+            <p class="chapeau">I am an independent engineer, trained at ISAE-ENSMA. I run your fluid flow, heat transfer and HVAC airflow simulations, from meshing to the final report, for engineering firms and manufacturers who need to absorb a workload peak, add simulation skills to their team, or have a calculation checked.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Describe your project</a>
+                <a class="bouton bouton-clair" href="#demonstration">See the case study</a>
+            </div>
+            <ul class="preuves">
+                <li>Numerical uncertainty quantified in every report</li>
+                <li>Reports in English or French</li>
+                <li>OpenFOAM: no licence costs passed on</li>
+            </ul>
+            <p class="precision">Based in Montesson, near Paris. I work across the Paris region and remotely, and I reply quickly to every request.</p>
+
+            <figure class="sonde" id="sonde">
+                <div class="sonde-tete">
+                    <p class="sonde-titre">An example: vertical section through a storage room<span>Taken from the case study below (fictitious case): 12 m long, 4.5 m high, set point 22 ± 3 °C</span></p>
+                    <div class="saisons" role="group" aria-label="Season shown">
+                        <button type="button" data-saison="ete" aria-pressed="true">Summer</button>
+                        <button type="button" data-saison="hiver" aria-pressed="false">Winter</button>
+                    </div>
+                </div>
+                <div class="champ-zone">
+                    <div class="champ" id="champ" tabindex="0" role="img"
+                         aria-label="Vertical section of the room in summer: the cold air jet supplied at high level drops towards the floor, warm air stays under the roof."
+                         aria-describedby="sonde-aide">
+                        <img data-saison="ete" src="/hero/coupe_ete.webp" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+                        <img data-saison="hiver" src="/hero/coupe_hiver.webp" alt="" width="2400" height="900" decoding="async" hidden>
+                        <span class="bouche bouche-souf" aria-hidden="true"></span>
+                        <span class="bouche bouche-rep" aria-hidden="true"></span>
+                        <span class="repere repere-souf" aria-hidden="true">supply</span>
+                        <span class="repere repere-rep" aria-hidden="true">return</span>
+                        <span class="viseur" id="viseur" aria-hidden="true"></span>
+                    </div>
+                    <div class="lecture" id="lecture" aria-hidden="true">
+                        <span class="lecture-t" id="lectureT">18 °C</span>
+                        <span class="lecture-pos" id="lecturePos">3.0 m from the supply, 3.1 m above the floor</span>
+                        <span class="lecture-etat etat-froid" id="lectureEtat">too cold</span>
+                    </div>
+                </div>
+                <figcaption class="sonde-pied">
+                    <div class="echelle" aria-hidden="true">
+                        <div class="echelle-barre"></div>
+                        <div class="echelle-plage"></div>
+                        <div class="echelle-graduations">
+                            <span style="left:0">15</span>
+                            <span style="left:28.57%">19</span>
+                            <span style="left:50%">22</span>
+                            <span style="left:71.43%">25</span>
+                            <span style="left:100%">29 °C</span>
+                        </div>
+                        <p class="echelle-legende">Outlined: set-point range, 19 to 25 °C</p>
+                    </div>
+                    <p class="sonde-aide" id="sonde-aide">Every point in the room has a temperature. Hover over the section, or tap it, to read it like a probe. With the keyboard, move the probe with the arrow keys.</p>
+                </figcaption>
+                <p class="invisible" aria-live="polite" id="sondeAnnonce"></p>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section" id="prestations" aria-labelledby="titre-prestations">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-prestations">What I take on</h2>
+                <p>Four blocks, from the easiest to delegate to the most independent view. Most collaborations start with the first one.</p>
+            </div>
+            <div class="blocs">
+                <article class="bloc">
+                    <h3>Preparation and meshing</h3>
+                    <p>The long part of the job, the part that does not need your domain expertise.</p>
+                    <ul>
+                        <li>Geometry clean-up and simplification</li>
+                        <li>Meshing with snappyHexMesh, cfMesh, blockMesh</li>
+                        <li>Mesh sensitivity study</li>
+                        <li>Case setup and boundary conditions</li>
+                    </ul>
+                </article>
+                <article class="bloc">
+                    <h3>Simulation and post-processing</h3>
+                    <p>The full OpenFOAM workflow, from launch to report.</p>
+                    <ul>
+                        <li>Steady and transient simulations, run in parallel on compute servers</li>
+                        <li>Convergence monitoring, mass and energy balances</li>
+                        <li>Contour maps, sections, virtual probes, videos</li>
+                        <li>Technical report readable by non-specialists</li>
+                    </ul>
+                </article>
+                <article class="bloc">
+                    <h3>Automation and development</h3>
+                    <p>Time savings you reuse on every following project.</p>
+                    <ul>
+                        <li>Python post-processing pipelines</li>
+                        <li>Automatic generation of figures and reports</li>
+                        <li>OpenFOAM solvers and utilities in C++</li>
+                        <li>Run scripts and parallel computing on Linux</li>
+                    </ul>
+                </article>
+                <article class="bloc">
+                    <h3>Review and verification</h3>
+                    <p>An independent look at an existing calculation, yours or a contractor's.</p>
+                    <ul>
+                        <li>Case setup and boundary conditions</li>
+                        <li>Convergence, mass and energy balances</li>
+                        <li>Mesh sensitivity, numerical uncertainty</li>
+                        <li>Written opinion: what the calculation allows you to conclude, and what it does not</li>
+                    </ul>
+                </article>
+            </div>
+            <dl class="domaines">
+                <div>
+                    <dt>Compressible flows</dt>
+                    <dd>Shock waves, expansions, gas mixtures</dd>
+                </div>
+                <div>
+                    <dt>Free surface and hydraulics</dt>
+                    <dd>Waves, droplets, obstacle wakes</dd>
+                </div>
+                <div>
+                    <dt><a href="/en/thermal-cooling-simulation/">Heat transfer and combustion</a></dt>
+                    <dd>Convection, cooling, heat exchangers, flames</dd>
+                </div>
+                <div>
+                    <dt><a href="/en/warehouse-airflow-study/">Room and building airflow</a></dt>
+                    <dd>Ventilation, warehouses, cleanrooms, stratification</dd>
+                </div>
+                <div>
+                    <dt><a href="/en/grille-diffuser-characterisation/">Air distribution products</a></dt>
+                    <dd>Grilles, diffusers, dampers: pressure loss, K coefficient, jets</dd>
+                </div>
+            </dl>
+            <h3 class="services-titre">Each service in detail</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="demonstration" aria-labelledby="titre-demo">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-demo">Case study: a storage room, summer and winter</h2>
+                <p>To show what a study delivers, I carried out a case from start to finish, as I would for a client: a storage room where the air must stay between 19 and 25&nbsp;°C. The dimensions and conditions are illustrative; the approach, the checks and the report are those of a real study. Figures and videos are labelled in French.</p>
+                <span class="etiquette">Fictitious case, illustrative data</span>
+            </div>
+            <div class="cas">
+                <dl class="fiche">
+                    <div>
+                        <dt>Context</dt>
+                        <dd>Room of 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4.5&nbsp;m, two rows of racks on three levels, high-level supply, low-level return, 5&nbsp;air changes per hour. Set point: 22&nbsp;±&nbsp;3&nbsp;°C where the air meets the products.</dd>
+                    </div>
+                    <div>
+                        <dt>Questions</dt>
+                        <dd>Does the air around the racks stay within range, in summer and in winter? Where should the temperature mapping probes go? How long does it take to get back within range after the air handling unit stops?</dd>
+                    </div>
+                    <div>
+                        <dt>Method</dt>
+                        <dd>OpenFOAM, transient buoyant flow, 63,360 cells, wall and supply conditions specific to each season. Stability of 18 virtual probes checked, energy balance closed to within 0.8%.</dd>
+                    </div>
+                    <div>
+                        <dt>Results</dt>
+                        <dd>
+                            <ul class="resultats">
+                                <li>Summer: <strong>all the air</strong> around the racks stays within range; heat builds up under the roof.</li>
+                                <li>Winter: <strong>10%</strong> of the air around the racks is out of range, with a <strong>7&nbsp;°C</strong> difference between floor and ceiling.</li>
+                                <li>The return air stays at <strong>21.9&nbsp;°C</strong>, so a controller based on the return air cannot see this gap.</li>
+                                <li>After a restart, <strong>90 to 100%</strong> of the air around the racks is back within range in 15&nbsp;min.</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>What the study delivers</dt>
+                        <dd>The two probe locations to watch first during temperature mapping, and options to test before any works: blowing the warm winter air downwards, limiting heat gain through the roof in summer.</dd>
+                    </div>
+                    <div>
+                        <dt>Deliverable</dt>
+                        <dd>A 9-page report, two videos and a debrief meeting.</dd>
+                    </div>
+                </dl>
+
+                <div class="cas-visuel">
+                    <div class="onglets" role="tablist" aria-label="Case study results">
+                        <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Winter</button>
+                        <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Summer</button>
+                        <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Out-of-range zones</button>
+                        <button type="button" role="tab" id="onglet-redemarrage" aria-controls="panneau-redemarrage" aria-selected="false" tabindex="-1">Restart</button>
+                        <button type="button" role="tab" id="onglet-local" aria-controls="panneau-local" aria-selected="false" tabindex="-1">The room</button>
+                        <button type="button" role="tab" id="onglet-videos" aria-controls="panneau-videos" aria-selected="false" tabindex="-1">Videos</button>
+                    </div>
+
+                    <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/cartes_hiver.webp" alt="Winter temperature maps: three horizontal planes and a vertical section, warm air stays under the roof" width="1400" height="1183" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>Air temperature at 0.5&nbsp;m, 1.8&nbsp;m and 3.4&nbsp;m, and a section through the central aisle. The warm air supplied at high level stays under the roof: the bottom of the racks is cool, the top too warm.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/cartes_ete.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/cartes_ete.webp" alt="Summer temperature maps: three horizontal planes and a vertical section with the cold air jet" width="1400" height="1183" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>The cooled air jet drops towards the return; the heat from the roof stays above the racks, which remain within range.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/zones_hors_plage.webp" alt="Zones too cold and too warm at the three rack heights, in summer and winter" width="1400" height="779" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>Zones outside the 19–25&nbsp;°C range at the three rack heights. They show where to put probes during temperature mapping.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/redemarrage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/redemarrage.webp" alt="After the air handling unit stops: share of air around the racks within range over time, and room sections at 2, 5, 15 and 60 minutes in summer and winter" width="1400" height="1181" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>Restart after the air handling unit stops: top, the share of air around the racks within range; bottom, the room section at 2, 5, 15 and 60&nbsp;min. Steady state is reached within 23&nbsp;min at most.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/local.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/local.webp" alt="The room studied: 12 m by 8 m and 4.5 m high, high-level supply on one wall, low-level return on the opposite wall, two rows of racks" width="1133" height="459" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>High-level supply on one side, low-level return on the other, two rows of racks either side of the central aisle.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-videos" aria-labelledby="onglet-videos" tabindex="0" hidden>
+                        <div class="videos">
+                            <figure>
+                                <video controls preload="none" playsinline poster="/demo/video_temperature_demo.webp">
+                                    <source src="/demo/video_temperature_demo.mp4" type="video/mp4">
+                                    Your browser cannot play this video.
+                                </video>
+                                <figcaption>Steady state: a plane rises from floor to ceiling, then a section sweeps through the room.</figcaption>
+                            </figure>
+                            <figure>
+                                <video controls preload="none" playsinline poster="/demo/video_redemarrage.webp">
+                                    <source src="/demo/video_redemarrage.mp4" type="video/mp4">
+                                    Your browser cannot play this video.
+                                </video>
+                                <figcaption>Air handling restart: the first hour, condensed into a few tens of seconds.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cas-suite">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Case%20study%20report&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20receive%20the%20full%20report%20of%20the%20case%20study%20%28storage%20room%29.%0D%0A%0D%0ACompany%3A%0D%0APosition%3A%0D%0A">Request the full report</a>
+                <p>Assumptions, results per season, restart and quality checks: the report (in French) is sent to you by e-mail.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="validation" aria-labelledby="titre-validation">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-validation">Validation case: natural convection in a cavity</h2>
+                <p>A calculation is only worth something if you know how wrong it might be. I reproduced a published reference experiment to show how I separate what comes from the mesh from what comes from the physical model. Figures are labelled in French.</p>
+            </div>
+            <div class="validation">
+                <dl class="fiche">
+                    <div>
+                        <dt>Case</dt>
+                        <dd>Square cavity of 0.75&nbsp;m filled with air, one wall at 50&nbsp;°C and the other at 10&nbsp;°C, turbulent flow (Ra&nbsp;=&nbsp;1.58&nbsp;×&nbsp;10<sup>9</sup>). Measurements by Ampofo and Karayiannis (2003).</dd>
+                    </div>
+                    <div>
+                        <dt>Method</dt>
+                        <dd>OpenFOAM, k–ω SST turbulence model, three meshes from 6,400 to 32,400 cells, steady and transient runs, automated Python post-processing.</dd>
+                    </div>
+                    <div>
+                        <dt>Checks</dt>
+                        <dd>Iterative convergence, energy balance closed to within 0.2%, grid convergence index (GCI), comparison with measurements, sensitivity to boundary conditions.</dd>
+                    </div>
+                    <div>
+                        <dt>Deliverable</dt>
+                        <dd>A 13-page report, in English or French, and two videos, on request.</dd>
+                    </div>
+                </dl>
+                <div>
+                    <figure class="tableau">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">CFD</th>
+                                    <th scope="col">Measured</th>
+                                    <th scope="col">Numerical uncertainty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Mean Nusselt number, hot wall</th>
+                                    <td>54.3</td>
+                                    <td>62.9</td>
+                                    <td>0.3%</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Peak velocity, hot side</th>
+                                    <td>0.257&nbsp;m/s</td>
+                                    <td>0.213&nbsp;m/s</td>
+                                    <td>1.3%</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Centre temperature (T*)</th>
+                                    <td>0.497</td>
+                                    <td>0.517</td>
+                                    <td>0.02%</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Core stratification</th>
+                                    <td>0.77</td>
+                                    <td>0.55</td>
+                                    <td>16%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <figcaption>Finest mesh. Numerical uncertainty: grid convergence index (Celik et al., 2008).</figcaption>
+                    </figure>
+                    <p class="lecture-validation"><strong>How to read it.</strong> On heat transfer, the numerical uncertainty is 0.3% while the difference from the measurement is 14%: the gap comes from the turbulence model, not the mesh. Only the core stratification still depends noticeably on the mesh, and the report says so. You get this level of interpretation in every one of my studies.</p>
+                </div>
+            </div>
+            <figure class="figure-validation projet-media" data-vues>
+                <div class="planche-cadre projet-image libre">
+                    <img src="/validation/champ.webp" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async">
+                </div>
+                <div class="vues" role="group" aria-label="Validation case figures">
+                    <button type="button" aria-pressed="true" data-src="/validation/champ.webp" data-w="1555" data-h="660" data-alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale">Fields</button>
+                    <button type="button" aria-pressed="false" data-src="/validation/profils.webp" data-w="1473" data-h="436" data-alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements">Comparison with measurements</button>
+                    <button type="button" aria-pressed="false" data-src="/validation/maillages.webp" data-w="1583" data-h="505" data-alt="The three meshes, refined towards the walls, and the first cell size">Meshes</button>
+                </div>
+                <figcaption class="invisible">Figures from the validation case report.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section" id="methode" aria-labelledby="titre-methode">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-methode">How a study runs</h2>
+                <p>A CFD result depends on its assumptions as much as on the software. They are written down in the quote, every result is checked before it reaches you, and you are kept informed of progress throughout the study.</p>
+            </div>
+            <ol class="etapes">
+                <li>
+                    <h3>Scoping and quote</h3>
+                    <p>You describe the need in a few lines. I come back to you with my questions, then a fixed quote: assumptions, deliverables, lead time.</p>
+                    <span class="engagement">Quick reply</span>
+                </li>
+                <li>
+                    <h3>Data and model</h3>
+                    <p>Geometry, operating conditions and available measurements become a digital model, meshed and then checked.</p>
+                    <span class="engagement">Mesh sensitivity test</span>
+                </li>
+                <li>
+                    <h3>Simulation and checks</h3>
+                    <p>Simulation in OpenFOAM, then checks of convergence, balances and, where they exist, measurements.</p>
+                    <span class="engagement">Numerical uncertainty quantified</span>
+                </li>
+                <li>
+                    <h3>Report and debrief</h3>
+                    <p>A clear report, in English or French, the result files and a meeting to discuss them.</p>
+                    <span class="engagement">Results in open formats</span>
+                </li>
+            </ol>
+
+            <div class="formats">
+                <article class="format">
+                    <h3>Day rate</h3>
+                    <p>You keep control of the project and of the relationship with your client; I bring the simulation capacity.</p>
+                    <p class="pour">For workload peaks and tight deadlines.</p>
+                </article>
+                <article class="format">
+                    <h3>Fixed price</h3>
+                    <p>Written scope, assumptions and limits made explicit, fixed quote, then a report you can use. 30% deposit on order.</p>
+                    <p class="pour">For a study with a stable, well-defined scope.</p>
+                </article>
+                <article class="format">
+                    <h3>For a product range</h3>
+                    <p>A simulation protocol set on a first model, then applied identically to the next ones, so your products remain comparable. Lower rate from the second model onwards.</p>
+                    <p class="pour">For manufacturers characterising several products.</p>
+                </article>
+            </div>
+
+            <dl class="cadre-pro">
+                <div>
+                    <dt>Registration</dt>
+                    <dd>SIRET 105 448 096 00013</dd>
+                </div>
+                <div>
+                    <dt>Confidentiality</dt>
+                    <dd>Happy to sign an NDA</dd>
+                </div>
+                <div>
+                    <dt>Software</dt>
+                    <dd>OpenFOAM, no licence costs passed on</dd>
+                </div>
+                <div>
+                    <dt>Invoicing</dt>
+                    <dd>VAT not applicable, art. 293 B of the French tax code</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="travaux" aria-labelledby="titre-travaux">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-travaux">Research work</h2>
+                <p>Simulations carried out in academic and research settings. They show a way of working, not commercial references.</p>
+            </div>
+            <div class="projets">
+
+                <article class="projet">
+                    <div class="projet-media">
+                        <div class="projet-image">
+                            <img src="/travaux/onde_souffle.webp" alt="Pressure field of a blast wave simulated in 3D" width="541" height="542" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="projet-texte">
+                        <ul class="mots" aria-label="Keywords">
+                            <li>OpenFOAM</li>
+                            <li>Compressible</li>
+                            <li>Python</li>
+                        </ul>
+                        <h3>Blast wave propagation</h3>
+                        <p>3D transient simulation of a charge detonation and the propagation of the resulting wave: compressible gas dynamics, overpressure fields and thermal effects. Automated Python post-processing.</p>
+                        <p class="cadre-travail">Student engineering project, ISAE-ENSMA</p>
+                    </div>
+                </article>
+
+                <article class="projet">
+                    <div class="projet-media" data-vues>
+                        <div class="projet-image">
+                            <img src="/travaux/impact_vague.webp" alt="Model of a wave hitting a structure" width="1344" height="773" loading="lazy" decoding="async">
+                        </div>
+                        <div class="vues" role="group" aria-label="Project images">
+                            <button type="button" aria-pressed="true" data-src="/travaux/impact_vague.webp" data-alt="Model of a wave hitting a structure">Wave impact</button>
+                            <button type="button" aria-pressed="false" data-src="/travaux/goutte.webp" data-alt="Droplet propagation dynamics">Droplet</button>
+                            <button type="button" aria-pressed="false" data-src="/travaux/sillage_obstacle.webp" data-alt="Vortex formation in the wake of an obstacle">Obstacle wake</button>
+                        </div>
+                    </div>
+                    <div class="projet-texte">
+                        <ul class="mots" aria-label="Keywords">
+                            <li>Free surface</li>
+                            <li>Fluid–structure interaction</li>
+                            <li>LIF and PIV measurements</li>
+                        </ul>
+                        <h3>Hydrodynamics and free-surface flows</h3>
+                        <p>Modelling of hydraulic flows in OpenFOAM: droplet dynamics, vortices in the wake of obstacles, wave impact on structures.</p>
+                        <p>An LIF and PIV measurement campaign was run in parallel on the same topic, and I supported it: working on both the numerical and the experimental side changes the way you read a simulation result.</p>
+                        <p class="cadre-travail">Research work, University of Ottawa</p>
+                    </div>
+                </article>
+
+            </div>
+            <p class="avertissement">This work was carried out in an academic or research setting. Studies carried out for clients under non-disclosure agreements are not shown here.</p>
+        </div>
+    </section>
+
+    <section class="section" id="apropos" aria-labelledby="titre-apropos">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-apropos">The engineer behind Lumantis</h2>
+            </div>
+            <div class="apropos">
+                <div class="apropos-texte">
+                    <p>I am an engineering graduate of <strong>ISAE-ENSMA</strong> (mechanics, aerospace and energy engineering), with a specialised master's degree in turbulent and two-phase combustion.</p>
+                    <p>My experience was built at the University of Ottawa, on OpenFOAM simulations of hydraulic flows run alongside LIF and PIV measurements, then during my final-year internship, in research on numerical methods for multi-material compressible flows.</p>
+                    <p>Lumantis is a one-person business: you deal directly with the person who runs the simulations. I tell you what a calculation can and cannot support, and I tell you when a topic is outside my scope rather than selling you a skill I do not have.</p>
+                </div>
+                <dl class="faits">
+                    <div>
+                        <dt>Education</dt>
+                        <dd>ISAE-ENSMA engineering degree, master's in turbulent and two-phase combustion</dd>
+                    </div>
+                    <div>
+                        <dt>Experience</dt>
+                        <dd>Numerical methods for compressible flows (6-month research internship), hydraulic flows (University of Ottawa)</dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>OpenFOAM, ParaView, Python, C++, Cantera, Linux</dd>
+                    </div>
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>French, fluent English (C1)</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="titre-questions">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-questions">Frequently asked questions</h2>
+            </div>
+            <div class="questions">
+                <details>
+                    <summary>What data do I need to provide?</summary>
+                    <p>The geometry (CAD, drawings or 3D model), the operating conditions (flow rates, pressures, temperatures, fluid properties) and, if you have them, measurements for comparison. We draw up the list together during scoping; a missing piece of data becomes a written assumption, never a guess.</p>
+                </details>
+                <details>
+                    <summary>How long does a study take?</summary>
+                    <p>I reply quickly to every request. The lead time depends on the amount of computation and on my workload at the time; it is agreed with you in the quote. As an independent, I can organise myself to move fast, and I keep you informed of progress throughout.</p>
+                </details>
+                <details>
+                    <summary>Why OpenFOAM?</summary>
+                    <p>It is a reference code, used in industry as well as research, and it is open source: no licence costs are passed on, simulations are reproducible and the case files can be handed over to you. Results are delivered in open formats, readable with ParaView.</p>
+                </details>
+                <details>
+                    <summary>How do I know whether a simulation result is reliable?</summary>
+                    <p>Every study checks convergence, closes the mass and energy balances and measures the effect of the mesh on the results. The report gives a numerical uncertainty for the key quantities and, where measurements exist, compares them with the simulation. You then know what comes from the model and what comes from the numerics: the validation case above is an example.</p>
+                </details>
+                <details>
+                    <summary>Can you check a calculation done by someone else?</summary>
+                    <p>Yes. I go through the case setup, convergence, balances and mesh sensitivity, then give you a written opinion: what the calculation allows you to conclude, its limits, and the points to rework, if any.</p>
+                </details>
+                <details>
+                    <summary>I manufacture air distribution products: can you characterise a range?</summary>
+                    <p>Yes: pressure loss versus flow rate, K coefficient, velocities, flow distribution and discharge directions, from your CAD files (STEP). The protocol is set and validated on a first model, then applied identically to the next ones so that your products remain comparable.</p>
+                </details>
+                <details>
+                    <summary>Does my data stay confidential?</summary>
+                    <p>Yes. I sign a non-disclosure agreement if you wish, your data is used only for your study, and it is deleted at the end of the project on request. If your security policy requires it, we decide together where the simulations run.</p>
+                </details>
+                <details>
+                    <summary>What language are the reports in?</summary>
+                    <p>English or French, your choice.</p>
+                </details>
+                <details>
+                    <summary>What if my problem is outside your scope?</summary>
+                    <p>I tell you at the scoping stage. A quick “this isn't for me” is better than a badly run study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur contact">
+            <div class="contact-texte">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>A project on hold, a workload peak, simulation skills to add to your team? Describe the need in a few lines: I will reply quickly, including to tell you if the topic is outside my scope.</p>
+                <div class="actions">
+                    <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
+                </div>
+            </div>
+            <dl class="coordonnees">
+                <div>
+                    <dt>E-mail</dt>
+                    <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copy</button></dd>
+                </div>
+                <div>
+                    <dt>Area covered</dt>
+                    <dd>Paris region and remote</dd>
+                </div>
+                <div>
+                    <dt>Response</dt>
+                    <dd>Quick, for every request</dd>
+                </div>
+            </dl>
+            <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies, uses no third-party services (fonts included) and collects no personal data. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script type="application/json" id="donnees-coupe">{"nx":120,"nz":45,"lx":12.0,"lz":4.5,"t0":10.0,"pas":0.1,"grilles":{"hiver":"UFRYXFtaWlpZWFhYWVpaXF1dXl9eXl1dXVxaWVlZWltbXV1dXl9fXl5fYmNiYmJiY2RjYmJiY2RjYmJiYmNiYV9fX2BfXl5eX2BfX19fYGJiYmJiYmNiYF9fX15eXl5eXl5dXV1eXl9eXl5eXmBgX15eX2BgXFVRWl9laGZkYmFfX19fYGFhYmNkZGRkZGRjY2NiYWFgYWFhYmJjY2RkZWVmZmdnZ2doaGhoaGhoaGhoaGhoaGhnZ2ZmZmdmZmZmZmZmZmZmZ2dnZ2dnZ2dnZmZmZmZmZmVkZGRkZGRkZGRkZGRkZWZlZWVmZmZmZF9cZWpyc3BtamhnZmZmZ2doaWlqampqampqaWloZ2dnZ2dnaGhoaWpqa2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGtra2tra2tra2tra2tra2tra2tra2xsbGxtbGlnbXJ6e3Zyb2xra2tsbG1tbm5ubm5vbm5ubW1sbGxsa2xsbGxtbW1ubm9vb29wcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9wcHBwcG9wcHBwcHBwcHBwcHBwcHBwcG9vb29vb25vb29vb29vb29vb29vcHBwcXJycnFwcnd/f3l1cnBwcHBwcXFxcnJycnJycnJxcXBwcHBwcHBwcHBxcXFxcnJyc3Nzc3N0dHR0dHRzc3Nzc3Nzc3NzcnJycnJycnJycnJzc3Nzc3Nzc3Nzc3Nzc3Nzc3NycnJycnJycnJzc3Nzc3NzdHR0dHR1dXZ2d3h5dnqBgXt2dXR0dHR1dXV1dXV2dnZ2dXV1dXV0dHRzc3N0dHR0dXV1dXV1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dXV1dXV1dXV1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXZ2dnZ1dnZ2dnZ2dnZ2dnZ3d3h5eXp7fH5/d3uBgXt3dnZ2dnd3d3h4eHh5eXl5eHh4eHd3dnZ2dnd2dnZ2d3d3eHh4eHh4eXl5eXh5eXh4eHh4eHh4eHh4eHh4eHd4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh5eXl6enl6enp7e31+f4CCeXyBgn16eXl6enp6enp6ent7e3t7e3p6enp6enp5eXp5eXp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp7e3t7e3t7e3t8fn+AgYKEe36Cg397e3t7e3t7e3x8fX19fX59fX19fHx8fHx7e3t7e3t7e3t8fHx8fHx8fHx8fHx8fHx8fHx8fHx8e3t7e3t7e3t7e3x8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fX1+f4CBgoODe36DhIF/fXx9fX5/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f35+fn5+fn5+fn+AgIGCg4OEe3+EhYOAf39/f39/f3+AgICAgICAgICAgICAgICAgICAgICAf3+AgICAgICAgICAgICAgICAgICAgICAf39/f4B/f3+AgICAgICAgICAgICAgICAf39/gIB/f39/gICAgICAgICAgIB/f39/f39/gICBgoODhISEfYGGh4WDgICAf4CAgICAgICBgYGCgoKCg4OCgoKCgoKBgYGBgYGBgYCAgICAgICAgICAgICAgICAgICAgICAgICAgIGBgYGBgYCAgICAgICAgICAgICAgICAgICAgICAgICAgIGBgYGBgYGBgYGBgYKDg4SFhYWFf4KHiYeFg4GAgICAgIGCg4SEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEg4ODg4ODg4ODg4OEhISEhISEhIOCgoKCgoKCg4OEhYaGhoaFgIOJiomGhISCgYGCg4SEhISEhISEhISFhYWFhYSFhYWFhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEg4ODg4OEhISFh4eIh4aFgYWKi4qIhYWEhISEhISEhISEhISEhISFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSEhISEhISFhYWFhYSFhYWFhYSEhISEhISEhISEhISEhISEhISEhISEhISEhISEhIWFhYWFhYWFhISEhISEhISEhYWHiYmJiYaFgoWLjYqJh4WFhISEhISEhISEhYWFhYWFhYWFhYWFhoaGhoaFhYaFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYaGhoaGhoeHh4eHiIiJiYqKioeFhIaLjouKiYeFhYSEhISEhYWFhYWFhoeHiIiIiYmJiYmJiYmJiYmIiIiIiIiIh4eHh4eHh4eIiIiIiIiIiIiIiIiHh4eHh4eHhoaGhoaGhoaGhoaGhoaGhoaGhoeHh4iIiIiJiYmJiYmJiYmJiYmJiYmJiouOjImGhYiMjo2KiYmGhYWFhYWFhYWFh4iJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJioqJiYmJioqKio2Qj4uJhYiMjo6LiomIhYWFhYWFhoeJiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqJiYmJiYmJiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKjI+SkYyKhYiNjo6MioqJiIeGhoaIiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqMjpGUk46KhomNjo6Oi4qKiYmJiYmJiYmJioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4yMjY2NjY2NjY2NjIyLjI2OkJOWlI+LhomOjo6OjYqKiomJiYmJioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi4uMjI2Njo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pk5WYlpGOiIqOjo6OjoyKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4uMjIyNjY2Ojo6Ojo6Ojo6Ojo+Pjo6Ojo6Ojo6Ojo6Pj4+SlJeZl5KPiYuOjo6Ojo2KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4uLjIyMjY2NjY2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj5GTlpiamJOPioyOjo6Ojo6MioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi4yMjY2NjY2NjY2MjIyMjY2NjY2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+Pj4+QkJCQkJCQkI+Pj4+PkZOUl5mcmZSQiouOjo6Ojo6OjIqKioqKioqKioqKioqKioqKioqKioqKioqKi4yOjo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Pj4+Pjo+Pj4+Pj4+Pj4+Pj4+QkJGRkpKSk5OTk5OTk5OTk5OSkpKTk5SWmZmcmZWTioyOjo6Ojo6Ojo2LioqKioqKioqLi4uLi4qKioqKioqLjI2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+Pj4+QkJGSkpOTk5OTk5OTk5OTk5OTk5OTk5OTk5OUlJaYmZmcmZWUio2Ojo6Ojo6Ojo6Ojo2NjY2Njo6Ojo6Ojo6Ojo2NjY6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+PkJCQkZKSk5OTk5OTk5OTk5OUlJSUlJSUlJSUlJSUlJSUlJSUlZiYmZmamZWUio2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Pj4+Pjo+Pj4+Pj4+Pj4+QkJGSkpOTk5OTk5OTk5OTlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJWWmJiZmZmZmJaUio6Oj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+QkZGSk5OTk5OTk5OTk5SUlJSUlJSUlJSUlJSUlZWVlpaWl5eXl5eYmJiXl5eXl5iYmJiZmZmZmJaUjI6Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+PkJGSkpOTk5OTk5OTlJSUlJSUlJSUlJSUlZWVlZaXl5eXl5iYmJiYmJiYmJiYmJiYmJiYmJiYmZmZmZqamZaUjo+QkZKSk5OTk5KSkpKRkZCQj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+Pj5CQkpKTk5OTk5OTlJSUlJSUlJSUlJWVlZaWl5eXmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmZmZmZmbnZ2dmpaUj5GTlZeYmZmZmZiXl5aVlJOSkY+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+PkJGSk5OTk5OTk5SUlJSUlJSUlJWWlpeXl5iYmJiYmJiYmJiZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZm5ydnZ2dmpaUj5OXmp2foaGhoJ+enJuamJeVkpCPj4+Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+PkZKTk5OTk5OUlJSUlJSUlZWWlpeXmJiYmJiYmJiZmZmZmZmZmZmZmZmZmZmZmpqampqampubm5ubm5ubm5ycnJydnZ2dnZ2dm5eUkJWcoKSnqKmop6WkoqCenJqYlZGPj4+Pj4+Pj4+Pj4+Pjo6Pj4+Pj4+PkJKTk5OTlJSUlJSUlJSVlpeXmJiYmJiYmJiZmZmZmZmZmZqam5ubm5ycnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2enp6dnJeUjpmiqKyvsLCwrqyqqKWjoZ6cmJSSkZGQkJCPj4+Pj4+Pj4+Pj4+Pj5CSk5OTlJSUlJSUlZaWl5iYmJiYmZmZmZmZmpqam5ucnJydnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnp2dnZ2dnp6dnZ2dnp6enp6dnJeUk6KtsrW3uLi3tbKvraqopaOgnZmWlZWUlJSTk5KSkpGRkZGRkZGSk5OUlJSUlJWVlpeYmJiYmZmZmZmampucnJydnZ2dnZ2dnZ2dnp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6fnZeUsbe7vb+/wMC+u7e0sa+sqqeloqCenJuamZiXl5aWlpaVlZWVlZWVlZWVlpeXmJiYmZmZmpqbm5ycnZ2dnZ2enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6en6GinpeUwcLDw8PDw8PDwsC+vLm1s7Cuq6mnpqSioaCfnp2cnJuampqZmZmZmZmampqbm5ucnJ2dnZ6enp6enp+fn6CgoKCgoaGhoaGioqKioqKioqKioqKioqKioqKhoaGhoKCgoJ+fnp6enp6enp6enp6enp6foqKinpeUw8PDw8PDw8PDw8PDw8LBwL68ube0srCurKqpp6alpKOjoqKhoKCgn5+fn5+fn6CgoKChoaGhoqKjoqKio6Ojo6Ojo6Ojo6Ojo6Ojo6OjoqKioqKioqKioqKioqKioqKioqKioqKhoJ+fnp6enp6enqCioqKin5eRwsPDw8PDw8PDw8PDw8PDw8PDwsHAv727ube2tLOysa+urayrqqqpqKiop6enpqampqempqampqanpqampqenpqampqampqalpaalpKSko6Ojo6Ojo6Ojo6OjoqKioqKioqKioqKioqKioqGhoKChoqKioqKin5WPuL7AwsLDw8PDw8PDw8PDw8PDw8PDw8PDwsHAwcC/vr28urm4t7a1tLOysbGwr6+urq2traysrKurq6uqqqqqqampqaioqKiop6enp6enp6empqWko6Ojo6Ojo6KioqKioqKioqKioqKioqKioqKioqKioqKinZGKjJqnsLe8wMHCw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwsLCwcHAv728u7m4uLe2trSzs7KysrGxr66urq6urq2trKysq6mpqaioqKinp6enp6enp6Wjo6OjoqKioqKioqKhoqKioqGhoaKioqGhoaKhoZ+fmIuBa3qPnaautLi8v8HCwsPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8HBwMDAv7++vLu6ubi3tra1tLOysbGxsbCwrq2trKysrKqoqKioqKenp6empaOjo6KioqKhoaGgoJ+enp6enp2dnJycm5ubmpqYlpSTi3xyZHSKmKGnq6+zt7q9v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwsLAvLu7u7q4t7a2trSysrGxsa+traysrKypqKiop6enpqOjo6OjoqKgn56enp6enZuampmZmZmZmJaVlZSSkY+MiYeFfGxi","ete":"cG9sbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxra2tra2tra2traGdnZ2ZmZmZmZmZmZmZmZ2dnZ2dnZ2dnZ2dnZ2dnZ2doamtra2tra2tra2tra2tra2tsbGxsbGxsbGxsbGxscHBsbGxsbGxsbGxsbGxsbGxsbGxsbGxtbWxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsa2tra2tra2tqaGdnZmZmZmZmZmZmZmZmZ2dnZ2dnZ2dnZ2hoaWlqamtra2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxscHBtbGxsbGxsbGxsbGxtbm5ubm9vb3BwcHBwb29tbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGtra2tpZ2dmZmZmZWRkZWZmZmZnZ2dnZ2doaWpqa2tra2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxscHBubGxsbGxsbG1ub3BwcHBwcHBwcHBwcHBwcHBwbm1sbGxsbGxsbGxsbGxsbGxsbGxsbGxra2pnZ2dmZmZkYmJiZWZmZmZnZ2hpamtra2tra2xsbGxsbGxsbG1tbGxtbm5ubm5ubm1ubm5ubW1ubm5tbG1sbGxtcHBvbGxsbG1vcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9tbGxsbGxsbGxsbGxsbGxsbGxra2tra2hnZmZmZGNiYmJkZmZmZ2doamtra2xsbGxsbG1sbW5ub29vb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwb29wcHBwbm5vcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbmxsbGxsbGxsbGxsbGxsbGxra2traGdmZmRiYmJiY2VmZ2dnaGprbGxsbG1tbm9wcHBvcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sbGxsbGxsbGxsbGxsa2tra2poZ2ZlY2JiYmJiZWZmZ2hqa2tsbG5vb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBxcXFxcXFxcXFxcHBwcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbm1sbGxsbGxtbGxra2tramhnZmRiYmJiYmJkZmdnaGprbGxtb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBxcXFxcXFxcXFxcXBwcXFxcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBvb29vcHBwbWxra2tpZ2ZmY2JiYmJiYmRmZ2hqa2xtb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbWxra2hnZmVjYmJiYmJiZGZoaWtrbG9wcHBwcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBubGtraWdmZWJiYmJiYmJkZmdpa2xtb3BwcXFxcXFxcXFxcXFxcXFxcXFxcXFwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sa2tpZ2ZkYmJhYWJiYmRmZ2prbG5wcHFxcXJzdHR0dHV1dXRzcnFxcXFxcXFwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcnFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG1sa2hnZWNhYWBhYWJjZWZoamxtb3BxcXJzdHV1dXV1dXV1dXV1dXV0cnFxcXFwcHBwcHBwcHBwcHBwcHBwcXFxcXFxcXFxcXFxcXFxdHJxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBvbWxqZ2ZkYWBeXV5gYmJlZ2lrbG5wcXFydHV1dXV1dXV1dXV1dnZ1dXV1dXRycXFxcXFxcXBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxdXRxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sa2pnZWNhX11dXV5hYmVnaWtsbnBxcnR1dXV1dXZ1dXV1dXZ2dnZ2dnZ1dXV1dHJxcXFxcXBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxdXVycXFwcHBwcXFxcXFxcXFxcXFxcXFxcXFxcHBwcHBwcHBwcHBwcGxqaWdlYmFeXV1dX2FiZWdpa21vcHJ0dXV1dXZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXVzcnFxcXFwcHBwcHBwcHBwcHBxcXFxcXFxcXBwcXFxdXVzcXFxcXFxcXFxcXFxcnJycnJycXFxcXFxcXFxcXFxcXFwcHBvbGpnZmRiYF5cXF1eYWJlaGpsbnBxc3V1dXV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXNxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHFzdXV0cXJzc3NzdHR0dHV1dXV1dXV1dXV1dHRzc3NycnFxcXBwcG9samdlYmBfXV1cXF1gYmVoa2xucHN1dXV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnV1dXV1c3FxcXFwcHBwcHBwcHBwcHBwcHBwcHBwcHJ1dnV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXRycXBwbmxqZ2RhX11dXFxcXWBjZWhrbm9xdHV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXBwcHBwcHBwcHBwcHBwcHBvcHJ1dnV1dXV1dXZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRxcHBua2lmY2BeXFxbXF1dYGJlaGtucXN1dXZ2d3h5enp6eXh2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHJxcXFxcHBwcHBwcHBwcHBwcHBvcHJ1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXJwbm1qZ2RhX11bWVlaXF5gY2ZpbG9xdHZ2d3l6enp6enp6enp6eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV0cnFxcXFwcHBwcHBwcHBwcHBucHJ1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV1cnBvbGllYl9dW1pZWFlcXmFkZ2pucXN0dnh5enp6enp6enp6enp6enl3dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXFwcHBwcHBwcHBtcHN1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dXRycG5raGRiX1xaWVhYWVxeYWVobG9ydHZ3eXp6enp6enp6enp6enp6enp6eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHJxcXFxcHBwcHBwcG9tcHN1eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHFwbWpmY2FeW1lYWFhZXF9iZmltcHN1d3l6enp6enp6enp6enp6enp6enp6enp4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV0cnFxcXFxcHBwcG5tcHN1end2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXVycW9saWViX1xaWFhYWFldYGRna25xdHZ4enp7e3t7e3t7e3p6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXBwcG1tcHN1end2dnZ2dnZ2dnZ2d3h5enp6enh2dnV1dXNwbWpoZGBdWlhXVldYWV1hZWlscHN1eHp7e3x9fX59fHt7e3t7enp6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHNxcXFwcGxtcHN1enl2dnZ2dnZ2dnd5enp6enp6enp2dnV1cnBtaWZjX1xZVlRTVVhaXWJmam1xdHd5e3x9fn9/f39/f399e3t7e3p6enp6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnV1dXV0cnFwcG1scHR1enp2dnZ2dnZ2d3p6enp6enp6enh2dXRxb21oZGFdWldVU1NVWVteY2dsb3J2eXt8fn9/f39/f4B/f39/fnx7e3t7e3p6enp6enp6enp6enp6enp6enp5eHh3d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dHJxcG5scHR1enp3dnZ2dnZ3enp6enp6enp6eHZ1c3BtamdiXltYVVNTU1VZXWFlam5ydXh7fH5/f39/f39/gICAgH9/f39+fHt7e3t7e3p6enp6enp6enp6enp6enp6enp6enp6eXl5eHh3d3d3d3Z2dnd3d3d2dnVycXBtcHR1enp3dnV1dnd6enp6enp6enp3dXRxbmtnY2BcWFZTU1NUVlpeY2hscXV4e31/f4CAgYCAgICAgICAgIB/f39/f39+fHt7e3t7e3t7e3t6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6eXd1c3FwcXV2enp4dnV1dnh6enp6enl6eXZ1c29saWVhXFlWVFNSU1VYW2Blam5zd3p9f4CBg4OEhIODg4GAgICAgICAgIB/f39/f39+fXx7e3t7e3t7e3t7e3t7e3t7e3t7e3t6enp6enp6enp6enp6enp7e3t7enp4dXJxcnZ4enl4dXRzdHV2dnZ2dXV1c3FvbGlmYl5ZVlNRUlJTVlpfY2dscXZ5fX+BgoSEhISEhISEhISCgICAgICAgICAgH9/f39/f39/f35+fX18fHx8e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3x8fHx7eHVyc3h6e3l2dHFwb29vb29vb25tbGpoZGFdWVVSUE9PUVRYXWJnbHB1eX1/goOEhYWFhYWFhYSEhISEhIKBgICAgICAgICAgIB/f39/f39/f39/f39/f39/f35+fn5+fn5+fn5+fn5+fn5+fn5+fn5/f39/f39+fHl2dnp7fXl1cW1raWhoZ2dnZ2ZmZWNgXVhUUU9OTlFTV1xgZmxxdXl9gIKEhYeHiIiIiIeGhYWFhYSEhISEhIOCgYGAgICAgICAgICAgICAgICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f3+AgICAgICAf3x5eXx+fnhybWhlY2FgYGBfX19eXl1bV1JOTk5PUVZbYGVqcHV5fYCDhYaIiYmJiYmJiYmJh4WFhYWFhYSEhISEhISEg4ODgoKCgoKCgoGBgYGBgYGBgICAgICAgICAgICAgICAgICAgICAgICAgICAgYGBgoKCgX98fH9/gHduaGJfXFtZWVhYWFhYWFdXVE9MTlFVWl9lam90eX2BhIaIiYqKiouKioqKiomJiYmHhoWFhYWFhYWFhYWFhISEhISEhISEhISEhISEhISEhISEhISEhISEhIODg4ODg4ODg4ODg4OEhISEhISEhISEhIJ/f4CBhHJmYFxYVlRSUVFRUVFRUlNUVVNSVVtgZmtxdnt/goWIiouMjY2Njo6OjYyLioqKiomJiYmIiIeHhoaGhoaGhoaGhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSCgYSEbGBZVlRRT05MS0tKS0tLTVBUWVteY2luc3h9gYWHioyNjo+Pj4+Pj4+Pjo6OjYyLioqKioqKiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiYmJiYeFhIWGT0xKSUhHRkZFRUZHSUtOUlZcYmhscHZ7f4OHioyOj5CRkpKTk5OSkZCPj4+Pjo6OjY2MjIyLi4uLi4uLioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqIh4mJR0ZFRUVFRkdISk5RVFhdYWZrcXZ7f4OHio2PkZKTlJSVlJSUlJSUk5OTkpGQj4+Pj4+Pjo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY6Ojo2KiouMSklJSUtMT1FUWFxhZmtwdXl+goeKjZCSk5WWlpeXl5iYl5eXl5eWlZSUlJSTk5OSkpKSkpGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkJCQkJCQkJCQkJCQkJCQkJGRkZGRkZGRkZCOjo+QZGFgYGJlZ2ptcXV5fYKGiYyQkpWXmZqbm5ycnJycnJybm5qamZmZmJeXlpaWlpWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWUlJWVk5CNiomIiImLjpCTlpianJ2eoKGioqKioqKioqGhoJ+fn56enZ2cnJubmpqampqampqZmZmZmZmZmZmZmZmZmZmZmpqZmZmZmpqampqampqampqampqampqampqam5uampqampqampqampqam5ubm5ubm5ubm5ycurexrKilpaWoqaqsra6vsLCwsK+vrq2sq6qpqKinp6alpaSjo6OioaGhoaGhoaKioqKioqOjo6Ojo6Ojo6Ojo6Ojo6Ojo6OkpKSkpKWlpaWlpaWlpaWlpaWlpaWlpaampqWlpaWlpaWlpqampqWlpaWlpaanpqWlw8PCwLu5ubm6vMDAwMDBwcDAvbq6t7a0sbGwrqysrKyrqqinp6enp6enp6enp6epq6urq6usrKysrKysrKysrKysrKysrKysrKysrKysrbCwsLCwsLCwsLCwsLCwsLGxsbCwsLCwsLCwsbGxsbCwsLCwsLCwsK2s"}}</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Lumantis",
+  "url": "https://lumantis-sim.github.io/en/",
+  "logo": "https://lumantis-sim.github.io/assets/lumantis-icone.png",
+  "image": "https://lumantis-sim.github.io/assets/partage.png",
+  "description": "OpenFOAM CFD simulation as extra capacity for engineering firms and manufacturers: meshing, simulation, verification, reports in English or French.",
+  "email": "contact.lumantis@gmail.com",
+  "telephone": "+33 7 70 29 08 22",
+  "founder": {
+    "@type": "Person",
+    "name": "Raoutsi Gueddoura"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montesson",
+    "postalCode": "78360",
+    "addressRegion": "Île-de-France",
+    "addressCountry": "FR"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Île-de-France"
+    },
+    {
+      "@type": "Country",
+      "name": "France"
+    }
+  ],
+  "knowsLanguage": [
+    "fr",
+    "en"
+  ],
+  "serviceType": [
+    "CFD study",
+    "Airflow simulation of rooms and warehouses",
+    "Airflow characterisation of grilles and air diffusers",
+    "Thermal and cooling simulation",
+    "CFD subcontracting for engineering firms",
+    "Review and verification of CFD calculations"
+  ],
+  "knowsAbout": [
+    "CFD simulation",
+    "OpenFOAM",
+    "Meshing",
+    "HVAC airflow",
+    "Pressure loss",
+    "Building thermal analysis",
+    "Heat transfer",
+    "Verification and validation",
+    "Numerical uncertainty",
+    "Compressible flows",
+    "Free-surface flows",
+    "Combustion",
+    "Python",
+    "C++"
+  ]
+}
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* --- Menu mobile ------------------------------------------------------- */
+    var boutonMenu = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrirMenu(ouvert) {
+        menu.classList.toggle('ouvert', ouvert);
+        boutonMenu.setAttribute('aria-expanded', String(ouvert));
+        boutonMenu.setAttribute('aria-label', ouvert ? 'Close menu' : 'Open menu');
+    }
+    boutonMenu.addEventListener('click', function () {
+        ouvrirMenu(boutonMenu.getAttribute('aria-expanded') !== 'true');
+    });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrirMenu(false); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && boutonMenu.getAttribute('aria-expanded') === 'true') { ouvrirMenu(false); boutonMenu.focus(); }
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) ouvrirMenu(false); });
+
+    /* --- En-tête : filet dès que la page défile ----------------------------- */
+    var entete = document.getElementById('entete');
+    function surDefilement() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    surDefilement();
+    window.addEventListener('scroll', surDefilement, { passive: true });
+
+    /* --- Lien de navigation de la section visible -------------------------- */
+    var liens = document.querySelectorAll('.navigation [data-section]');
+    if ('IntersectionObserver' in window) {
+        var observateur = new IntersectionObserver(function (entrees) {
+            entrees.forEach(function (entree) {
+                if (!entree.isIntersecting) return;
+                liens.forEach(function (lien) {
+                    if (lien.getAttribute('href') === '#' + entree.target.id) lien.setAttribute('aria-current', 'true');
+                    else lien.removeAttribute('aria-current');
+                });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { observateur.observe(s); });
+    }
+
+    /* --- Copier l'adresse e-mail ------------------------------------------- */
+    var copier = document.getElementById('copier');
+    var adresse = document.getElementById('adresse');
+    var statut = document.getElementById('copieStatut');
+    copier.addEventListener('click', function () {
+        var texte = adresse.textContent.trim();
+        function ok() {
+            copier.textContent = 'Copied';
+            copier.classList.add('fait');
+            statut.textContent = 'E-mail address copied.';
+            setTimeout(function () { copier.textContent = 'Copy'; copier.classList.remove('fait'); }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texte).then(ok, function () { window.prompt('E-mail address:', texte); });
+        } else {
+            window.prompt('E-mail address:', texte);
+        }
+    });
+
+    /* --- Onglets de l'étude de cas -------------------------------------------- */
+    document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
+        var onglets = Array.prototype.slice.call(liste.querySelectorAll('[role="tab"]'));
+        function choisir(onglet, donnerFocus) {
+            onglets.forEach(function (o) {
+                var actif = o === onglet;
+                o.setAttribute('aria-selected', String(actif));
+                o.tabIndex = actif ? 0 : -1;
+                var panneau = document.getElementById(o.getAttribute('aria-controls'));
+                panneau.hidden = !actif;
+                if (!actif) panneau.querySelectorAll('video').forEach(function (v) { v.pause(); });
+            });
+            if (donnerFocus) onglet.focus();
+        }
+        onglets.forEach(function (onglet, i) {
+            onglet.addEventListener('click', function () { choisir(onglet, false); });
+            onglet.addEventListener('keydown', function (e) {
+                var j = null;
+                if (e.key === 'ArrowRight') j = (i + 1) % onglets.length;
+                else if (e.key === 'ArrowLeft') j = (i - 1 + onglets.length) % onglets.length;
+                else if (e.key === 'Home') j = 0;
+                else if (e.key === 'End') j = onglets.length - 1;
+                if (j !== null) { e.preventDefault(); choisir(onglets[j], true); }
+            });
+        });
+    });
+
+    /* --- Images des projets ------------------------------------------------- */
+    document.querySelectorAll('[data-vues]').forEach(function (bloc) {
+        var image = bloc.querySelector('.projet-image img');
+        var boutons = bloc.querySelectorAll('.vues button');
+        boutons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                image.src = b.getAttribute('data-src');
+                image.alt = b.getAttribute('data-alt');
+                if (b.hasAttribute('data-w')) { image.width = +b.getAttribute('data-w'); image.height = +b.getAttribute('data-h'); }
+                image.parentNode.classList.toggle('entier', b.hasAttribute('data-entier'));
+                boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            });
+        });
+    });
+
+    /* --- Sonde virtuelle ------------------------------------------------------
+       Grilles de 0,1 m (120 x 45 cellules, ligne 0 au sol), températures en
+       dixièmes de degré à partir de 10 °C, encodées en base64. */
+    var champ = document.getElementById('champ');
+    if (!champ) return;
+    var d = JSON.parse(document.getElementById('donnees-coupe').textContent);
+    function decoder(b64) {
+        var s = atob(b64), t = new Float32Array(s.length);
+        for (var i = 0; i < s.length; i++) t[i] = d.t0 + s.charCodeAt(i) * d.pas;
+        return t;
+    }
+    var grilles = { ete: decoder(d.grilles.ete), hiver: decoder(d.grilles.hiver) };
+    var descriptions = {
+        ete: "Vertical section of the room in summer: the cold air jet supplied at high level drops towards the floor, warm air stays under the roof.",
+        hiver: "Vertical section of the room in winter: the warm air supplied at high level stays under the roof, the air is cooler near the floor."
+    };
+    var noms = { ete: 'Summer', hiver: 'Winter' };
+    var viseur = document.getElementById('viseur');
+    var lecture = document.getElementById('lecture');
+    var lectureT = document.getElementById('lectureT');
+    var lecturePos = document.getElementById('lecturePos');
+    var lectureEtat = document.getElementById('lectureEtat');
+    var annonce = document.getElementById('sondeAnnonce');
+    var boutonsSaison = document.querySelectorAll('.saisons button');
+    var saison = 'ete';
+    var px = 3.0, pz = 3.05;        // position de la sonde, en mètres
+    var anim = null;
+
+    function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function fr(v, n) { return v.toFixed(n); }
+
+    function temperature(x, z) {
+        var fx = x / (d.lx / d.nx) - 0.5, fz = z / (d.lz / d.nz) - 0.5;
+        var i0 = borne(Math.floor(fx), 0, d.nx - 1), k0 = borne(Math.floor(fz), 0, d.nz - 1);
+        var i1 = Math.min(d.nx - 1, i0 + 1), k1 = Math.min(d.nz - 1, k0 + 1);
+        var ax = borne(fx - i0, 0, 1), az = borne(fz - k0, 0, 1);
+        var g = grilles[saison];
+        function v(i, k) { return g[k * d.nx + i]; }
+        return (1 - az) * ((1 - ax) * v(i0, k0) + ax * v(i1, k0)) + az * ((1 - ax) * v(i0, k1) + ax * v(i1, k1));
+    }
+    function texteTemperature(t) {
+        if (t >= 29) return '> 29 °C';
+        if (t < 15) return '< 15 °C';
+        var r = Math.round(t * 2) / 2;
+        return (r % 1 === 0 ? r.toFixed(0) : fr(r, 1)) + ' °C';
+    }
+    function etat(t) {
+        if (t < 19) return ['etat-froid', 'too cold'];
+        if (t > 25) return ['etat-chaud', 'too warm'];
+        return ['etat-ok', 'within the 19–25 °C range'];
+    }
+
+    function placer(x, z, annoncer) {
+        px = borne(x, 0.05, d.lx - 0.05);
+        pz = borne(z, 0.05, d.lz - 0.05);
+        var w = champ.clientWidth, h = champ.clientHeight;
+        var gauche = px / d.lx * w, haut = (1 - pz / d.lz) * h;
+        viseur.style.left = gauche + 'px';
+        viseur.style.top = haut + 'px';
+        var t = temperature(px, pz), e = etat(t);
+        lectureT.textContent = texteTemperature(t);
+        lecturePos.textContent = fr(px, 1) + ' m from the supply, ' + fr(pz, 1) + ' m above the floor';
+        lectureEtat.className = 'lecture-etat ' + e[0];
+        lectureEtat.textContent = e[1];
+        if (getComputedStyle(lecture).position === 'absolute') {
+            var lw = lecture.offsetWidth, lh = lecture.offsetHeight;
+            var lx = gauche + 18;
+            if (lx + lw > w - 4) lx = gauche - 18 - lw;
+            var ly = borne(haut - lh / 2, 6, h - lh - 6);
+            lecture.style.left = lx + 'px';
+            lecture.style.top = ly + 'px';
+        } else {
+            lecture.style.left = '';
+            lecture.style.top = '';
+        }
+        if (annoncer) {
+            annonce.textContent = noms[saison] + ', ' + lecturePos.textContent + ': ' +
+                texteTemperature(t).replace('>', 'above').replace('<', 'below') + ', ' + e[1] + '.';
+        }
+    }
+
+    var interagi = false;
+    function arreterAnimation() {
+        interagi = true;
+        if (anim) { cancelAnimationFrame(anim); anim = null; }
+    }
+
+    function depuisPointeur(e) {
+        var r = champ.getBoundingClientRect();
+        placer((e.clientX - r.left) / r.width * d.lx, (1 - (e.clientY - r.top) / r.height) * d.lz, false);
+    }
+    champ.addEventListener('pointerdown', function (e) { arreterAnimation(); depuisPointeur(e); });
+    champ.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'mouse' || e.buttons) { arreterAnimation(); depuisPointeur(e); }
+    });
+    champ.addEventListener('keydown', function (e) {
+        var pas = e.shiftKey ? 0.5 : 0.1, x = px, z = pz;
+        if (e.key === 'ArrowLeft') x -= pas;
+        else if (e.key === 'ArrowRight') x += pas;
+        else if (e.key === 'ArrowUp') z += pas;
+        else if (e.key === 'ArrowDown') z -= pas;
+        else return;
+        e.preventDefault();
+        arreterAnimation();
+        placer(x, z, true);
+    });
+
+    boutonsSaison.forEach(function (b) {
+        b.addEventListener('click', function () {
+            saison = b.getAttribute('data-saison');
+            boutonsSaison.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            champ.querySelectorAll('img[data-saison]').forEach(function (img) {
+                img.hidden = img.getAttribute('data-saison') !== saison;
+            });
+            champ.setAttribute('aria-label', descriptions[saison]);
+            placer(px, pz, document.activeElement === champ);
+        });
+    });
+    window.addEventListener('resize', function () { placer(px, pz, false); });
+
+    /* Un seul mouvement au chargement : la sonde monte du sol jusque dans le
+       jet d'air froid, pour montrer que la lecture change avec la position. */
+    if (reduit) {
+        placer(3.0, 3.05, false);
+    } else {
+        placer(3.0, 0.3, false);
+        var debut = null, duree = 2400, z0 = 0.3, z1 = 3.05;
+        var lancer = function () {
+            anim = requestAnimationFrame(function etapeAnim(t) {
+                if (debut === null) debut = t;
+                var u = Math.min(1, (t - debut) / duree);
+                var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+                placer(3.0, z0 + (z1 - z0) * e, false);
+                anim = u < 1 ? requestAnimationFrame(etapeAnim) : null;
+            });
+        };
+        setTimeout(function () { if (!interagi) lancer(); }, 700);
+    }
+})();
+</script>
+</body>
+</html>

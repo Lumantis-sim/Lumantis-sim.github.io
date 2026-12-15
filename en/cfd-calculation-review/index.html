@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent review of CFD calculations | Lumantis</title>
+<meta name="description" content="Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<meta property="og:title" content="Independent review of CFD calculations | Lumantis">
+<meta property="og:description" content="Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Review and verification of CFD calculations",
+    "serviceType": "Review and verification of CFD calculations",
+    "description": "Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.",
+    "url": "https://lumantis-sim.github.io/en/cfd-calculation-review/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Review and verification",
+        "item": "https://lumantis-sim.github.io/en/cfd-calculation-review/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.png" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/#methode">Method</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/verification-calcul-cfd/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/verification-calcul-cfd/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Review and verification</span></nav>
+            <h1>Review and verification of CFD calculations</h1>
+            <p class="chapeau">A calculation is about to be used to approve a design, answer a client or choose between two options. Before you commit, I review it from end to end and tell you how far its results can be trusted.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Review%20of%20a%20CFD%20calculation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#validation">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">What I check</h2></div>
+            <div class="texte">
+<ul>
+<li>Geometry, boundary conditions and physical properties, compared with the real situation.</li>
+<li>The choice of models, in particular the turbulence model and the near-wall treatment.</li>
+<li>Mesh quality and the effect of mesh resolution on the results.</li>
+<li>Convergence: residuals, stability of monitored quantities, mass and energy balances.</li>
+<li>The numerical uncertainty on the quantities used for the decision, estimated on several meshes (GCI method).</li>
+<li>Whether the conclusions of the report follow from the results.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Depending on the software used</h2></div>
+            <div class="texte">
+<p>If the calculation was done in OpenFOAM, I work directly from the case files. I can rerun a case, refine the mesh or test an assumption.</p>
+<p>If it was done with a commercial code (Fluent, STAR-CCM+ or another), I do not open the native files, as I have no licence. The review then relies on the report, the convergence histories and the exported results. If doubts remain, I can run an independent check simulation in OpenFOAM on the same geometry, once a quote is agreed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What you receive</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>A written opinion of a few pages. It states what the calculation allows you to conclude and with what confidence, then lists the points to rework, most important first.</p>
+<p>We then go through it in a meeting. Check simulations, if needed, are quoted separately.</p>
+<p>To start, I need the calculation report, the case files if they are in OpenFOAM or otherwise the exported results and convergence histories, and the decision the calculation is meant to support.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre">
+                    <img src="/validation/profils.webp" alt="Velocity, temperature and local Nusselt number: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async">
+                </div>
+                <figcaption>On the <a href="/en/#validation">validation case</a>, three meshes compared with measurements (labels in French): the kind of check applied to a calculation under review.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>The calculation comes from a contractor. Will they be told?</summary>
+                    <p>No, unless you want them to be. The opinion is given to you alone.</p>
+                </details>
+                <details>
+                    <summary>Can you review our calculations before they go to a client?</summary>
+                    <p>Yes. That is often where a review is most useful: weak points are found before the client asks about them.</p>
+                </details>
+                <details>
+                    <summary>How much does a review cost?</summary>
+                    <p>It is quoted at a fixed price after a first discussion. The price depends mainly on the size of the file and whether simulations need to be rerun.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Review%20of%20a%20CFD%20calculation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies, uses no third-party services (fonts included) and collects no personal data. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+</body>
+</html>
