@@ -447,7 +447,7 @@ strong { font-weight: 620; }
    4. Sections
    ========================================================================== */
 .section {
-    padding-block: clamp(64px, 9vw, 112px);
+    padding-block: clamp(52px, 7.5vw, 96px);
     border-top: 1px solid var(--filet);
 }
 .section-tete { max-width: 64ch; margin-bottom: clamp(28px, 4vw, 48px); }
@@ -894,6 +894,41 @@ strong { font-weight: 620; }
         text-decoration: none;
     }
 }
+
+/* --- Ajustements de mise en page ------------------------------------------- */
+.appel-mobile { display: none; }
+@media (max-width: 900px) {
+    .appel-mobile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px; height: 44px;
+        margin-right: -8px;
+        border: 1px solid var(--filet-fort);
+        border-radius: 6px;
+        background: var(--plaque);
+        color: var(--encre);
+    }
+    .appel-mobile svg { width: 19px; height: 19px; }
+}
+@media (max-width: 374px) {
+    .entete .conteneur { gap: 14px; }
+    .marque .mot { height: 14px; }
+    .marque .icone { width: 30px; height: 30px; }
+    .appel-mobile, .bouton-menu { width: 40px; height: 40px; }
+    .langue-mobile { min-width: 36px; }
+    .tableau table { font-size: 0.8rem; }
+    .tableau th, .tableau td { padding: 8px 2px; }
+}
+@media (min-width: 901px) {
+    #travaux .projets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
+    #travaux .projet { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
+}
+#travaux .avertissement { margin-top: clamp(28px, 4vw, 44px); }
+@media (max-width: 640px) {
+    .etapes li { padding-top: 0; padding-left: 54px; min-height: 38px; }
+    .etapes { row-gap: 26px; }
+}
 </style>
 </head>
 <body>
@@ -911,12 +946,13 @@ strong { font-weight: 620; }
             <a href="#demonstration" data-section>Étude de cas</a>
             <a href="#validation" data-section>Validation</a>
             <a href="#methode" data-section>Méthode</a>
-            <a href="#travaux" data-section>Travaux</a>
             <a href="#apropos" data-section>À propos</a>
+            <a href="#travaux" data-section>Travaux</a>
             <a href="/en/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
         <a href="/en/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
         <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
             <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -927,8 +963,8 @@ strong { font-weight: 620; }
         <a href="#demonstration">Étude de cas</a>
         <a href="#validation">Cas de validation</a>
         <a href="#methode">Méthode</a>
-        <a href="#travaux">Travaux</a>
         <a href="#apropos">À propos</a>
+        <a href="#travaux">Travaux</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -1346,6 +1382,39 @@ strong { font-weight: 620; }
         </div>
     </section>
 
+    <section class="section" id="apropos" aria-labelledby="titre-apropos">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-apropos">L'ingénieur derrière Lumantis</h2>
+            </div>
+            <div class="apropos">
+                <div class="apropos-texte">
+                    <p>Je suis ingénieur diplômé de l'<strong>ISAE-ENSMA</strong> (mécanique, aérotechnique et énergétique), avec un master spécialisé en combustion turbulente et diphasique.</p>
+                    <p>Mon expérience s'est construite à l'Université d'Ottawa, sur des simulations OpenFOAM d'écoulements hydrauliques menées en parallèle de mesures LIF et PIV, puis lors de mon stage de fin d'études, en recherche sur les méthodes numériques pour les écoulements compressibles multi-matériaux.</p>
+                    <p>Lumantis est une activité individuelle : vous échangez avec la personne qui fait les calculs. Je vous dis ce que le calcul permet de conclure et ce qu'il ne permet pas, et quand un sujet sort de mon périmètre, plutôt que de vous vendre une compétence que je n'ai pas.</p>
+                </div>
+                <dl class="faits">
+                    <div>
+                        <dt>Formation</dt>
+                        <dd>Ingénieur ISAE-ENSMA, master en combustion turbulente et diphasique</dd>
+                    </div>
+                    <div>
+                        <dt>Expérience</dt>
+                        <dd>Méthodes numériques pour les écoulements compressibles (stage de recherche, 6 mois), écoulements hydrauliques (Université d'Ottawa)</dd>
+                    </div>
+                    <div>
+                        <dt>Outils</dt>
+                        <dd>OpenFOAM, ParaView, Python, C++, Cantera, Linux</dd>
+                    </div>
+                    <div>
+                        <dt>Langues</dt>
+                        <dd>Français, anglais courant (C1)</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
     <section class="section" id="travaux" aria-labelledby="titre-travaux">
         <div class="conteneur">
             <div class="section-tete">
@@ -1398,39 +1467,6 @@ strong { font-weight: 620; }
 
             </div>
             <p class="avertissement">Ces travaux ont été réalisés dans un cadre académique ou de recherche. Les études menées pour des clients sous accord de confidentialité ne sont pas présentées ici.</p>
-        </div>
-    </section>
-
-    <section class="section" id="apropos" aria-labelledby="titre-apropos">
-        <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-apropos">L'ingénieur derrière Lumantis</h2>
-            </div>
-            <div class="apropos">
-                <div class="apropos-texte">
-                    <p>Je suis ingénieur diplômé de l'<strong>ISAE-ENSMA</strong> (mécanique, aérotechnique et énergétique), avec un master spécialisé en combustion turbulente et diphasique.</p>
-                    <p>Mon expérience s'est construite à l'Université d'Ottawa, sur des simulations OpenFOAM d'écoulements hydrauliques menées en parallèle de mesures LIF et PIV, puis lors de mon stage de fin d'études, en recherche sur les méthodes numériques pour les écoulements compressibles multi-matériaux.</p>
-                    <p>Lumantis est une activité individuelle : vous échangez avec la personne qui fait les calculs. Je vous dis ce que le calcul permet de conclure et ce qu'il ne permet pas, et quand un sujet sort de mon périmètre, plutôt que de vous vendre une compétence que je n'ai pas.</p>
-                </div>
-                <dl class="faits">
-                    <div>
-                        <dt>Formation</dt>
-                        <dd>Ingénieur ISAE-ENSMA, master en combustion turbulente et diphasique</dd>
-                    </div>
-                    <div>
-                        <dt>Expérience</dt>
-                        <dd>Méthodes numériques pour les écoulements compressibles (stage de recherche, 6 mois), écoulements hydrauliques (Université d'Ottawa)</dd>
-                    </div>
-                    <div>
-                        <dt>Outils</dt>
-                        <dd>OpenFOAM, ParaView, Python, C++, Cantera, Linux</dd>
-                    </div>
-                    <div>
-                        <dt>Langues</dt>
-                        <dd>Français, anglais courant (C1)</dd>
-                    </div>
-                </dl>
-            </div>
         </div>
     </section>
 

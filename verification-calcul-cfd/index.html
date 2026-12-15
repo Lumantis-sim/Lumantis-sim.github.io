@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://lumantis-sim.github.io/verification-calcul-cfd/">
 <meta property="og:title" content="Vérification et relecture de calculs CFD | Lumantis">
 <meta property="og:description" content="Relecture indépendante d'un calcul CFD avant une décision : mise en données, maillage, convergence, incertitude numérique. Avis écrit, contrôles sous OpenFOAM.">
-<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-verification-calcul-cfd.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
 ]
 </script>
 </head>
-<body>
+<body class="page-service">
 
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
@@ -95,6 +95,7 @@
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
         <a href="/en/cfd-calculation-review/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
         <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
             <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -127,6 +128,7 @@
     <section class="section" aria-labelledby="titre-s0">
         <div class="conteneur">
             <div class="section-tete"><h2 id="titre-s0">Les points que je contrôle</h2></div>
+            <div class="deux-colonnes">
             <div class="texte">
 <ul>
 <li>La géométrie, les conditions aux limites et les propriétés physiques, comparées à la situation réelle.</li>
@@ -136,6 +138,30 @@
 <li>L'incertitude numérique sur les grandeurs qui servent à décider, estimée sur plusieurs maillages (méthode GCI).</li>
 <li>La cohérence entre les résultats et les conclusions du rapport.</li>
 </ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Trois maillages, grossier, moyen et fin : la grandeur suivie converge vers une valeur extrapolée, et l'écart donne l'incertitude numérique</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="20">Effet du maillage sur une grandeur suivie</text>
+<rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+<text class="froid" x="420" y="121" text-anchor="end">incertitude numérique (GCI)</text>
+<path class="trait" d="M50 44 V220 H428"/>
+<text x="428" y="242" text-anchor="end">taille de maille h</text>
+<text x="50" y="238" text-anchor="middle">0</text>
+<text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">grandeur suivie</text>
+<path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+<circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<text x="60" y="94">valeur extrapolée (h → 0)</text>
+<circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+<circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+<circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+<text class="fort" x="130" y="148" text-anchor="middle">fin</text>
+<text class="fort" x="210" y="160" text-anchor="middle">moyen</text>
+<text class="fort" x="330" y="198" text-anchor="middle">grossier</text></svg>
+                </div>
+                <figcaption>Trois maillages de plus en plus fins donnent la valeur vers laquelle tend le calcul, et l'incertitude due au maillage.</figcaption>
+            </figure>
             </div>
         </div>
     </section>

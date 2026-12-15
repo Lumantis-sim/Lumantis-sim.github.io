@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://lumantis-sim.github.io/en/cfd-calculation-review/">
 <meta property="og:title" content="Independent review of CFD calculations | Lumantis">
 <meta property="og:description" content="Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.">
-<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-cfd-calculation-review.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
 ]
 </script>
 </head>
-<body>
+<body class="page-service">
 
 <a class="lien-evitement" href="#contenu">Skip to content</a>
 
@@ -95,6 +95,7 @@
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
         <a href="/verification-calcul-cfd/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
         <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
             <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -127,6 +128,7 @@
     <section class="section" aria-labelledby="titre-s0">
         <div class="conteneur">
             <div class="section-tete"><h2 id="titre-s0">What I check</h2></div>
+            <div class="deux-colonnes">
             <div class="texte">
 <ul>
 <li>Geometry, boundary conditions and physical properties, compared with the real situation.</li>
@@ -136,6 +138,30 @@
 <li>The numerical uncertainty on the quantities used for the decision, estimated on several meshes (GCI method).</li>
 <li>Whether the conclusions of the report follow from the results.</li>
 </ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Three meshes, coarse, medium and fine: the monitored quantity converges towards an extrapolated value, and the spread gives the numerical uncertainty</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="20">Mesh effect on a monitored quantity</text>
+<rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+<text class="froid" x="420" y="121" text-anchor="end">numerical uncertainty (GCI)</text>
+<path class="trait" d="M50 44 V220 H428"/>
+<text x="428" y="242" text-anchor="end">cell size h</text>
+<text x="50" y="238" text-anchor="middle">0</text>
+<text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">monitored quantity</text>
+<path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+<circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<text x="60" y="94">extrapolated value (h → 0)</text>
+<circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+<circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+<circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+<text class="fort" x="130" y="148" text-anchor="middle">fine</text>
+<text class="fort" x="210" y="160" text-anchor="middle">medium</text>
+<text class="fort" x="330" y="198" text-anchor="middle">coarse</text></svg>
+                </div>
+                <figcaption>Three increasingly fine meshes give the value the simulation tends towards, and the uncertainty due to the mesh.</figcaption>
+            </figure>
             </div>
         </div>
     </section>
