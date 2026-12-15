@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | Lumantis</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+@font-face {
+    font-family: "Archivo";
+    src: url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations"),
+         url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+:root { color-scheme: light; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f4f6f8;
+    color: #13213a;
+    font-family: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+    line-height: 1.6;
+}
+main { max-width: 34rem; padding: 32px 20px; }
+img { display: block; margin-bottom: 28px; }
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-stretch: 72%;
+    font-weight: 630;
+    line-height: 1.05;
+}
+p { margin: 0 0 24px; color: #4e5f74; }
+a.bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 6px;
+    background: #16325c;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+a.bouton:hover { background: #0f2747; }
+a:focus-visible { outline: 2px solid #1b7a99; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+    <img src="/assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+    <h1>Cette page n'existe pas</h1>
+    <p>Le lien est peut-être ancien ou mal recopié. Tout le site tient sur une seule page : vous y trouverez les prestations, l'étude de cas et le contact.</p>
+    <a class="bouton" href="/">Revenir à l'accueil</a>
+</main>
+</body>
+</html>
