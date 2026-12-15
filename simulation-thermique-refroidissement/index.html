@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulation thermique et refroidissement par CFD | Lumantis</title>
-<meta name="description" content="Simulation CFD des transferts de chaleur : refroidissement d&#x27;équipements, échangeurs, convection naturelle et forcée. Comparer des solutions avant prototype.">
+<meta name="description" content="Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f4f6f8">
 <meta name="color-scheme" content="light">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Lumantis">
 <meta property="og:url" content="https://lumantis-sim.github.io/simulation-thermique-refroidissement/">
 <meta property="og:title" content="Simulation thermique et refroidissement par CFD | Lumantis">
-<meta property="og:description" content="Simulation CFD des transferts de chaleur : refroidissement d&#x27;équipements, échangeurs, convection naturelle et forcée. Comparer des solutions avant prototype.">
+<meta property="og:description" content="Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.">
 <meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
     "@type": "Service",
     "name": "Simulation thermique et refroidissement",
     "serviceType": "Simulation thermique et refroidissement",
-    "description": "Simulation CFD des transferts de chaleur : refroidissement d'équipements, échangeurs, convection naturelle et forcée. Comparer des solutions avant prototype.",
+    "description": "Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.",
     "url": "https://lumantis-sim.github.io/simulation-thermique-refroidissement/",
     "areaServed": [
       {
@@ -110,123 +110,102 @@
         <div class="conteneur">
             <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Thermique et refroidissement</span></nav>
             <h1>Simulation thermique et refroidissement</h1>
-            <p class="chapeau">Températures maximales, points chauds, efficacité d&#x27;un refroidissement : la simulation CFD compare plusieurs solutions avant de fabriquer un prototype, et dit avec quelle confiance.</p>
+            <p class="chapeau">Un équipement chauffe trop, ou vous hésitez entre deux façons de le refroidir. Je calcule les températures et l'écoulement de l'air ou du liquide pour comparer les solutions avant de fabriquer un prototype.</p>
             <div class="actions">
-                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
-                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#validation">Voir le cas de validation</a>
             </div>
         </div>
     </section>
 
     <section class="section" aria-labelledby="titre-s0">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-s0">Ce que l'étude permet de décider</h2></div>
-            <div class="texte"><ul>
-<li>Vérifier qu'une pièce ou un composant reste sous sa température limite.</li>
-<li>Comparer des solutions de refroidissement : ventilation, ailettes, débit, position des entrées et des sorties d'air.</li>
-<li>Comprendre un échauffement constaté en service, et tester une correction.</li>
-<li>Dimensionner un échange de chaleur : coefficients d'échange, pertes de charge, répartition des débits.</li>
+            <div class="section-tete"><h2 id="titre-s0">Les cas que je traite</h2></div>
+            <div class="texte">
+<p>Des armoires et des locaux techniques ventilés, des pièces refroidies par un flux d'air ou d'eau, des échangeurs, des écoulements où c'est la chaleur qui met le fluide en mouvement. Quand la chaleur traverse des pièces solides et que cela pèse sur le résultat, je calcule le fluide et le solide ensemble : c'est le transfert couplé, que fait le solveur chtMultiRegionFoam d'OpenFOAM.</p>
+<p>Les questions qui reviennent le plus :</p>
+<ul>
+<li>la pièce reste-t-elle sous sa température limite, et avec quelle marge ?</li>
+<li>où sont les points chauds, et pourquoi à cet endroit ?</li>
+<li>que gagne-t-on en augmentant le débit, en ajoutant des ailettes ou en déplaçant une entrée d'air ?</li>
+<li>quel débit faut-il, et quelle perte de charge cela crée-t-il ?</li>
 </ul>
-<p>Les calculs couvrent la convection naturelle et forcée, et la conduction dans les parois et les pièces quand elle compte (transfert couplé fluide-solide).</p>
             </div>
         </div>
     </section>
 
     <section class="section" aria-labelledby="titre-s1">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-s1">Savoir de combien le calcul peut se tromper</h2></div>
-            <div class="texte"><p>Quand deux solutions sont proches, la vraie question n'est pas seulement laquelle est la meilleure, mais si l'écart calculé dépasse l'incertitude du calcul. Chaque étude chiffre cette incertitude (convergence, sensibilité au maillage) et, quand des mesures existent, compare.</p>
-<p>Le cas de validation publié sur ce site en est un exemple : sur le transfert de chaleur d'une cavité en convection naturelle turbulente, l'incertitude numérique est de 0,3&nbsp;% et l'écart à la mesure de 14&nbsp;%. L'écart vient donc du modèle de turbulence, pas du maillage, et le rapport le dit.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="titre-livrables">
-        <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-livrables">Ce que vous recevez</h2></div>
+            <div class="section-tete"><h2 id="titre-s1">Quand deux solutions sont proches</h2></div>
             <div class="deux-colonnes">
-                <dl class="fiche">
-                    <div>
-                        <dt>Champs</dt>
-                        <dd>Températures et vitesses, points chauds, lignes de courant.</dd>
-                    </div>
-                    <div>
-                        <dt>Tableau de décision</dt>
-                        <dd>Températures maximales, pertes de charge et débits pour chaque solution, avec leur incertitude.</dd>
-                    </div>
-                    <div>
-                        <dt>Qualité du calcul</dt>
-                        <dd>Convergence, bilans de masse et d&#x27;énergie, sensibilité au maillage, comparaison aux mesures.</dd>
-                    </div>
-                    <div>
-                        <dt>Format</dt>
-                        <dd>Rapport en français ou en anglais, figures, vidéos si utile, réunion.</dd>
-                    </div>
-                </dl>
-                <figure class="figure-service">
-                    <div class="planche-cadre">
-                        <img src="/validation/champ.webp" alt="Champ de température et lignes de courant dans une cavité en convection naturelle turbulente" width="1555" height="660" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption>Cas de validation : convection naturelle dans une cavité, mesures d'Ampofo et Karayiannis (2003). <a href="/#validation">Voir le cas complet</a>.</figcaption>
-                </figure>
+            <div class="texte">
+<p>Si le calcul donne 3 °C d'écart entre deux solutions, il faut encore savoir si cet écart dépasse l'erreur du calcul. Je chiffre donc l'incertitude numérique sur les grandeurs qui servent à décider, en refaisant le calcul sur plusieurs maillages, et je compare aux mesures quand il y en a.</p>
+<p>Sur le cas de validation publié ici, une cavité d'air chauffée d'un côté et refroidie de l'autre, l'incertitude numérique sur le transfert de chaleur est de 0,3 % et l'écart avec la mesure de 14 %. L'écart vient donc du modèle de turbulence, pas du maillage, et c'est écrit dans le rapport.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre">
+                    <img src="/validation/champ.webp" alt="Champ de température et lignes de courant dans une cavité en convection naturelle turbulente" width="1555" height="660" loading="lazy" decoding="async">
+                </div>
+                <figcaption>Température et lignes de courant dans la cavité, comparées aux mesures d'Ampofo et Karayiannis (2003). <a href="/#validation">Voir le cas complet</a>.</figcaption>
+            </figure>
             </div>
         </div>
     </section>
 
-    <section class="section" aria-labelledby="titre-deroule">
+    <section class="section" aria-labelledby="titre-s2">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-deroule">Comment se déroule l'étude</h2></div>
-            <ol class="etapes">
-                <li>
-                    <h3>Cadrage</h3>
-                    <p>Puissances dissipées, conditions de fonctionnement et critères de décision : température maximale, perte de charge.</p>
-                </li>
-                <li>
-                    <h3>Modèle</h3>
-                    <p>CAO, matériaux, maillage du fluide et, si besoin, des pièces solides.</p>
-                </li>
-                <li>
-                    <h3>Calcul et vérification</h3>
-                    <p>Solution de référence, contrôles de convergence et de maillage, comparaison aux mesures disponibles.</p>
-                </li>
-                <li>
-                    <h3>Comparaison et rapport</h3>
-                    <p>Variantes calculées dans les mêmes conditions, tableau de décision, rapport et réunion.</p>
-                </li>
-            </ol>
+            <div class="section-tete"><h2 id="titre-s2">Ce que vous recevez</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Un tableau de comparaison</dt>
+                    <dd>Pour chaque solution : températures maximales, débits et pertes de charge, avec leur incertitude.</dd>
+                </div>
+                <div>
+                    <dt>Les champs de température et de vitesse</dt>
+                    <dd>Coupes, points chauds, lignes de courant.</dd>
+                </div>
+                <div>
+                    <dt>Les contrôles du calcul</dt>
+                    <dd>Convergence, bilans de masse et d'énergie, effet du maillage.</dd>
+                </div>
+                <div>
+                    <dt>Un rapport et une réunion</dt>
+                    <dd>Rapport en français ou en anglais, puis une réunion pour en discuter.</dd>
+                </div>
+            </dl>
         </div>
     </section>
 
-    <section class="section" aria-labelledby="titre-besoins">
+    <section class="section" aria-labelledby="titre-s3">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-besoins">Ce dont j'ai besoin pour commencer</h2></div>
+            <div class="section-tete"><h2 id="titre-s3">Les données dont j'ai besoin</h2></div>
             <div class="texte">
 <ul>
-<li>La CAO de l&#x27;équipement ou de la zone étudiée.</li>
-<li>Les puissances dissipées et leur répartition.</li>
-<li>Les conditions de fonctionnement : débits, températures, environnement.</li>
-<li>Les propriétés des matériaux et les critères de décision.</li>
-<li>Les mesures existantes, s&#x27;il y en a.</li>
+<li>La CAO de l'équipement, ou de la partie à étudier.</li>
+<li>Les puissances dissipées et l'endroit où elles le sont.</li>
+<li>Les conditions de fonctionnement : débits, températures d'entrée, ambiance.</li>
+<li>Les matériaux, si les pièces solides sont modélisées.</li>
+<li>La température à ne pas dépasser, ou le critère qui servira à choisir.</li>
 </ul>
             </div>
         </div>
     </section>
 
-    <section class="section" aria-labelledby="titre-faq">
+    <section class="section" aria-labelledby="titre-s4">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-faq">Questions fréquentes</h2></div>
+            <div class="section-tete"><h2 id="titre-s4">Questions fréquentes</h2></div>
             <div class="questions">
                 <details>
-                    <summary>Faites-vous des calculs instationnaires ?</summary>
-                    <p>Oui, quand le régime transitoire compte : démarrage, cycles de charge, arrêt d&#x27;une ventilation.</p>
+                    <summary>Le régime transitoire peut-il être calculé ?</summary>
+                    <p>Oui : démarrage, montée en température, arrêt d'une ventilation. C'est plus long à calculer qu'un régime établi, et le devis en tient compte.</p>
                 </details>
                 <details>
                     <summary>Nos mesures peuvent-elles servir ?</summary>
-                    <p>Oui, et c&#x27;est recommandé : elles valident le modèle de la situation actuelle avant de comparer les variantes. Même quelques points de température suffisent.</p>
+                    <p>Oui, c'est même conseillé. On cale d'abord le modèle sur la situation actuelle, puis on compare les variantes. Quelques thermocouples bien placés suffisent souvent.</p>
                 </details>
                 <details>
-                    <summary>Avec quel logiciel ?</summary>
-                    <p>OpenFOAM : aucune licence à acheter ni à refacturer, et des fichiers de calcul que vous pouvez archiver.</p>
+                    <summary>Pourquoi OpenFOAM ?</summary>
+                    <p>C'est un code libre et reconnu. Il n'y a pas de licence à refacturer, et les fichiers de calcul peuvent être archivés et relancés plus tard.</p>
                 </details>
             </div>
         </div>
@@ -236,18 +215,18 @@
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-contact">Parlons de votre projet</h2>
-                <p>Décrivez le besoin en quelques lignes : je vous réponds rapidement, et je vous dis franchement si le sujet sort de mon périmètre.</p>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
             </div>
             <div class="actions">
-                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
                 <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
             </div>
             <h3 class="services-titre">Autres prestations</h3>
             <ul class="autres-services">
-                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d&#x27;entrepôts et de locaux<span>Température et flux d&#x27;air, été comme hiver</span></a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
                 <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
-                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort pour bureaux d&#x27;études</span></a></li>
-                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Ce qu&#x27;un calcul permet de conclure</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
             </ul>
         </div>
     </section>

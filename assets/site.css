@@ -808,28 +808,6 @@ strong { font-weight: 620; }
     .panneau[hidden] { display: block !important; }
     .section { padding-block: 24px; }
 }
-
-/* --- Pages de prestation ------------------------------------------------------ */
-.fil { margin: 0 0 20px; color: var(--discret); font-size: 0.92rem; }
-.fil a { color: var(--discret); }
-.fil span { color: var(--doux); }
-.service-intro { padding-block: clamp(36px, 6vw, 72px) clamp(36px, 5vw, 56px); }
-.service-intro h1 { max-width: 15em; font-size: clamp(2.2rem, 5.4vw, 4rem); }
-.texte { max-width: 68ch; color: var(--doux); }
-.texte strong { color: var(--encre); }
-.texte ul { margin: 0 0 1em; padding-left: 1.2em; }
-.texte li { margin-bottom: 8px; }
-.texte li::marker { color: var(--discret); }
-.deux-colonnes {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-}
-.figure-service { margin: 0; }
-.figure-service .planche-cadre img { width: 100%; height: auto; }
-.figure-service figcaption { margin-top: 10px; color: var(--discret); font-size: 0.9rem; }
-.figure-service figcaption a { color: var(--nuit); }
 .autres-services {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -862,6 +840,34 @@ strong { font-weight: 620; }
 .services-titre { margin: clamp(40px, 5vw, 56px) 0 16px; }
 .domaines dt a { color: inherit; text-decoration-color: var(--filet-fort); }
 .domaines dt a:hover { text-decoration-color: var(--nuit); }
+@media (min-width: 641px) and (max-width: 1100px) {
+    #prestations .autres-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* --- Pages de prestation ------------------------------------------------------ */
+.fil { margin: 0 0 20px; color: var(--discret); font-size: 0.92rem; }
+.fil a { color: var(--discret); }
+.fil span { color: var(--doux); }
+.service-intro { padding-block: clamp(36px, 6vw, 72px) clamp(36px, 5vw, 56px); }
+.service-intro h1 { max-width: 15em; font-size: clamp(2.2rem, 5.4vw, 4rem); }
+.texte { max-width: 68ch; color: var(--doux); }
+.texte p + p { margin-top: 1em; }
+.texte strong { color: var(--encre); }
+.texte ul { margin: 0.4em 0 1em; padding-left: 1.2em; }
+.texte li { margin-bottom: 8px; }
+.texte li::marker { color: var(--discret); }
+.texte a { color: var(--nuit); }
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+.fiche.large { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); max-width: 980px; }
+.figure-service { margin: 0; }
+.figure-service .planche-cadre img { width: 100%; height: auto; }
+.figure-service figcaption { margin-top: 10px; color: var(--discret); font-size: 0.9rem; }
+.figure-service figcaption a { color: var(--nuit); }
 @media (max-width: 900px) {
-    .deux-colonnes { grid-template-columns: minmax(0, 1fr); }
+    .deux-colonnes, .fiche.large { grid-template-columns: minmax(0, 1fr); }
 }

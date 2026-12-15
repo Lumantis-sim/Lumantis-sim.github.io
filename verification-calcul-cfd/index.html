@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vérification et relecture de calculs CFD | Lumantis</title>
-<meta name="description" content="Relecture indépendante d&#x27;un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.">
+<meta name="description" content="Relecture indépendante d'un calcul CFD avant une décision : mise en données, maillage, convergence, incertitude numérique. Avis écrit, contrôles sous OpenFOAM.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f4f6f8">
 <meta name="color-scheme" content="light">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Lumantis">
 <meta property="og:url" content="https://lumantis-sim.github.io/verification-calcul-cfd/">
 <meta property="og:title" content="Vérification et relecture de calculs CFD | Lumantis">
-<meta property="og:description" content="Relecture indépendante d&#x27;un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.">
+<meta property="og:description" content="Relecture indépendante d'un calcul CFD avant une décision : mise en données, maillage, convergence, incertitude numérique. Avis écrit, contrôles sous OpenFOAM.">
 <meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
     "@type": "Service",
     "name": "Relecture et vérification de calculs CFD",
     "serviceType": "Relecture et vérification de calculs CFD",
-    "description": "Relecture indépendante d'un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.",
+    "description": "Relecture indépendante d'un calcul CFD avant une décision : mise en données, maillage, convergence, incertitude numérique. Avis écrit, contrôles sous OpenFOAM.",
     "url": "https://lumantis-sim.github.io/verification-calcul-cfd/",
     "areaServed": [
       {
@@ -110,110 +110,74 @@
         <div class="conteneur">
             <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Relecture et vérification</span></nav>
             <h1>Relecture et vérification de calculs CFD</h1>
-            <p class="chapeau">Un calcul va servir à une décision : valider une conception, répondre à un client, choisir entre deux solutions. Un regard extérieur dit ce que ce calcul permet vraiment de conclure.</p>
+            <p class="chapeau">Un calcul va servir à valider une conception, à répondre à un client ou à choisir entre deux solutions. Avant que vous vous engagiez, je le relis de bout en bout et je vous dis jusqu'où on peut se fier à ses résultats.</p>
             <div class="actions">
-                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
-                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#validation">Voir le cas de validation</a>
             </div>
         </div>
     </section>
 
     <section class="section" aria-labelledby="titre-s0">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-s0">Ce que je vérifie</h2></div>
-            <div class="texte"><ul>
-<li><strong>Mise en données :</strong> géométrie, conditions aux limites, propriétés physiques, modèles choisis.</li>
-<li><strong>Maillage :</strong> qualité, résolution près des parois, sensibilité des résultats au maillage.</li>
-<li><strong>Convergence :</strong> résidus, stabilité des grandeurs suivies, bilans de masse et d'énergie.</li>
-<li><strong>Incertitude numérique :</strong> estimée par raffinement du maillage (indice GCI) sur les grandeurs qui servent à la décision.</li>
-<li><strong>Comparaison :</strong> avec des mesures ou des références publiées, quand elles existent.</li>
-<li><strong>Conclusions :</strong> cohérence entre les résultats et ce que le rapport en tire.</li>
-</ul>
-<p>Pour des calculs OpenFOAM ou STAR-CCM+, je peux reprendre les fichiers et refaire des calculs de contrôle. Pour un autre logiciel, la relecture s'appuie sur le rapport, les journaux de calcul et les résultats exportés.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="titre-livrables">
-        <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-livrables">Ce que vous recevez</h2></div>
-            <div class="deux-colonnes">
-                <dl class="fiche">
-                    <div>
-                        <dt>Avis écrit</dt>
-                        <dd>Ce que le calcul permet de conclure, ses limites, et les points à reprendre classés par importance.</dd>
-                    </div>
-                    <div>
-                        <dt>Calculs de contrôle</dt>
-                        <dd>Refaits si nécessaire, sur devis préalable.</dd>
-                    </div>
-                    <div>
-                        <dt>Échange</dt>
-                        <dd>Une réunion pour passer l&#x27;avis en revue avec vous.</dd>
-                    </div>
-                </dl>
-                <figure class="figure-service">
-                    <div class="planche-cadre">
-                        <img src="/validation/maillages.webp" alt="Trois maillages de finesse croissante, resserrés vers les parois" width="1583" height="505" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption>Trois maillages de finesse croissante : la base de l'estimation de l'incertitude numérique. <a href="/#validation">Voir le cas de validation</a>.</figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="titre-deroule">
-        <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-deroule">Comment se déroule l'étude</h2></div>
-            <ol class="etapes">
-                <li>
-                    <h3>Envoi</h3>
-                    <p>Le rapport, les fichiers ou résultats disponibles, et la question à laquelle le calcul doit répondre.</p>
-                </li>
-                <li>
-                    <h3>Relecture</h3>
-                    <p>Contrôle de la mise en données, du maillage, de la convergence et des conclusions.</p>
-                </li>
-                <li>
-                    <h3>Contrôles</h3>
-                    <p>Calculs de vérification si nécessaire, après accord sur le devis.</p>
-                </li>
-                <li>
-                    <h3>Avis</h3>
-                    <p>Avis écrit et réunion d&#x27;échange.</p>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="titre-besoins">
-        <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-besoins">Ce dont j'ai besoin pour commencer</h2></div>
+            <div class="section-tete"><h2 id="titre-s0">Les points que je contrôle</h2></div>
             <div class="texte">
 <ul>
-<li>Le rapport de calcul et, si possible, les fichiers ou les résultats exportés.</li>
-<li>Les journaux de calcul (résidus, grandeurs suivies).</li>
-<li>La décision que le calcul doit éclairer.</li>
+<li>La géométrie, les conditions aux limites et les propriétés physiques, comparées à la situation réelle.</li>
+<li>Le choix des modèles, en particulier le modèle de turbulence et le traitement près des parois.</li>
+<li>La qualité du maillage et l'effet de sa finesse sur les résultats.</li>
+<li>La convergence : résidus, stabilité des grandeurs suivies, bilans de masse et d'énergie.</li>
+<li>L'incertitude numérique sur les grandeurs qui servent à décider, estimée sur plusieurs maillages (méthode GCI).</li>
+<li>La cohérence entre les résultats et les conclusions du rapport.</li>
 </ul>
             </div>
         </div>
     </section>
 
-    <section class="section" aria-labelledby="titre-faq">
+    <section class="section" aria-labelledby="titre-s1">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-faq">Questions fréquentes</h2></div>
+            <div class="section-tete"><h2 id="titre-s1">Selon le logiciel utilisé</h2></div>
+            <div class="texte">
+<p>Si le calcul a été fait sous OpenFOAM, je reprends directement les fichiers. Je peux relancer un cas, raffiner le maillage ou tester une hypothèse.</p>
+<p>S'il a été fait avec un code commercial (Fluent, STAR-CCM+ ou un autre), je n'ouvre pas les fichiers natifs, faute de licence. La relecture s'appuie alors sur le rapport, les historiques de convergence et les résultats exportés. Si un doute subsiste, je peux refaire un calcul de contrôle indépendant sous OpenFOAM sur la même géométrie, après accord sur un devis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Ce que vous recevez</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Un avis écrit de quelques pages. Il dit ce que le calcul permet de conclure et avec quelle confiance, puis liste les points à reprendre, du plus important au moins important.</p>
+<p>On en discute ensuite en réunion. Les calculs de contrôle, s'il en faut, font l'objet d'un devis séparé.</p>
+<p>Pour commencer, il me faut le rapport de calcul, les fichiers s'ils sont sous OpenFOAM ou sinon les résultats exportés et les historiques de convergence, et la décision que le calcul doit éclairer.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre">
+                    <img src="/validation/profils.webp" alt="Vitesse, température et Nusselt local : trois maillages comparés aux mesures" width="1473" height="436" loading="lazy" decoding="async">
+                </div>
+                <figcaption>Sur le <a href="/#validation">cas de validation</a>, trois maillages comparés aux mesures : le type de contrôle appliqué à un calcul relu.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Questions fréquentes</h2></div>
             <div class="questions">
                 <details>
-                    <summary>Le calcul vient d&#x27;un prestataire : la relecture reste-t-elle confidentielle ?</summary>
-                    <p>Oui. Je ne contacte pas le prestataire sans votre accord, et l&#x27;avis vous est remis à vous seul.</p>
+                    <summary>Le calcul vient d'un prestataire. Sera-t-il prévenu ?</summary>
+                    <p>Non, sauf si vous le souhaitez. L'avis vous est remis à vous seul.</p>
                 </details>
                 <details>
-                    <summary>Pouvez-vous vérifier nos calculs avant envoi à un client ?</summary>
-                    <p>Oui, c&#x27;est souvent le cas le plus utile : les points faibles sont repérés avant que le client ne les trouve.</p>
+                    <summary>Pouvez-vous relire nos calculs avant envoi à un client ?</summary>
+                    <p>Oui. C'est souvent là que la relecture sert le plus : les points faibles sont repérés avant que le client ne pose la question.</p>
                 </details>
                 <details>
                     <summary>Combien coûte une relecture ?</summary>
-                    <p>Elle est chiffrée au forfait après un premier échange, selon le volume du dossier et la nécessité de refaire des calculs.</p>
+                    <p>Elle est chiffrée au forfait après un premier échange. Le prix dépend surtout du volume du dossier et du besoin de refaire des calculs.</p>
                 </details>
             </div>
         </div>
@@ -223,18 +187,18 @@
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-contact">Parlons de votre projet</h2>
-                <p>Décrivez le besoin en quelques lignes : je vous réponds rapidement, et je vous dis franchement si le sujet sort de mon périmètre.</p>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
             </div>
             <div class="actions">
-                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
                 <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
             </div>
             <h3 class="services-titre">Autres prestations</h3>
             <ul class="autres-services">
-                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d&#x27;entrepôts et de locaux<span>Température et flux d&#x27;air, été comme hiver</span></a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
                 <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
-                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, solutions comparées</span></a></li>
-                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort pour bureaux d&#x27;études</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, ventilation, échangeurs</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
             </ul>
         </div>
     </section>
