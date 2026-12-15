@@ -839,6 +839,41 @@ strong { font-weight: 620; }
     .panneau[hidden] { display: block !important; }
     .section { padding-block: 24px; }
 }
+.autres-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.autres-services a {
+    display: block;
+    height: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--filet-fort);
+    border-radius: var(--rayon);
+    background: var(--plaque);
+    color: var(--encre);
+    font-weight: 620;
+    font-stretch: 90%;
+    text-decoration: none;
+}
+.autres-services a:hover { border-color: var(--nuit); }
+.autres-services a span {
+    display: block;
+    margin-top: 4px;
+    color: var(--discret);
+    font-size: 0.92rem;
+    font-weight: 400;
+    font-stretch: 100%;
+}
+.services-titre { margin: clamp(40px, 5vw, 56px) 0 16px; }
+.domaines dt a { color: inherit; text-decoration-color: var(--filet-fort); }
+.domaines dt a:hover { text-decoration-color: var(--nuit); }
+@media (min-width: 641px) and (max-width: 1100px) {
+    #prestations .autres-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -997,18 +1032,26 @@ strong { font-weight: 620; }
                     <dd>Vagues, gouttes, sillages d'obstacles</dd>
                 </div>
                 <div>
-                    <dt>Thermique et combustion</dt>
+                    <dt><a href="simulation-thermique-refroidissement/">Thermique et combustion</a></dt>
                     <dd>Convection, refroidissement, échangeurs, flammes</dd>
                 </div>
                 <div>
-                    <dt>Aéraulique et thermique de locaux</dt>
+                    <dt><a href="etude-aeraulique-entrepot/">Aéraulique et thermique de locaux</a></dt>
                     <dd>Ventilation, entrepôts, salles propres, stratification</dd>
                 </div>
                 <div>
-                    <dt>Produits aérauliques</dt>
+                    <dt><a href="caracterisation-grilles-bouches/">Produits aérauliques</a></dt>
                     <dd>Grilles, bouches, registres : pertes de charge, coefficient K, jets</dd>
                 </div>
             </dl>
+            <h3 class="services-titre">Le détail de chaque prestation</h3>
+            <ul class="autres-services">
+                <li><a href="etude-aeraulique-entrepot/">Aéraulique d&#x27;entrepôts et de locaux<span>Température et flux d&#x27;air, été comme hiver</span></a></li>
+                <li><a href="caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, solutions comparées</span></a></li>
+                <li><a href="sous-traitance-cfd/">Sous-traitance CFD<span>Renfort pour bureaux d&#x27;études</span></a></li>
+                <li><a href="verification-calcul-cfd/">Relecture et vérification<span>Ce qu&#x27;un calcul permet de conclure</span></a></li>
+            </ul>
         </div>
     </section>
 

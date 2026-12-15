@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification et relecture de calculs CFD | Lumantis</title>
+<meta name="description" content="Relecture indépendante d&#x27;un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<meta property="og:title" content="Vérification et relecture de calculs CFD | Lumantis">
+<meta property="og:description" content="Relecture indépendante d&#x27;un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Relecture et vérification de calculs CFD",
+    "serviceType": "Relecture et vérification de calculs CFD",
+    "description": "Relecture indépendante d'un calcul CFD : mise en données, convergence, bilans, sensibilité au maillage et incertitude numérique, avec un avis écrit.",
+    "url": "https://lumantis-sim.github.io/verification-calcul-cfd/",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Relecture et vérification",
+        "item": "https://lumantis-sim.github.io/verification-calcul-cfd/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.png" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/#methode">Méthode</a>
+            <a href="/#apropos">À propos</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Relecture et vérification</span></nav>
+            <h1>Relecture et vérification de calculs CFD</h1>
+            <p class="chapeau">Un calcul va servir à une décision : valider une conception, répondre à un client, choisir entre deux solutions. Un regard extérieur dit ce que ce calcul permet vraiment de conclure.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Ce que je vérifie</h2></div>
+            <div class="texte"><ul>
+<li><strong>Mise en données :</strong> géométrie, conditions aux limites, propriétés physiques, modèles choisis.</li>
+<li><strong>Maillage :</strong> qualité, résolution près des parois, sensibilité des résultats au maillage.</li>
+<li><strong>Convergence :</strong> résidus, stabilité des grandeurs suivies, bilans de masse et d'énergie.</li>
+<li><strong>Incertitude numérique :</strong> estimée par raffinement du maillage (indice GCI) sur les grandeurs qui servent à la décision.</li>
+<li><strong>Comparaison :</strong> avec des mesures ou des références publiées, quand elles existent.</li>
+<li><strong>Conclusions :</strong> cohérence entre les résultats et ce que le rapport en tire.</li>
+</ul>
+<p>Pour des calculs OpenFOAM ou STAR-CCM+, je peux reprendre les fichiers et refaire des calculs de contrôle. Pour un autre logiciel, la relecture s'appuie sur le rapport, les journaux de calcul et les résultats exportés.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-livrables">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-livrables">Ce que vous recevez</h2></div>
+            <div class="deux-colonnes">
+                <dl class="fiche">
+                    <div>
+                        <dt>Avis écrit</dt>
+                        <dd>Ce que le calcul permet de conclure, ses limites, et les points à reprendre classés par importance.</dd>
+                    </div>
+                    <div>
+                        <dt>Calculs de contrôle</dt>
+                        <dd>Refaits si nécessaire, sur devis préalable.</dd>
+                    </div>
+                    <div>
+                        <dt>Échange</dt>
+                        <dd>Une réunion pour passer l&#x27;avis en revue avec vous.</dd>
+                    </div>
+                </dl>
+                <figure class="figure-service">
+                    <div class="planche-cadre">
+                        <img src="/validation/maillages.webp" alt="Trois maillages de finesse croissante, resserrés vers les parois" width="1583" height="505" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Trois maillages de finesse croissante : la base de l'estimation de l'incertitude numérique. <a href="/#validation">Voir le cas de validation</a>.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-deroule">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-deroule">Comment se déroule l'étude</h2></div>
+            <ol class="etapes">
+                <li>
+                    <h3>Envoi</h3>
+                    <p>Le rapport, les fichiers ou résultats disponibles, et la question à laquelle le calcul doit répondre.</p>
+                </li>
+                <li>
+                    <h3>Relecture</h3>
+                    <p>Contrôle de la mise en données, du maillage, de la convergence et des conclusions.</p>
+                </li>
+                <li>
+                    <h3>Contrôles</h3>
+                    <p>Calculs de vérification si nécessaire, après accord sur le devis.</p>
+                </li>
+                <li>
+                    <h3>Avis</h3>
+                    <p>Avis écrit et réunion d&#x27;échange.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-besoins">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-besoins">Ce dont j'ai besoin pour commencer</h2></div>
+            <div class="texte">
+<ul>
+<li>Le rapport de calcul et, si possible, les fichiers ou les résultats exportés.</li>
+<li>Les journaux de calcul (résidus, grandeurs suivies).</li>
+<li>La décision que le calcul doit éclairer.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-faq">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-faq">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Le calcul vient d&#x27;un prestataire : la relecture reste-t-elle confidentielle ?</summary>
+                    <p>Oui. Je ne contacte pas le prestataire sans votre accord, et l&#x27;avis vous est remis à vous seul.</p>
+                </details>
+                <details>
+                    <summary>Pouvez-vous vérifier nos calculs avant envoi à un client ?</summary>
+                    <p>Oui, c&#x27;est souvent le cas le plus utile : les points faibles sont repérés avant que le client ne les trouve.</p>
+                </details>
+                <details>
+                    <summary>Combien coûte une relecture ?</summary>
+                    <p>Elle est chiffrée au forfait après un premier échange, selon le volume du dossier et la nécessité de refaire des calculs.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Décrivez le besoin en quelques lignes : je vous réponds rapidement, et je vous dis franchement si le sujet sort de mon périmètre.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Relecture%20d%27un%20calcul%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d&#x27;entrepôts et de locaux<span>Température et flux d&#x27;air, été comme hiver</span></a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, solutions comparées</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort pour bureaux d&#x27;études</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie, ne fait appel à aucun service tiers (polices comprises) et ne collecte aucune donnée personnelle. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+</body>
+</html>

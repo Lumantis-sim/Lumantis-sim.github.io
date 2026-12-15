@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perte de charge et coefficient K de bouches par CFD | Lumantis</title>
+<meta name="description" content="Caractérisation CFD de grilles et bouches de soufflage : courbes de perte de charge, coefficient K, jets et débits, protocole identique pour toute une gamme.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/caracterisation-grilles-bouches/">
+<meta property="og:title" content="Perte de charge et coefficient K de bouches par CFD | Lumantis">
+<meta property="og:description" content="Caractérisation CFD de grilles et bouches de soufflage : courbes de perte de charge, coefficient K, jets et débits, protocole identique pour toute une gamme.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Caractérisation aéraulique de grilles et de bouches de soufflage",
+    "serviceType": "Caractérisation aéraulique de grilles et bouches de soufflage",
+    "description": "Caractérisation CFD de grilles et bouches de soufflage : courbes de perte de charge, coefficient K, jets et débits, protocole identique pour toute une gamme.",
+    "url": "https://lumantis-sim.github.io/caracterisation-grilles-bouches/",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Grilles et bouches",
+        "item": "https://lumantis-sim.github.io/caracterisation-grilles-bouches/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.png" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/#methode">Méthode</a>
+            <a href="/#apropos">À propos</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Grilles et bouches</span></nav>
+            <h1>Caractérisation aéraulique de grilles et de bouches de soufflage</h1>
+            <p class="chapeau">Pour un fabricant, la simulation CFD donne les performances aérauliques propres à chaque produit, à partir de vos fichiers CAO, avec un protocole de calcul identique pour toute la gamme.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Caract%C3%A9risation%20de%20grilles%20ou%20de%20bouches&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Ce que la simulation fournit</h2></div>
+            <div class="texte"><p>Le produit est étudié seul, dans un montage conventionnel qui reproduit le principe d'un banc d'essai : un tronçon d'alimentation en amont, la bouche, puis un grand volume d'air en aval. Les pertes de charge du réseau, propres à chaque installation, sont laissées de côté.</p>
+<ul>
+<li>La courbe de perte de charge en fonction du débit, sur plusieurs points de fonctionnement.</li>
+<li>Le coefficient de perte de charge K, avec sa définition et sa section de référence écrites noir sur blanc.</li>
+<li>Les vitesses dans les sections de passage et la répartition des débits entre les fentes ou les ailettes.</li>
+<li>La direction des jets, leur portée et les zones de recirculation en sortie.</li>
+<li>Des pistes d'optimisation géométrique, chiffrées, si vous le souhaitez.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Un protocole identique pour toute la gamme</h2></div>
+            <div class="texte"><p>Le protocole est fixé et vérifié sur un premier modèle, puis appliqué à l'identique aux suivants : même montage, mêmes conditions d'entrée, même finesse de maillage, mêmes définitions. C'est ce qui rend vos références comparables entre elles, et permet d'en ajouter plus tard.</p>
+<p>Il s'inspire des méthodes d'essai normalisées des bouches (NF EN 12238, ISO 5219). Chaque résultat est livré avec son incertitude numérique, estimée en raffinant le maillage. Quand une mesure de banc existe sur l'un des produits, la comparer au calcul est le meilleur moyen de valider le protocole.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-livrables">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-livrables">Ce que vous recevez</h2></div>
+            <div class="deux-colonnes">
+                <dl class="fiche">
+                    <div>
+                        <dt>Courbes</dt>
+                        <dd>Perte de charge en fonction du débit, et loi ajustée sur la plage étudiée.</dd>
+                    </div>
+                    <div>
+                        <dt>Coefficient K</dt>
+                        <dd>Valeur, définition, section et conditions de référence.</dd>
+                    </div>
+                    <div>
+                        <dt>Écoulement</dt>
+                        <dd>Cartes de vitesse, répartition des débits, direction et portée des jets.</dd>
+                    </div>
+                    <div>
+                        <dt>Qualité du calcul</dt>
+                        <dd>Convergence et incertitude numérique sur le modèle pilote.</dd>
+                    </div>
+                    <div>
+                        <dt>Format</dt>
+                        <dd>Rapport en français ou en anglais, tableaux de résultats, réunion.</dd>
+                    </div>
+                    <div>
+                        <dt>Tarif</dt>
+                        <dd>Au forfait par modèle ; le premier inclut la mise en place du protocole, les suivants et les variantes de dimension sont à tarif dégressif.</dd>
+                    </div>
+                </dl>
+                <figure class="figure-service">
+                    <div class="planche-cadre">
+                        <img src="/validation/profils.webp" alt="Trois maillages comparés aux mesures sur un cas de référence publié" width="1473" height="436" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Exemple de vérification sur un cas de référence publié : trois maillages comparés aux mesures. <a href="/#validation">Voir le cas de validation</a>.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-deroule">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-deroule">Comment se déroule l'étude</h2></div>
+            <ol class="etapes">
+                <li>
+                    <h3>Cadrage</h3>
+                    <p>Produits, plage de débits, grandeurs attendues et définitions : pression de référence, section retenue pour K.</p>
+                </li>
+                <li>
+                    <h3>Préparation</h3>
+                    <p>Nettoyage de la CAO (STEP), montage de calcul et maillage.</p>
+                </li>
+                <li>
+                    <h3>Calcul et vérification</h3>
+                    <p>Calcul sur toute la plage de débits, contrôles de convergence et de maillage sur le modèle pilote.</p>
+                </li>
+                <li>
+                    <h3>Rapport</h3>
+                    <p>Courbes, coefficients, cartes de vitesse, fichiers de résultats et réunion.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-besoins">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-besoins">Ce dont j'ai besoin pour commencer</h2></div>
+            <div class="texte">
+<ul>
+<li>Le modèle CAO 3D (format STEP ou équivalent) et un plan coté.</li>
+<li>Le débit nominal et la plage de débits à couvrir.</li>
+<li>La liste des références et de leurs variantes de dimension.</li>
+<li>Les mesures de banc existantes, s&#x27;il y en a.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-faq">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-faq">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Faut-il un banc d&#x27;essai ?</summary>
+                    <p>Non. Mais une mesure sur l&#x27;un des produits, même un seul point, renforce beaucoup la confiance dans le protocole. Sans mesure, le rapport s&#x27;appuie sur la vérification numérique et sur des cas de référence publiés.</p>
+                </details>
+                <details>
+                    <summary>Combien de débits calculer ?</summary>
+                    <p>En général quatre à six points qui couvrent la plage d&#x27;utilisation, autour du débit nominal.</p>
+                </details>
+                <details>
+                    <summary>Mes fichiers CAO restent-ils confidentiels ?</summary>
+                    <p>Oui : accord de confidentialité signé sans difficulté, fichiers utilisés pour la seule étude et supprimés en fin de mission si vous le souhaitez.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Décrivez le besoin en quelques lignes : je vous réponds rapidement, et je vous dis franchement si le sujet sort de mon périmètre.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Caract%C3%A9risation%20de%20grilles%20ou%20de%20bouches&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d&#x27;entrepôts et de locaux<span>Température et flux d&#x27;air, été comme hiver</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, solutions comparées</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort pour bureaux d&#x27;études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Ce qu&#x27;un calcul permet de conclure</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie, ne fait appel à aucun service tiers (polices comprises) et ne collecte aucune donnée personnelle. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+</body>
+</html>
