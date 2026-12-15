@@ -29,907 +29,9 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="hero/coupe_ete.webp" as="image">
+<link rel="preload" href="hero/coupe_ete.webp" as="image" imagesrcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" imagesizes="(max-width: 1180px) 94vw, 1100px">
 
-<style>
-/* ==========================================================================
-   Polices : Archivo (licence OFL), hébergée avec le site, aucun appel externe.
-   Un seul fichier variable : graisse 100–900, largeur 62–125 %.
-   ========================================================================== */
-@font-face {
-    font-family: "Archivo";
-    src: url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations"),
-         url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
-    font-weight: 100 900;
-    font-stretch: 62% 125%;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* ==========================================================================
-   1. Repères
-   Couleurs tirées du logo : bleu nuit du mot, froid/chaud du triangle,
-   réservés aux températures.
-   ========================================================================== */
-:root {
-    color-scheme: light;
-    --papier: #f4f6f8;
-    --plaque: #ffffff;
-    --encre: #13213a;
-    --nuit: #16325c;
-    --nuit-fonce: #0f2747;
-    --doux: #4e5f74;
-    --discret: #5d6d81;
-    --filet: #d5dde6;
-    --filet-fort: #b8c4d1;
-    --froid: #2c6aa3;
-    --chaud: #b9412a;
-    --conforme: #1d6b52;
-    --soufflage: #0b6e4f;
-    --focus: #1b7a99;
-
-    --largeur: 1180px;
-    --marge: clamp(16px, 4vw, 40px);
-    --rayon: 8px;
-    --police: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-}
-
-body {
-    margin: 0;
-    background: var(--papier);
-    color: var(--encre);
-    font-family: var(--police);
-    font-size: 1.0625rem;
-    font-weight: 400;
-    font-stretch: 100%;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-}
-
-img, video { display: block; max-width: 100%; }
-
-h1, h2, h3 {
-    margin: 0;
-    color: var(--encre);
-    font-family: var(--police);
-    text-wrap: balance;
-}
-h1 {
-    font-size: clamp(2.45rem, 6.2vw, 4.7rem);
-    font-stretch: 70%;
-    font-weight: 640;
-    line-height: 0.98;
-    letter-spacing: -0.012em;
-}
-h2 {
-    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-    font-stretch: 72%;
-    font-weight: 630;
-    line-height: 1.04;
-    letter-spacing: -0.008em;
-}
-h3 {
-    font-size: 1.2rem;
-    font-stretch: 86%;
-    font-weight: 620;
-    line-height: 1.25;
-}
-p { margin: 0 0 1em; text-wrap: pretty; }
-p:last-child { margin-bottom: 0; }
-a { color: var(--nuit); text-underline-offset: 3px; }
-strong { font-weight: 620; }
-
-::selection { background: rgba(44, 106, 163, 0.22); }
-
-:where(a, button, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 4px;
-}
-
-.conteneur {
-    max-width: var(--largeur);
-    margin-inline: auto;
-    padding-inline: var(--marge);
-}
-
-.invisible {
-    position: absolute;
-    width: 1px; height: 1px;
-    margin: -1px; padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.lien-evitement {
-    position: absolute;
-    left: 16px; top: -60px;
-    z-index: 100;
-    padding: 10px 16px;
-    background: var(--nuit);
-    color: #fff;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-}
-.lien-evitement:focus { top: 12px; }
-
-/* --- Boutons -------------------------------------------------------------- */
-.bouton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 22px;
-    border: 1px solid var(--nuit);
-    border-radius: 6px;
-    background: var(--nuit);
-    color: #fff;
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    font-stretch: 92%;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-}
-.bouton:hover { background: var(--nuit-fonce); }
-.bouton-clair { background: transparent; color: var(--nuit); }
-.bouton-clair:hover { background: rgba(22, 50, 92, 0.07); }
-
-/* ==========================================================================
-   2. En-tête
-   ========================================================================== */
-.entete {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(244, 246, 248, 0.94);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-}
-@supports (backdrop-filter: blur(8px)) {
-    .entete { background: rgba(244, 246, 248, 0.82); backdrop-filter: saturate(140%) blur(10px); }
-}
-.entete.decollee { border-bottom-color: var(--filet); }
-.entete .conteneur {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    height: 68px;
-}
-
-.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.marque .icone { width: 34px; height: 34px; }
-.marque .mot { width: auto; height: 17px; }
-
-.navigation { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
-.navigation a:not(.bouton) {
-    padding: 6px 0;
-    border-bottom: 2px solid transparent;
-    color: var(--doux);
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: none;
-}
-.navigation a:not(.bouton):hover { color: var(--encre); }
-.navigation a:not(.bouton)[aria-current="true"] { color: var(--encre); border-bottom-color: var(--nuit); }
-.navigation .bouton { min-height: 38px; padding: 0 16px; font-size: 0.95rem; }
-
-.bouton-menu {
-    display: none;
-    width: 44px; height: 44px;
-    align-items: center; justify-content: center;
-    border: 1px solid var(--filet-fort);
-    border-radius: 6px;
-    background: var(--plaque);
-    color: var(--encre);
-    cursor: pointer;
-}
-.bouton-menu svg { width: 20px; height: 20px; }
-.bouton-menu .fermer { display: none; }
-.bouton-menu[aria-expanded="true"] .ouvrir { display: none; }
-.bouton-menu[aria-expanded="true"] .fermer { display: block; }
-
-.menu-mobile {
-    display: none;
-    border-top: 1px solid var(--filet);
-    background: var(--papier);
-}
-.menu-mobile.ouvert { display: block; }
-.menu-mobile a {
-    display: block;
-    padding: 14px var(--marge);
-    border-bottom: 1px solid var(--filet);
-    color: var(--encre);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-/* ==========================================================================
-   3. Accueil et sonde virtuelle
-   ========================================================================== */
-.accueil { padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 96px); }
-.accueil h1 { max-width: 15em; }
-.chapeau {
-    max-width: 60ch;
-    margin: 22px 0 28px;
-    color: var(--doux);
-    font-size: clamp(1.06rem, 1.5vw, 1.2rem);
-}
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.preuves {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 26px;
-    margin: 26px 0 0;
-    padding: 0;
-    list-style: none;
-    color: var(--doux);
-    font-size: 0.95rem;
-}
-.preuves li { position: relative; padding-left: 16px; }
-.preuves li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0.62em;
-    width: 7px; height: 7px;
-    background: var(--nuit);
-}
-.precision { margin-top: 18px; color: var(--discret); font-size: 0.92rem; }
-
-.sonde { margin: clamp(40px, 6vw, 64px) 0 0; }
-.sonde-tete {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 14px 24px;
-    margin-bottom: 14px;
-}
-.sonde-titre { margin: 0; font-weight: 620; font-stretch: 88%; font-size: 1.05rem; }
-.sonde-titre span { display: block; color: var(--discret); font-weight: 400; font-stretch: 100%; font-size: 0.9rem; }
-
-.saisons {
-    display: inline-flex;
-    padding: 3px;
-    border: 1px solid var(--filet-fort);
-    border-radius: 999px;
-    background: var(--plaque);
-}
-.saisons button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 16px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--doux);
-    font: inherit;
-    font-size: 0.93rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.saisons button::before {
-    content: "";
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--point);
-}
-.saisons [data-saison="ete"] { --point: var(--chaud); }
-.saisons [data-saison="hiver"] { --point: var(--froid); }
-.saisons button[aria-pressed="true"] { background: var(--encre); color: #fff; }
-
-.champ-zone { position: relative; }
-.champ {
-    position: relative;
-    aspect-ratio: 2400 / 900;
-    overflow: hidden;
-    border: 1px solid var(--filet-fort);
-    border-radius: var(--rayon);
-    background: #e7ecf1;
-    cursor: crosshair;
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
-}
-.champ img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.champ img[hidden] { display: none; }
-
-.bouche { position: absolute; width: 6px; pointer-events: none; }
-.bouche-souf { left: 0; top: 6.67%; height: 10%; background: var(--soufflage); }
-.bouche-rep { right: 0; top: 83.33%; height: 13.33%; background: #4a5462; }
-.repere {
-    position: absolute;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.86);
-    color: var(--encre);
-    font-size: 0.78rem;
-    font-weight: 600;
-    pointer-events: none;
-}
-.repere-souf { left: 12px; top: 19%; }
-.repere-rep { right: 14px; bottom: 19%; }
-
-.viseur {
-    position: absolute;
-    left: 25%; top: 30%;
-    width: 22px; height: 22px;
-    margin: -11px 0 0 -11px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px rgba(19, 33, 58, 0.8), 0 1px 5px rgba(19, 33, 58, 0.35);
-    pointer-events: none;
-}
-.viseur::after {
-    content: "";
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 4px; height: 4px;
-    margin: -2px;
-    border-radius: 50%;
-    background: var(--encre);
-}
-
-.lecture {
-    position: absolute;
-    left: 0; top: 0;
-    z-index: 2;
-    min-width: 168px;
-    padding: 10px 13px 11px;
-    border: 1px solid var(--filet);
-    border-radius: 6px;
-    background: var(--plaque);
-    box-shadow: 0 8px 24px rgba(19, 33, 58, 0.16);
-    pointer-events: none;
-}
-.lecture-t {
-    display: block;
-    font-size: 1.7rem;
-    font-weight: 650;
-    font-stretch: 78%;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-.lecture-pos { display: block; margin-top: 5px; color: var(--discret); font-size: 0.8rem; line-height: 1.35; }
-.lecture-etat { display: block; margin-top: 6px; font-size: 0.82rem; font-weight: 620; }
-.etat-froid { color: var(--froid); }
-.etat-chaud { color: var(--chaud); }
-.etat-ok { color: var(--conforme); }
-
-.sonde-pied {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px 32px;
-    margin-top: 16px;
-}
-.echelle { position: relative; flex: 0 1 460px; min-width: 260px; padding-top: 6px; }
-.echelle-barre {
-    height: 10px;
-    border-radius: 5px;
-    background: linear-gradient(90deg, #16325c 0%, #7fb2d8 28.57%, #f4f1ea 50%, #f2b880 71.43%, #8c1c13 100%);
-}
-.echelle-plage {
-    position: absolute;
-    left: 28.57%; top: 1px;
-    width: 42.86%; height: 20px;
-    border: 1.5px solid var(--encre);
-    border-radius: 3px;
-}
-.echelle-graduations {
-    position: relative;
-    height: 22px;
-    color: var(--discret);
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
-}
-.echelle-graduations span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; }
-.echelle-graduations span:first-child { transform: none; }
-.echelle-graduations span:last-child { transform: translateX(-100%); }
-.echelle-legende { margin: 2px 0 0; color: var(--discret); font-size: 0.85rem; }
-.sonde-aide { flex: 1 1 280px; max-width: 46ch; margin: 0; color: var(--doux); font-size: 0.95rem; }
-
-/* ==========================================================================
-   4. Sections
-   ========================================================================== */
-.section {
-    padding-block: clamp(52px, 7.5vw, 96px);
-    border-top: 1px solid var(--filet);
-}
-.section-tete { max-width: 64ch; margin-bottom: clamp(28px, 4vw, 48px); }
-.section-tete p { margin-top: 14px; color: var(--doux); }
-
-/* --- Prestations ---------------------------------------------------------- */
-.blocs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 40px);
-}
-.bloc { padding-top: 18px; border-top: 2px solid var(--encre); }
-.bloc h3 { margin-bottom: 8px; }
-.bloc p { color: var(--doux); }
-.bloc ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--doux); font-size: 0.98rem; }
-.bloc li { margin-bottom: 6px; }
-.bloc li::marker { color: var(--discret); }
-
-.domaines {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px clamp(20px, 2.6vw, 32px);
-    margin: clamp(40px, 5vw, 60px) 0 0;
-    padding-top: 22px;
-    border-top: 1px solid var(--filet);
-}
-.domaines div { margin: 0; }
-.domaines dt { font-weight: 620; font-stretch: 88%; }
-.domaines dd { margin: 2px 0 0; color: var(--discret); font-size: 0.93rem; }
-
-/* --- Étude de cas ------------------------------------------------------------ */
-.cas {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-}
-.fiche { display: grid; gap: 18px; margin: 0; }
-.fiche div { padding-top: 14px; border-top: 1px solid var(--filet); }
-.fiche dt { margin-bottom: 4px; font-weight: 620; font-stretch: 88%; }
-.fiche dd { margin: 0; color: var(--doux); font-size: 0.98rem; }
-.resultats { margin: 0; padding: 0; list-style: none; }
-.resultats li { margin-bottom: 6px; }
-.resultats strong { color: var(--encre); font-variant-numeric: tabular-nums; }
-
-.onglets {
-    display: flex;
-    gap: 2px;
-    margin-bottom: 14px;
-    overflow-x: auto;
-    border-bottom: 1px solid var(--filet);
-    scrollbar-width: none;
-}
-.onglets button {
-    flex: none;
-    margin-bottom: -1px;
-    padding: 10px 12px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: none;
-    color: var(--doux);
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
-.onglets button:hover { color: var(--encre); }
-.onglets button[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--nuit); }
-.panneau[hidden] { display: none; }
-
-.planche { margin: 0; }
-.planche-cadre {
-    display: block;
-    padding: clamp(8px, 1.2vw, 14px);
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    background: var(--plaque);
-}
-.planche-cadre img { width: 100%; height: auto; }
-.planche figcaption { margin-top: 10px; color: var(--discret); font-size: 0.9rem; }
-
-.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.videos figure { margin: 0; }
-.videos video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 6px;
-    background: #0e1726;
-}
-.videos figcaption { margin-top: 8px; color: var(--discret); font-size: 0.9rem; }
-
-.cas-suite {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 24px;
-    margin-top: clamp(28px, 3.5vw, 40px);
-}
-.cas-suite p { margin: 0; max-width: 58ch; color: var(--doux); }
-
-.etiquette {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 3px 10px;
-    border: 1px solid var(--filet-fort);
-    border-radius: 4px;
-    color: var(--doux);
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-/* --- Cas de validation -------------------------------------------------------- */
-.validation {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-}
-.tableau { margin: 0; }
-.tableau table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.97rem;
-    font-variant-numeric: tabular-nums;
-}
-.tableau th, .tableau td {
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--filet);
-    text-align: right;
-    vertical-align: top;
-}
-.tableau th:first-child, .tableau td:first-child { padding-left: 0; text-align: left; }
-.tableau thead th {
-    border-bottom: 1.5px solid var(--encre);
-    color: var(--discret);
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-.tableau tbody th { font-weight: 500; }
-.tableau figcaption { margin-top: 10px; color: var(--discret); font-size: 0.88rem; }
-.lecture-validation { margin-top: 22px; color: var(--doux); }
-.lecture-validation strong { color: var(--encre); }
-.figure-validation { margin: clamp(32px, 4vw, 48px) 0 0; }
-.figure-validation .planche-cadre img { width: 100%; height: auto; }
-.projet-image.libre { aspect-ratio: auto; background: var(--plaque); }
-.projet-image.libre img { height: auto; object-fit: contain; }
-
-/* --- Méthode ---------------------------------------------------------------- */
-.etapes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 32px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: etape;
-}
-.etapes li { position: relative; padding-top: 54px; }
-.etapes li::before {
-    counter-increment: etape;
-    content: counter(etape);
-    position: absolute;
-    left: 0; top: 0;
-    display: grid;
-    place-items: center;
-    width: 38px; height: 38px;
-    border: 1.5px solid var(--encre);
-    border-radius: 50%;
-    background: var(--papier);
-    font-weight: 650;
-    font-stretch: 80%;
-}
-.etapes li::after {
-    content: "";
-    position: absolute;
-    left: 48px; right: -10px; top: 19px;
-    height: 1px;
-    background: var(--filet-fort);
-}
-.etapes li:last-child::after { display: none; }
-.etapes h3 { margin-bottom: 8px; }
-.etapes p { color: var(--doux); font-size: 0.98rem; }
-.engagement { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 620; }
-
-.formats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 3vw, 32px);
-    margin-top: clamp(44px, 5.5vw, 68px);
-}
-.format {
-    padding: clamp(20px, 2.6vw, 28px);
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    background: var(--plaque);
-}
-.format h3 { margin-bottom: 8px; }
-.format p { color: var(--doux); }
-.format .pour { margin-top: 12px; color: var(--discret); font-size: 0.92rem; }
-
-.cadre-pro {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px clamp(20px, 2.6vw, 32px);
-    margin: clamp(28px, 3.5vw, 40px) 0 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--filet);
-}
-.cadre-pro div { margin: 0; }
-.cadre-pro dt { color: var(--discret); font-size: 0.88rem; }
-.cadre-pro dd { margin: 2px 0 0; font-weight: 620; font-stretch: 92%; }
-
-/* --- Travaux ---------------------------------------------------------------- */
-.projets { display: grid; gap: clamp(52px, 7vw, 88px); }
-.projet {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(24px, 3.5vw, 48px);
-    align-items: start;
-}
-.projet-image {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    background: #dfe5ec;
-}
-.projet-image img { width: 100%; height: 100%; object-fit: cover; }
-.projet-image.entier { background: #fff; }
-.projet-image.entier img { object-fit: contain; }
-.vues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.vues button {
-    padding: 5px 11px;
-    border: 1px solid var(--filet-fort);
-    border-radius: 999px;
-    background: var(--plaque);
-    color: var(--doux);
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-}
-.vues button[aria-pressed="true"] { border-color: var(--encre); background: var(--encre); color: #fff; }
-.mots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-.mots li {
-    padding: 3px 9px;
-    border-radius: 4px;
-    background: rgba(22, 50, 92, 0.07);
-    color: var(--nuit);
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-.projet h3 { margin-bottom: 10px; font-size: 1.32rem; }
-.projet p { color: var(--doux); }
-.projet .cadre-travail { margin-top: 12px; color: var(--discret); font-size: 0.9rem; }
-.avertissement { max-width: 72ch; margin: clamp(44px, 5.5vw, 64px) 0 0; color: var(--discret); font-size: 0.92rem; }
-
-/* --- À propos et questions ----------------------------------------------------- */
-.apropos {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-}
-.apropos-texte { max-width: 66ch; color: var(--doux); }
-.apropos-texte strong { color: var(--encre); }
-.faits { display: grid; gap: 16px; margin: 0; }
-.faits div { padding-top: 12px; border-top: 1px solid var(--filet); }
-.faits dt { font-weight: 620; font-stretch: 88%; }
-.faits dd { margin: 2px 0 0; color: var(--doux); font-size: 0.95rem; }
-
-.questions { max-width: 820px; }
-.questions details { border-top: 1px solid var(--filet); }
-.questions details:last-child { border-bottom: 1px solid var(--filet); }
-.questions summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 0;
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-}
-.questions summary::-webkit-details-marker { display: none; }
-.questions summary::after {
-    content: "+";
-    flex: none;
-    color: var(--discret);
-    font-size: 1.3rem;
-    line-height: 1;
-}
-.questions details[open] summary::after { content: "\2212"; }
-.questions details p { margin: 0 0 18px; max-width: 68ch; color: var(--doux); }
-
-/* --- Contact ------------------------------------------------------------------ */
-.contact {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-}
-.contact-texte h2 { margin-bottom: 16px; }
-.contact-texte p { max-width: 56ch; color: var(--doux); }
-.contact-texte .actions { margin-top: 24px; }
-.coordonnees {
-    display: grid;
-    gap: 18px;
-    margin: 0;
-    padding: clamp(20px, 3vw, 30px);
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    background: var(--plaque);
-}
-.coordonnees div { margin: 0; }
-.coordonnees dt { color: var(--discret); font-size: 0.88rem; }
-.coordonnees dd { margin: 2px 0 0; font-weight: 600; word-break: break-word; }
-.coordonnees dd a { color: var(--encre); }
-.copier {
-    margin-left: 8px;
-    padding: 3px 10px;
-    border: 1px solid var(--filet-fort);
-    border-radius: 999px;
-    background: var(--plaque);
-    color: var(--doux);
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.copier.fait { border-color: var(--conforme); color: var(--conforme); }
-
-/* --- Pied de page --------------------------------------------------------------- */
-.pied {
-    padding-block: 36px 52px;
-    border-top: 1px solid var(--filet);
-    color: var(--discret);
-    font-size: 0.9rem;
-}
-.pied .conteneur { display: grid; gap: 14px; }
-.pied p { margin: 0; }
-.mentions summary { cursor: pointer; font-weight: 600; color: var(--doux); }
-.mentions-corps { max-width: 72ch; margin-top: 12px; line-height: 1.7; }
-.mentions-corps p { margin-bottom: 8px; }
-
-/* ==========================================================================
-   5. Petits écrans
-   ========================================================================== */
-@media (max-width: 1100px) {
-    .navigation { gap: 16px; }
-    .navigation a:not(.bouton) { font-size: 0.9rem; }
-}
-@media (max-width: 1020px) {
-    .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-    .etapes li:nth-child(2)::after { display: none; }
-    .blocs, .cadre-pro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .formats { grid-template-columns: 1fr; }
-}
-@media (max-width: 900px) {
-    .navigation { display: none; }
-    .bouton-menu { display: inline-flex; }
-    .cas, .projet, .apropos, .contact, .validation { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 640px) {
-    .etapes, .videos, .blocs { grid-template-columns: 1fr; }
-    .etapes li::after { display: none; }
-    .cadre-pro { grid-template-columns: 1fr; }
-    .tableau table { font-size: 0.9rem; }
-    .tableau th, .tableau td { padding: 9px 4px; }
-    .actions .bouton { flex: 1 1 100%; }
-    .repere { font-size: 0.7rem; padding: 1px 5px; }
-    .lecture {
-        position: static;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        column-gap: 14px;
-        margin-top: 10px;
-        min-width: 0;
-        box-shadow: none;
-    }
-    .lecture-t { grid-row: span 2; }
-    .lecture-pos { margin-top: 0; }
-    .lecture-etat { margin-top: 2px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; }
-}
-@media print {
-    .entete, .menu-mobile, .sonde-aide, .vues, .onglets { display: none !important; }
-    .panneau[hidden] { display: block !important; }
-    .section { padding-block: 24px; }
-}
-.autres-services {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.autres-services a {
-    display: block;
-    height: 100%;
-    padding: 16px 18px;
-    border: 1px solid var(--filet-fort);
-    border-radius: var(--rayon);
-    background: var(--plaque);
-    color: var(--encre);
-    font-weight: 620;
-    font-stretch: 90%;
-    text-decoration: none;
-}
-.autres-services a:hover { border-color: var(--nuit); }
-.autres-services a span {
-    display: block;
-    margin-top: 4px;
-    color: var(--discret);
-    font-size: 0.92rem;
-    font-weight: 400;
-    font-stretch: 100%;
-}
-.services-titre { margin: clamp(40px, 5vw, 56px) 0 16px; }
-.domaines dt a { color: inherit; text-decoration-color: var(--filet-fort); }
-.domaines dt a:hover { text-decoration-color: var(--nuit); }
-@media (min-width: 641px) and (max-width: 1100px) {
-    #prestations .autres-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.navigation a.langue { color: var(--encre); font-weight: 620; }
-.langue-mobile { display: none; }
-@media (max-width: 900px) {
-    .langue-mobile {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 44px;
-        height: 44px;
-        margin-left: auto;
-        margin-right: -8px;
-        color: var(--encre);
-        font-weight: 620;
-        font-size: 0.95rem;
-        text-decoration: none;
-    }
-}
-
-/* --- Ajustements de mise en page ------------------------------------------- */
-.appel-mobile { display: none; }
-@media (max-width: 900px) {
-    .appel-mobile {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px; height: 44px;
-        margin-right: -8px;
-        border: 1px solid var(--filet-fort);
-        border-radius: 6px;
-        background: var(--plaque);
-        color: var(--encre);
-    }
-    .appel-mobile svg { width: 19px; height: 19px; }
-}
-@media (max-width: 374px) {
-    .entete .conteneur { gap: 14px; }
-    .marque .mot { height: 14px; }
-    .marque .icone { width: 30px; height: 30px; }
-    .appel-mobile, .bouton-menu { width: 40px; height: 40px; }
-    .langue-mobile { min-width: 36px; }
-    .tableau table { font-size: 0.8rem; }
-    .tableau th, .tableau td { padding: 8px 2px; }
-}
-@media (min-width: 901px) {
-    #travaux .projets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
-    #travaux .projet { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
-}
-#travaux .avertissement { margin-top: clamp(28px, 4vw, 44px); }
-@media (max-width: 640px) {
-    .etapes li { padding-top: 0; padding-left: 54px; min-height: 38px; }
-    .etapes { row-gap: 26px; }
-}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
@@ -938,8 +40,8 @@ strong { font-weight: 620; }
 <header class="entete" id="entete">
     <div class="conteneur">
         <a href="#" class="marque" aria-label="Lumantis, retour en haut de page">
-            <img class="icone" src="assets/lumantis-icone.png" alt="" width="34" height="34">
-            <img class="mot" src="assets/lumantis-mot.png" alt="Lumantis" width="125" height="17">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
         </a>
         <nav class="navigation" aria-label="Navigation principale">
             <a href="#prestations" data-section>Prestations</a>
@@ -998,8 +100,8 @@ strong { font-weight: 620; }
                     <div class="champ" id="champ" tabindex="0" role="img"
                          aria-label="Coupe verticale du local en été : le jet d'air froid soufflé en hauteur plonge vers le sol, l'air chaud reste sous la toiture."
                          aria-describedby="sonde-aide">
-                        <img data-saison="ete" src="hero/coupe_ete.webp" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
-                        <img data-saison="hiver" src="hero/coupe_hiver.webp" alt="" width="2400" height="900" decoding="async" hidden>
+                        <img data-saison="ete" src="hero/coupe_ete.webp" srcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+                        <img data-saison="hiver" src="hero/coupe_hiver.webp" srcset="hero/coupe_hiver-800.webp 800w, hero/coupe_hiver-1200.webp 1200w, hero/coupe_hiver.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
                         <span class="bouche bouche-souf" aria-hidden="true"></span>
                         <span class="bouche bouche-rep" aria-hidden="true"></span>
                         <span class="repere repere-souf" aria-hidden="true">soufflage</span>
@@ -1168,7 +270,7 @@ strong { font-weight: 620; }
                     <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
                         <figure class="planche">
                             <a class="planche-cadre" href="demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/cartes_hiver.webp" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async">
+                                <img src="demo/cartes_hiver.webp" srcset="demo/cartes_hiver-480.webp 480w, demo/cartes_hiver-640.webp 640w, demo/cartes_hiver-800.webp 800w, demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Température de l'air à 0,5&nbsp;m, 1,8&nbsp;m et 3,4&nbsp;m, et coupe dans l'allée centrale. L'air chaud soufflé en hauteur reste sous la toiture : le bas des racks est frais, le haut trop chaud.</figcaption>
                         </figure>
@@ -1176,7 +278,7 @@ strong { font-weight: 620; }
                     <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
                         <figure class="planche">
                             <a class="planche-cadre" href="demo/cartes_ete.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/cartes_ete.webp" alt="Cartographie des températures en été : trois plans horizontaux et une coupe verticale avec le jet d'air froid" width="1400" height="1183" loading="lazy" decoding="async">
+                                <img src="demo/cartes_ete.webp" srcset="demo/cartes_ete-480.webp 480w, demo/cartes_ete-640.webp 640w, demo/cartes_ete-800.webp 800w, demo/cartes_ete.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en été : trois plans horizontaux et une coupe verticale avec le jet d'air froid" width="1400" height="1183" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Le jet d'air refroidi plonge vers la reprise ; la chaleur de la toiture reste au-dessus des racks, qui restent dans la plage.</figcaption>
                         </figure>
@@ -1184,7 +286,7 @@ strong { font-weight: 620; }
                     <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
                         <figure class="planche">
                             <a class="planche-cadre" href="demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/zones_hors_plage.webp" alt="Zones trop froides et trop chaudes aux trois hauteurs de rack, en été et en hiver" width="1400" height="779" loading="lazy" decoding="async">
+                                <img src="demo/zones_hors_plage.webp" srcset="demo/zones_hors_plage-480.webp 480w, demo/zones_hors_plage-640.webp 640w, demo/zones_hors_plage-800.webp 800w, demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Zones trop froides et trop chaudes aux trois hauteurs de rack, en été et en hiver" width="1400" height="779" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Zones hors de la plage 19–25&nbsp;°C aux trois hauteurs de rack. Elles indiquent où placer les sondes lors de la cartographie thermique.</figcaption>
                         </figure>
@@ -1192,7 +294,7 @@ strong { font-weight: 620; }
                     <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
                         <figure class="planche">
                             <a class="planche-cadre" href="demo/redemarrage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/redemarrage.webp" alt="Après un arrêt du traitement d'air : part de l'air au contact des racks dans la plage au cours du temps, et coupes du local à 2, 5, 15 et 60 minutes en été et en hiver" width="1400" height="1181" loading="lazy" decoding="async">
+                                <img src="demo/redemarrage.webp" srcset="demo/redemarrage-480.webp 480w, demo/redemarrage-640.webp 640w, demo/redemarrage-800.webp 800w, demo/redemarrage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Après un arrêt du traitement d'air : part de l'air au contact des racks dans la plage au cours du temps, et coupes du local à 2, 5, 15 et 60 minutes en été et en hiver" width="1400" height="1181" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Redémarrage après un arrêt du traitement d'air : en haut, la part de l'air au contact des racks dans la plage ; en bas, la coupe du local à 2, 5, 15 et 60&nbsp;min. Le régime établi est atteint en 23&nbsp;min au plus.</figcaption>
                         </figure>
@@ -1200,7 +302,7 @@ strong { font-weight: 620; }
                     <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
                         <figure class="planche">
                             <a class="planche-cadre" href="demo/local.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/local.webp" alt="Le local étudié : 12 m sur 8 m et 4,5 m de haut, soufflage en hauteur sur un mur, reprise en partie basse sur le mur opposé, deux rangées de racks" width="1133" height="459" loading="lazy" decoding="async">
+                                <img src="demo/local.webp" srcset="demo/local-480.webp 480w, demo/local-640.webp 640w, demo/local-800.webp 800w, demo/local.webp 1133w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Le local étudié : 12 m sur 8 m et 4,5 m de haut, soufflage en hauteur sur un mur, reprise en partie basse sur le mur opposé, deux rangées de racks" width="1133" height="459" loading="lazy" decoding="async">
                             </a>
                             <figcaption>Soufflage en hauteur d'un côté, reprise en partie basse de l'autre, deux rangées de racks de part et d'autre de l'allée centrale.</figcaption>
                         </figure>
@@ -1302,12 +404,12 @@ strong { font-weight: 620; }
             </div>
             <figure class="figure-validation projet-media" data-vues>
                 <div class="planche-cadre projet-image libre">
-                    <img src="validation/champ.webp" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async">
+                    <img src="validation/champ.webp" srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async">
                 </div>
                 <div class="vues" role="group" aria-label="Figures du cas de validation">
-                    <button type="button" aria-pressed="true" data-src="validation/champ.webp" data-w="1555" data-h="660" data-alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique">Champs</button>
-                    <button type="button" aria-pressed="false" data-src="validation/profils.webp" data-w="1473" data-h="436" data-alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures">Comparaison aux mesures</button>
-                    <button type="button" aria-pressed="false" data-src="validation/maillages.webp" data-w="1583" data-h="505" data-alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille">Maillages</button>
+                    <button type="button" aria-pressed="true" data-src="validation/champ.webp" data-srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" data-w="1555" data-h="660" data-alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique">Champs</button>
+                    <button type="button" aria-pressed="false" data-src="validation/profils.webp" data-srcset="validation/profils-480.webp 480w, validation/profils-640.webp 640w, validation/profils-800.webp 800w, validation/profils-1200.webp 1200w, validation/profils.webp 1473w" data-w="1473" data-h="436" data-alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures">Comparaison aux mesures</button>
+                    <button type="button" aria-pressed="false" data-src="validation/maillages.webp" data-srcset="validation/maillages-480.webp 480w, validation/maillages-640.webp 640w, validation/maillages-800.webp 800w, validation/maillages-1200.webp 1200w, validation/maillages.webp 1583w" data-w="1583" data-h="505" data-alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille">Maillages</button>
                 </div>
                 <figcaption class="invisible">Figures du rapport du cas de validation.</figcaption>
             </figure>
@@ -1444,12 +546,12 @@ strong { font-weight: 620; }
                 <article class="projet">
                     <div class="projet-media" data-vues>
                         <div class="projet-image">
-                            <img src="travaux/impact_vague.webp" alt="Modélisation d'une vague impactant une structure" width="1344" height="773" loading="lazy" decoding="async">
+                            <img src="travaux/impact_vague.webp" srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 44vw, 524px" alt="Modélisation d'une vague impactant une structure" width="1344" height="773" loading="lazy" decoding="async">
                         </div>
                         <div class="vues" role="group" aria-label="Images du projet">
-                            <button type="button" aria-pressed="true" data-src="travaux/impact_vague.webp" data-alt="Modélisation d'une vague impactant une structure">Impact de vague</button>
-                            <button type="button" aria-pressed="false" data-src="travaux/goutte.webp" data-alt="Dynamique de propagation d'une goutte">Goutte</button>
-                            <button type="button" aria-pressed="false" data-src="travaux/sillage_obstacle.webp" data-alt="Formation de tourbillons dans le sillage d'un obstacle">Sillage d'obstacle</button>
+                            <button type="button" aria-pressed="true" data-src="travaux/impact_vague.webp" data-srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" data-alt="Modélisation d'une vague impactant une structure">Impact de vague</button>
+                            <button type="button" aria-pressed="false" data-src="travaux/goutte.webp" data-srcset="travaux/goutte-480.webp 480w, travaux/goutte-640.webp 640w, travaux/goutte-800.webp 800w, travaux/goutte.webp 1344w" data-alt="Dynamique de propagation d'une goutte">Goutte</button>
+                            <button type="button" aria-pressed="false" data-src="travaux/sillage_obstacle.webp" data-srcset="travaux/sillage_obstacle-480.webp 480w, travaux/sillage_obstacle-640.webp 640w, travaux/sillage_obstacle-800.webp 800w, travaux/sillage_obstacle.webp 1344w" data-alt="Formation de tourbillons dans le sillage d'un obstacle">Sillage d'obstacle</button>
                         </div>
                     </div>
                     <div class="projet-texte">
@@ -1571,30 +673,113 @@ strong { font-weight: 620; }
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Lumantis",
-  "url": "https://lumantis-sim.github.io/",
-  "logo": "https://lumantis-sim.github.io/assets/lumantis-icone.png",
-  "image": "https://lumantis-sim.github.io/assets/partage.png",
-  "description": "Calcul CFD sous OpenFOAM en renfort des bureaux d'études et des industriels : maillage, simulation, vérification, rapport en français ou en anglais.",
-  "email": "contact.lumantis@gmail.com",
-  "telephone": "+33 7 70 29 08 22",
-  "founder": { "@type": "Person", "name": "Raoutsi Gueddoura" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Montesson", "postalCode": "78360", "addressRegion": "Île-de-France", "addressCountry": "FR" },
-  "areaServed": [
-    { "@type": "AdministrativeArea", "name": "Île-de-France" },
-    { "@type": "Country", "name": "France" }
-  ],
-  "knowsLanguage": ["fr", "en"],
-  "serviceType": [
-    "Étude CFD",
-    "Simulation aéraulique de locaux et d'entrepôts",
-    "Caractérisation aéraulique de grilles et bouches de soufflage",
-    "Simulation thermique et refroidissement",
-    "Sous-traitance de calcul CFD pour bureaux d'études",
-    "Relecture et vérification de calculs CFD"
-  ],
-  "knowsAbout": ["Simulation CFD", "OpenFOAM", "Maillage", "Aéraulique", "Pertes de charge", "Thermique des locaux", "Transferts de chaleur", "Vérification et validation", "Incertitude numérique", "Écoulements compressibles", "Surface libre", "Combustion", "Python", "C++"]
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "image": "https://lumantis-sim.github.io/assets/partage.png",
+      "description": "Calcul CFD sous OpenFOAM en renfort des bureaux d'études et des industriels : maillage, simulation, vérification, rapport en français ou en anglais.",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22",
+      "founder": {
+        "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Montesson",
+        "postalCode": "78360",
+        "addressRegion": "Île-de-France",
+        "addressCountry": "FR"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Île-de-France"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ],
+      "knowsLanguage": [
+        "fr",
+        "en"
+      ],
+      "serviceType": [
+        "Étude CFD",
+        "Simulation aéraulique de locaux et d'entrepôts",
+        "Caractérisation aéraulique de grilles et bouches de soufflage",
+        "Simulation thermique et refroidissement",
+        "Sous-traitance de calcul CFD pour bureaux d'études",
+        "Relecture et vérification de calculs CFD"
+      ],
+      "knowsAbout": [
+        "Simulation CFD",
+        "OpenFOAM",
+        "Maillage",
+        "Aéraulique",
+        "Pertes de charge",
+        "Thermique des locaux",
+        "Transferts de chaleur",
+        "Vérification et validation",
+        "Incertitude numérique",
+        "Écoulements compressibles",
+        "Surface libre",
+        "Combustion",
+        "Python",
+        "C++"
+      ],
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "SIRET",
+        "value": "10544809600013"
+      },
+      "sameAs": [
+        "https://github.com/lumantis-sim"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "jobTitle": "Ingénieur CFD indépendant",
+      "worksFor": {
+        "@id": "https://lumantis-sim.github.io/#lumantis"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "ISAE-ENSMA",
+        "url": "https://www.ensma.fr"
+      },
+      "knowsLanguage": [
+        "fr",
+        "en"
+      ],
+      "knowsAbout": [
+        "CFD",
+        "OpenFOAM",
+        "Transferts de chaleur"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "url": "https://lumantis-sim.github.io/",
+      "name": "Lumantis",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://lumantis-sim.github.io/#lumantis"
+      }
+    }
+  ]
 }
 </script>
 
@@ -1694,6 +879,8 @@ strong { font-weight: 620; }
         var boutons = bloc.querySelectorAll('.vues button');
         boutons.forEach(function (b) {
             b.addEventListener('click', function () {
+                if (b.hasAttribute('data-srcset')) image.srcset = b.getAttribute('data-srcset');
+                else image.removeAttribute('srcset');
                 image.src = b.getAttribute('data-src');
                 image.alt = b.getAttribute('data-alt');
                 if (b.hasAttribute('data-w')) { image.width = +b.getAttribute('data-w'); image.height = +b.getAttribute('data-h'); }

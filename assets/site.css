@@ -1,3 +1,5 @@
+/* Lumantis : feuille de style unique pour toutes les pages du site. */
+
 /* ==========================================================================
    Polices : Archivo (licence OFL), hébergée avec le site, aucun appel externe.
    Un seul fichier variable : graisse 100–900, largeur 62–125 %.
@@ -883,10 +885,12 @@ strong { font-weight: 620; }
     .marque .icone { width: 30px; height: 30px; }
     .appel-mobile, .bouton-menu { width: 40px; height: 40px; }
     .langue-mobile { min-width: 36px; }
+    .tableau table { font-size: 0.8rem; }
+    .tableau th, .tableau td { padding: 8px 2px; }
 }
 @media (min-width: 901px) {
     #travaux .projets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px); }
-    #travaux .projet { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    #travaux .projet { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
 }
 #travaux .avertissement { margin-top: clamp(28px, 4vw, 44px); }
 @media (max-width: 640px) {
@@ -949,3 +953,10 @@ strong { font-weight: 620; }
 .page-service .section { padding-block: clamp(40px, 5.5vw, 72px); }
 .page-service .section-tete { margin-bottom: clamp(18px, 2.6vw, 30px); }
 .page-service .service-intro { padding-block: clamp(28px, 5vw, 60px) clamp(32px, 4.5vw, 52px); }
+/* --- Page introuvable -------------------------------------------------------- */
+.page-404 { min-height: 100vh; display: grid; place-items: center; }
+.page-404 main { max-width: 34rem; padding: 32px 20px; }
+.page-404 main > img { margin-bottom: 28px; }
+.page-404 h1 { margin: 0 0 12px; font-size: clamp(2rem, 6vw, 3rem); font-stretch: 72%; font-weight: 630; line-height: 1.05; }
+.page-404 p { margin: 0 0 24px; color: var(--doux); }
+.page-404 .en { margin-top: 28px; font-size: 0.92rem; }
