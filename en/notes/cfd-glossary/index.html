@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD simulation glossary | Lumantis</title>
+<meta name="description" content="The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/notes/cfd-glossary/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-glossary/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/notes/cfd-glossary/">
+<meta property="og:title" content="CFD simulation glossary | Lumantis">
+<meta property="og:description" content="The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-note-lexique.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "CFD simulation glossary",
+    "description": "The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/notes/cfd-glossary/",
+    "url": "https://lumantis-sim.github.io/en/notes/cfd-glossary/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-note-lexique.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Technical notes",
+        "item": "https://lumantis-sim.github.io/en/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "CFD glossary",
+        "item": "https://lumantis-sim.github.io/en/notes/cfd-glossary/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/notes/lexique-simulation-cfd/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/notes/lexique-simulation-cfd/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/notes/">Technical notes</a> › <span aria-current="page">CFD glossary</span></nav>
+            <h1>CFD simulation glossary</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time>, read 3 min</p>
+            <p class="chapeau">Simulation reports use vocabulary that is not always explained. Here are the terms that come up most, in one or two sentences each.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<dl class="lexique">
+<div><dt>Archimedes number</dt><dd>Ratio of buoyancy to the inertia of a jet. When it is large, the jet is deflected up or down; when it is small, the jet keeps its direction. See the note <a href="/en/notes/warehouse-thermal-stratification/">on stratification</a>.</dd></div>
+<div><dt>Boundary condition</dt><dd>What is imposed at the edges of the domain: inlet flow rate or velocity, outlet pressure, temperature or heat flux on a wall. It is often the first source of differences from reality.</dd></div>
+<div><dt>Buoyancy</dt><dd>Force due to density differences: warm air rises, cold air sinks. It dominates in heated or cooled rooms.</dd></div>
+<div><dt>CFD</dt><dd>Computational Fluid Dynamics: solving, by computer, the equations that describe fluid flow and heat transfer.</dd></div>
+<div><dt>Computational domain</dt><dd>The volume of fluid simulated, bounded by walls and by the boundaries where conditions are imposed.</dd></div>
+<div><dt>Conjugate heat transfer</dt><dd>Solving the fluid flow and the conduction in solid parts together, when heat passing through the walls matters for the result.</dd></div>
+<div><dt>GCI</dt><dd>Grid Convergence Index: an estimate of the uncertainty due to the mesh, based on three meshes. See the note <a href="/en/notes/numerical-uncertainty-gci/">on the GCI method</a>.</dd></div>
+<div><dt>Iterative convergence</dt><dd>The simulation is stopped once the equations are solved accurately enough: low residuals and stable monitored quantities.</dd></div>
+<div><dt>k–ω SST</dt><dd>A two-equation turbulence model widely used in industry, valued for its behaviour near walls and in separated flows.</dd></div>
+<div><dt>Mass and energy balance</dt><dd>The difference between what enters the computational domain and what leaves it. A balance close to zero, relative to the flows involved, shows the simulation has converged. A report should state how closely it is closed.</dd></div>
+<div><dt>Mesh</dt><dd>The division of the domain into small volumes, the cells, on which the equations are solved. The finer it is, the more accurate the simulation, and the longer it takes.</dd></div>
+<div><dt>Nusselt number</dt><dd>Ratio of the actual heat transfer at a wall to what conduction alone would give. It is used in particular to compare a simulation with measurements.</dd></div>
+<div><dt>Post-processing</dt><dd>Turning results into something usable: contour maps, sections, plots, averages, videos.</dd></div>
+<div><dt>Pressure loss</dt><dd>The drop in total pressure along a flow, caused by friction and by fittings: bends, grilles, filters.</dd></div>
+<div><dt>Pressure loss coefficient (K)</dt><dd>Total pressure loss divided by the dynamic pressure in a reference area. Its value depends on which area is chosen: see the note <a href="/en/notes/pressure-loss-coefficient-k/">on the K coefficient</a>.</dd></div>
+<div><dt>RANS</dt><dd>Reynolds-Averaged Navier–Stokes: the time-averaged equations, closed by a turbulence model. It is the usual approach for industrial studies, far cheaper than large eddy simulation (LES).</dd></div>
+<div><dt>Residuals</dt><dd>A measure of the error remaining in the equations at each iteration. Their decrease is necessary but not sufficient: the monitored quantities must also be stable.</dd></div>
+<div><dt>Reynolds number</dt><dd>Ratio of inertial to viscous forces. It indicates whether the flow is laminar or turbulent.</dd></div>
+<div><dt>Steady, transient</dt><dd>A steady simulation looks for a state that no longer changes. A transient simulation follows the evolution over time: start-up, cycles, fluctuating flow.</dd></div>
+<div><dt>Turbulence model</dt><dd>Small eddies are not computed one by one: their average effect is represented by a model. This choice is often the main source of uncertainty in an industrial simulation.</dd></div>
+<div><dt>Verification, validation</dt><dd>Verification checks that the equations are solved correctly: convergence, mesh effect. Validation checks that they are the right equations, by comparing the simulation with measurements.</dd></div>
+<div><dt>Virtual probe</dt><dd>A point in the simulation where a quantity is recorded over time, like a sensor.</dd></div>
+<div><dt>y+</dt><dd>Dimensionless distance between the wall and the centre of the first cell. It must match the wall treatment: around 1 to resolve the boundary layer, larger with wall functions.</dd></div>
+</dl>
+
+
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>A term missing, or a report that is hard to follow?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/cfd-calculation-review/">See the service: Review and verification</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20about%20the%20note%20%E2%80%9CCFD%20glossary%E2%80%9D&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+            <h3 class="services-titre">Other notes</h3>
+            <ul class="autres-services">
+                <li><a href="/en/notes/temperature-mapping-probe-placement/">Temperature mapping<span>What GDP and the WHO guidance require, what a probe grid can miss, and what a simulation adds.</span></a></li>
+                <li><a href="/en/notes/pressure-loss-coefficient-k/">Loss coefficient K<span>Reference area, total or static pressure, pressure loss law: what must be stated for a K value to be usable.</span></a></li>
+                <li><a href="/en/notes/numerical-uncertainty-gci/">GCI method<span>Three meshes, five formulas and a worked example to find out how much of a result depends on the mesh.</span></a></li>
+                <li><a href="/en/notes/warehouse-thermal-stratification/">Winter stratification<span>The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+                <li><a href="/en/notes/cfd-quote-what-to-send/">Preparing a quote<span>What lets a study be quoted quickly and without surprises: the question, the geometry, the conditions, the measurements, the deliverable.</span></a></li>
+                <li><a href="/en/notes/openfoam-industrial-study/">Why OpenFOAM<span>Licence, reproducibility, file formats, limits: what using an open-source code changes for the client of a study.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report<span>The questions to ask a simulation report before using it to make a decision.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
+            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
+            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
+            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
+            <a href="/en/cfd-calculation-review/">Calculation review</a>
+            <a href="/en/notes/">Technical notes</a>
+            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

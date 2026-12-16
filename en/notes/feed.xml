@@ -62,4 +62,12 @@
     <updated>2026-12-16T09:00:00+01:00</updated>
     <summary>The questions to ask a simulation report before using it: geometry, boundary conditions, mesh, convergence, uncertainty, validation, conclusions.</summary>
   </entry>
+  <entry>
+    <title>CFD simulation glossary</title>
+    <link href="https://lumantis-sim.github.io/en/notes/cfd-glossary/"/>
+    <id>https://lumantis-sim.github.io/en/notes/cfd-glossary/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.</summary>
+  </entry>
 </feed>

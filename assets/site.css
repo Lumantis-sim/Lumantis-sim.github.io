@@ -1029,3 +1029,6 @@ strong { font-weight: 620; }
     h2, h3 { break-after: avoid; }
     a { color: inherit; }
 }
+.lexique { margin: 0; display: grid; gap: 18px; }
+.lexique dt { color: var(--encre); font-weight: 620; font-stretch: 90%; font-size: 1.08rem; }
+.lexique dd { margin: 4px 0 0; }

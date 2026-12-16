@@ -62,4 +62,12 @@
     <updated>2026-12-16T09:00:00+01:00</updated>
     <summary>Les questions à poser à un rapport de simulation avant de s'en servir : géométrie, conditions aux limites, maillage, convergence, incertitude, conclusions.</summary>
   </entry>
+  <entry>
+    <title>Lexique de la simulation CFD</title>
+    <link href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/"/>
+    <id>https://lumantis-sim.github.io/notes/lexique-simulation-cfd/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.</summary>
+  </entry>
 </feed>

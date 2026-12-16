@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexique de la simulation CFD | Lumantis</title>
+<meta name="description" content="Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-glossary/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/">
+<meta property="og:title" content="Lexique de la simulation CFD | Lumantis">
+<meta property="og:description" content="Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-lexique.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Lexique de la simulation CFD",
+    "description": "Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/notes/lexique-simulation-cfd/",
+    "url": "https://lumantis-sim.github.io/notes/lexique-simulation-cfd/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-note-lexique.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notes techniques",
+        "item": "https://lumantis-sim.github.io/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Lexique CFD",
+        "item": "https://lumantis-sim.github.io/notes/lexique-simulation-cfd/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/notes/cfd-glossary/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/notes/cfd-glossary/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">Lexique CFD</span></nav>
+            <h1>Lexique de la simulation CFD</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 3 min</p>
+            <p class="chapeau">Les rapports de simulation emploient un vocabulaire qui n'est pas toujours expliqué. Voici les termes qui reviennent le plus, en une ou deux phrases chacun.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<dl class="lexique">
+<div><dt>Bilan de masse, bilan d'énergie</dt><dd>Différence entre ce qui entre dans le domaine de calcul et ce qui en sort. Un bilan proche de zéro, rapporté aux flux en jeu, montre que le calcul est convergé. Un rapport doit dire à combien près il est fermé.</dd></div>
+<div><dt>CFD</dt><dd><em>Computational Fluid Dynamics</em>, ou mécanique des fluides numérique : la résolution par ordinateur des équations qui décrivent l'écoulement d'un fluide et les transferts de chaleur.</dd></div>
+<div><dt>Coefficient de perte de charge (K)</dt><dd>Perte de pression totale rapportée à la pression dynamique dans une section de référence. Sa valeur dépend du choix de cette section : voir la note <a href="/notes/coefficient-perte-de-charge-k/">sur le coefficient K</a>.</dd></div>
+<div><dt>Condition aux limites</dt><dd>Ce que l'on impose aux frontières du domaine : débit ou vitesse d'entrée, pression de sortie, température ou flux de chaleur sur une paroi. C'est souvent la première source d'écart avec la réalité.</dd></div>
+<div><dt>Convergence itérative</dt><dd>Le calcul est arrêté quand les équations sont résolues avec une précision suffisante : résidus faibles et grandeurs suivies stables.</dd></div>
+<div><dt>Domaine de calcul</dt><dd>Le volume de fluide simulé, délimité par les parois et par les frontières où l'on impose les conditions aux limites.</dd></div>
+<div><dt>Flottabilité</dt><dd>Force due aux différences de masse volumique : l'air chaud monte, l'air froid descend. Elle domine dans les locaux chauffés ou refroidis.</dd></div>
+<div><dt>GCI</dt><dd><em>Grid Convergence Index</em>, ou indice de convergence en maillage : une estimation de l'incertitude due au maillage à partir de trois maillages. Voir la note <a href="/notes/incertitude-numerique-gci/">sur la méthode GCI</a>.</dd></div>
+<div><dt>k–ω SST</dt><dd>Modèle de turbulence à deux équations, très utilisé dans l'industrie, apprécié pour son comportement près des parois et dans les écoulements décollés.</dd></div>
+<div><dt>Maillage</dt><dd>Découpage du domaine en petits volumes, les mailles, sur lesquels les équations sont résolues. Plus il est fin, plus le calcul est précis, et plus il est long.</dd></div>
+<div><dt>Modèle de turbulence</dt><dd>Les petits tourbillons ne sont pas calculés un à un : leur effet moyen est représenté par un modèle. Ce choix est souvent la principale source d'incertitude d'un calcul industriel.</dd></div>
+<div><dt>Nombre d'Archimède</dt><dd>Rapport entre la flottabilité et l'inertie d'un jet. Quand il est grand, le jet est dévié vers le haut ou vers le bas ; quand il est petit, le jet garde sa direction. Voir la note <a href="/notes/stratification-thermique-entrepot/">sur la stratification</a>.</dd></div>
+<div><dt>Nombre de Nusselt</dt><dd>Rapport entre le transfert de chaleur réel à une paroi et celui qu'on aurait par conduction seule. Il sert notamment à comparer un calcul à des mesures.</dd></div>
+<div><dt>Nombre de Reynolds</dt><dd>Rapport entre les forces d'inertie et les forces visqueuses. Il indique si l'écoulement est laminaire ou turbulent.</dd></div>
+<div><dt>Perte de charge</dt><dd>Baisse de pression totale le long d'un écoulement, due aux frottements et aux singularités : coudes, grilles, filtres.</dd></div>
+<div><dt>Post-traitement</dt><dd>L'exploitation des résultats : cartes, coupes, courbes, valeurs moyennes, vidéos.</dd></div>
+<div><dt>RANS</dt><dd><em>Reynolds-Averaged Navier–Stokes</em> : les équations moyennées dans le temps, complétées par un modèle de turbulence. C'est l'approche habituelle des études industrielles, beaucoup moins coûteuse que la simulation des grandes échelles (LES).</dd></div>
+<div><dt>Résidus</dt><dd>Mesure de l'erreur qui reste dans les équations à chaque itération. Leur baisse est nécessaire mais ne suffit pas : les grandeurs suivies doivent aussi être stables.</dd></div>
+<div><dt>Sonde virtuelle</dt><dd>Point du calcul où une grandeur est enregistrée au cours du temps, comme avec un capteur.</dd></div>
+<div><dt>Stationnaire, instationnaire</dt><dd>Un calcul stationnaire cherche un état qui ne varie plus. Un calcul instationnaire suit l'évolution dans le temps : démarrage, cycle, écoulement qui fluctue.</dd></div>
+<div><dt>Transfert thermique couplé</dt><dd>Calcul simultané de l'écoulement du fluide et de la conduction dans les pièces solides, quand la chaleur qui traverse les parois compte pour le résultat.</dd></div>
+<div><dt>Vérification, validation</dt><dd>La vérification contrôle que les équations sont bien résolues : convergence, effet du maillage. La validation contrôle que ce sont les bonnes équations, en comparant le calcul à des mesures.</dd></div>
+<div><dt>y+</dt><dd>Distance adimensionnelle entre la paroi et le centre de la première maille. Elle doit être cohérente avec le traitement de paroi : de l'ordre de 1 pour résoudre la couche limite, plus grande avec des lois de paroi.</dd></div>
+</dl>
+
+
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Un terme manque, ou un rapport vous paraît obscur ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/verification-calcul-cfd/">Voir la prestation : Relecture et vérification</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20apr%C3%A8s%20la%20note%20%C2%AB%20Lexique%20CFD%20%C2%BB&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+            <h3 class="services-titre">Autres notes</h3>
+            <ul class="autres-services">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/">Cartographie thermique<span>Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/coefficient-perte-de-charge-k/">Coefficient K<span>Section de référence, pression totale ou statique, loi de perte de charge : ce qu'il faut préciser pour qu'un K soit utilisable.</span></a></li>
+                <li><a href="/notes/incertitude-numerique-gci/">Méthode GCI<span>Trois maillages, cinq formules et un exemple chiffré pour savoir quelle part d'un résultat dépend du maillage.</span></a></li>
+                <li><a href="/notes/stratification-thermique-entrepot/">Stratification en hiver<span>Le mécanisme, ce qu'il donne dans un local, et les leviers à comparer avant de modifier une installation.</span></a></li>
+                <li><a href="/notes/devis-etude-cfd-informations/">Préparer un devis<span>Ce qui permet de chiffrer une étude rapidement et sans mauvaise surprise : la question, la géométrie, les conditions, les mesures, le livrable.</span></a></li>
+                <li><a href="/notes/openfoam-etude-industrielle/">Pourquoi OpenFOAM<span>Licence, reproductibilité, formats de fichiers, limites : ce que l'utilisation d'un code libre change pour le client d'une étude.</span></a></li>
+                <li><a href="/notes/relire-rapport-cfd-liste-controle/">Relire un rapport CFD<span>Les questions à poser à un rapport de simulation avant de s'en servir pour décider.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
