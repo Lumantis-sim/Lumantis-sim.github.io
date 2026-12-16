@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratification d'un entrepôt en hiver | Lumantis</title>
+<meta name="description" content="Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<meta property="og:title" content="Stratification d'un entrepôt en hiver | Lumantis">
+<meta property="og:description" content="Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-stratification.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Stratification en hiver : pourquoi l'air chaud reste sous la toiture",
+    "description": "Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/",
+    "url": "https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-note-stratification.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notes techniques",
+        "item": "https://lumantis-sim.github.io/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Stratification en hiver",
+        "item": "https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/notes/warehouse-thermal-stratification/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/notes/warehouse-thermal-stratification/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">Stratification en hiver</span></nav>
+            <h1>Stratification en hiver : pourquoi l'air chaud reste sous la toiture</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 2 min</p>
+            <p class="chapeau">Dans un entrepôt chauffé par de l'air soufflé en hauteur, il fait souvent bon au niveau de la reprise et froid près du sol. Ce n'est pas forcément un défaut de régulation : c'est la flottabilité.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>Le mécanisme</h2>
+<p>L'air chaud est plus léger que l'air ambiant : à 30 °C, sa masse volumique est inférieure d'environ 3 % à celle d'un air à 20 °C. Un jet chaud soufflé à l'horizontale en hauteur tend donc à monter et à rester sous la toiture. Il ne descend vers la zone utile que si sa vitesse l'emporte sur la poussée d'Archimède. Le rapport entre les deux s'exprime par le nombre d'Archimède du jet : plus il est grand, c'est-à-dire un jet lent et un fort écart de température, plus le jet reste en haut.</p>
+<p>En été, c'est l'inverse. L'air froid soufflé en hauteur est plus lourd, il tombe vers le sol et brasse bien le local. Une même installation peut donc fonctionner correctement en été et mal en hiver.</p>
+
+<h2>Ce que cela donne dans un local</h2>
+            <figure class="figure-service">
+                <div class="planche-cadre">
+                    <img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Températures en hiver à trois hauteurs de rack et coupe verticale du local" width="1400" height="1183" loading="lazy" decoding="async">
+                </div>
+                <figcaption>Températures en hiver à 0,5, 1,8 et 3,4 m, et coupe dans l'allée centrale, sur l'<a href="/#demonstration">étude de cas</a> (cas fictif).</figcaption>
+            </figure>
+<p>Dans l'étude de cas publiée sur ce site, un local fictif de 12 × 8 × 4,5 m avec une consigne de 22 ± 3 °C au contact des produits, l'hiver donne 7 °C d'écart entre le sol et le plafond. Le bas des racks est frais, le haut trop chaud, et 10 % de l'air autour des racks sort de la plage. L'air repris par la centrale est à 21,9 °C. Une régulation sur la reprise voit une température correcte et ne corrige rien.</p>
+
+<h2>Les leviers</h2>
+<ul>
+<li>Souffler plus bas, ou orienter les bouches vers le bas en hiver, avec des ailettes réglables ou des bouches à jet variable.</li>
+<li>Souffler plus vite à débit égal, avec des bouches de plus petite section : le jet porte plus loin avant d'être freiné par la flottabilité. Le bruit et la vitesse d'air dans la zone occupée limitent ce levier.</li>
+<li>Réduire l'écart de température en hiver, en soufflant plus d'air moins chaud.</li>
+<li>Ajouter des brasseurs ou des déstratificateurs sous la toiture, qui renvoient l'air chaud vers le bas.</li>
+<li>Réguler sur une sonde placée à hauteur des produits plutôt que sur la reprise.</li>
+</ul>
+<p>Chaque levier a ses effets secondaires : un jet orienté vers le bas peut créer une zone trop chaude juste en dessous, un brasseur crée des courants d'air. Une simulation permet de comparer ces options dans les mêmes conditions avant d'en installer une.</p>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Un soufflage chaud en hauteur stratifie facilement, et la sonde de reprise ne le voit pas. Avant de modifier l'installation, il faut savoir où se trouve l'air hors plage, et quel levier le corrige sans créer de problème ailleurs.</p>
+</div>
+
+            <h2 class="references-titre">Références</h2>
+            <ol class="references">
+<li>ASHRAE Handbook, Fundamentals, chapitre Space Air Diffusion : jets, flottabilité et diffusion de l'air dans les locaux.</li>
+            </ol>
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Votre local est trop froid en bas ou trop chaud en haut, et vous voulez comparer des solutions avant travaux ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/etude-aeraulique-entrepot/">Voir la prestation : Aéraulique d'entrepôts et de locaux</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20apr%C3%A8s%20la%20note%20%C2%AB%20Stratification%20en%20hiver%20%C2%BB&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+            <h3 class="services-titre">Autres notes</h3>
+            <ul class="autres-services">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/">Cartographie thermique<span>Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/coefficient-perte-de-charge-k/">Coefficient K<span>Section de référence, pression totale ou statique, loi de perte de charge : ce qu'il faut préciser pour qu'un K soit utilisable.</span></a></li>
+                <li><a href="/notes/incertitude-numerique-gci/">Méthode GCI<span>Trois maillages, cinq formules et un exemple chiffré pour savoir quelle part d'un résultat dépend du maillage.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

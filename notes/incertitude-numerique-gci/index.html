@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incertitude numérique en CFD : la méthode GCI | Lumantis</title>
+<meta name="description" content="Estimer la part de l'erreur due au maillage dans un calcul CFD avec la méthode GCI : trois maillages, ordre apparent, valeur extrapolée, exemple chiffré.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<meta property="og:title" content="Incertitude numérique en CFD : la méthode GCI | Lumantis">
+<meta property="og:description" content="Estimer la part de l'erreur due au maillage dans un calcul CFD avec la méthode GCI : trois maillages, ordre apparent, valeur extrapolée, exemple chiffré.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-gci.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Incertitude numérique : la méthode GCI en pratique",
+    "description": "Estimer la part de l'erreur due au maillage dans un calcul CFD avec la méthode GCI : trois maillages, ordre apparent, valeur extrapolée, exemple chiffré.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/notes/incertitude-numerique-gci/",
+    "url": "https://lumantis-sim.github.io/notes/incertitude-numerique-gci/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-note-gci.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notes techniques",
+        "item": "https://lumantis-sim.github.io/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Méthode GCI",
+        "item": "https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/notes/numerical-uncertainty-gci/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/notes/numerical-uncertainty-gci/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">Méthode GCI</span></nav>
+            <h1>Incertitude numérique : la méthode GCI en pratique</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 3 min</p>
+            <p class="chapeau">Un résultat de simulation sans incertitude est difficile à utiliser : on ne sait pas si un écart de 3 % entre deux solutions vient de la physique ou du maillage. La méthode GCI, publiée en 2008 dans le Journal of Fluids Engineering, donne une estimation simple de la part due au maillage.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>D'où viennent les écarts</h2>
+<p>L'écart entre un calcul et la réalité a deux origines. L'erreur de modélisation vient des choix physiques : modèle de turbulence, conditions aux limites, propriétés des matériaux. L'erreur numérique vient de la résolution : convergence itérative incomplète et discrétisation, c'est-à-dire la finesse du maillage. La méthode GCI ne traite que la discrétisation, une fois la convergence itérative vérifiée.</p>
+
+<h2>La méthode en cinq étapes</h2>
+<ol>
+<li>Réaliser trois maillages de plus en plus fins, avec un rapport de raffinement <var>r</var> d'au moins 1,3 entre deux maillages successifs. En 3D, <var>r</var> = (<var>N</var><sub>fin</sub> / <var>N</var><sub>moyen</sub>)<sup>1/3</sup>, où <var>N</var> est le nombre de mailles.</li>
+<li>Calculer la grandeur suivie sur chacun : <var>φ</var><sub>1</sub> sur le maillage fin, <var>φ</var><sub>2</sub> sur le moyen, <var>φ</var><sub>3</sub> sur le grossier.</li>
+<li>En déduire l'ordre apparent. Avec le même rapport <var>r</var> entre les trois maillages : <var>p</var> = ln( |<var>φ</var><sub>3</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>2</sub> − <var>φ</var><sub>1</sub>| ) / ln <var>r</var>.</li>
+<li>Extrapoler la valeur pour une maille infiniment fine : <var>φ</var><sub>ext</sub> = (<var>r</var><sup><var>p</var></sup> <var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>) / (<var>r</var><sup><var>p</var></sup> − 1).</li>
+<li>Calculer l'écart relatif <var>e</var> = |<var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>1</sub>|, puis l'indice : GCI = 1,25 <var>e</var> / (<var>r</var><sup><var>p</var></sup> − 1).</li>
+</ol>
+<p>Le facteur 1,25 est un coefficient de sécurité, recommandé quand on dispose de trois maillages.</p>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Trois maillages, grossier, moyen et fin : la grandeur suivie converge vers une valeur extrapolée, et l'écart donne l'incertitude numérique</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="20">Effet du maillage sur une grandeur suivie</text>
+<rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+<text class="froid" x="420" y="121" text-anchor="end">incertitude numérique (GCI)</text>
+<path class="trait" d="M50 44 V220 H428"/>
+<text x="428" y="242" text-anchor="end">taille de maille h</text>
+<text x="50" y="238" text-anchor="middle">0</text>
+<text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">grandeur suivie</text>
+<path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+<circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<text x="60" y="94">valeur extrapolée (h → 0)</text>
+<circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+<circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+<circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+<text class="fort" x="130" y="148" text-anchor="middle">fin</text>
+<text class="fort" x="210" y="160" text-anchor="middle">moyen</text>
+<text class="fort" x="330" y="198" text-anchor="middle">grossier</text></svg>
+                </div>
+                <figcaption>La grandeur suivie se rapproche d'une valeur limite quand la maille diminue ; l'écart entre les maillages donne l'incertitude.</figcaption>
+            </figure>
+
+<h2>Un exemple chiffré</h2>
+<p>Les valeurs ci-dessous sont fictives, choisies pour que le calcul se suive facilement. La grandeur suivie peut être un flux de chaleur, une perte de charge, une température moyenne.</p>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Maillage</th><th scope="col">Rapport <var>r</var></th><th scope="col">Grandeur <var>φ</var></th></tr></thead>
+<tbody>
+<tr><th scope="row">Grossier</th><td>–</td><td>50,0</td></tr>
+<tr><th scope="row">Moyen</th><td>1,5</td><td>52,4</td></tr>
+<tr><th scope="row">Fin</th><td>1,5</td><td>53,4</td></tr>
+</tbody>
+</table>
+</figure>
+<ul>
+<li>Ordre apparent : <var>p</var> = ln(2,4 / 1,0) / ln 1,5 ≈ 2,16, donc <var>r</var><sup><var>p</var></sup> = 2,4.</li>
+<li>Valeur extrapolée : (2,4 × 53,4 − 52,4) / 1,4 ≈ 54,1.</li>
+<li>Écart relatif : 1,0 / 53,4 ≈ 1,9 %.</li>
+<li>GCI = 1,25 × 1,9 % / 1,4 ≈ 1,7 %.</li>
+</ul>
+<p>On écrira : <var>φ</var> = 53,4 avec une incertitude de discrétisation de ± 1,7 %. Si une mesure donne 60, l'écart de 11 % ne peut pas venir du maillage. Il faut le chercher du côté du modèle physique ou des conditions aux limites.</p>
+
+<h2>Quand la méthode ne s'applique pas telle quelle</h2>
+<ul>
+<li>Convergence oscillante : les écarts entre maillages changent de signe. L'ordre apparent n'a alors pas de sens, et on donne une fourchette prudente à partir du plus grand écart entre les trois maillages.</li>
+<li>Ordre apparent très différent de l'ordre du schéma, qui vaut 2 pour la plupart des calculs industriels : les maillages ne sont sans doute pas assez fins, il faut raffiner.</li>
+<li>Grandeurs locales, comme une température maximale ou une vitesse en un point : elles convergent souvent moins bien que les grandeurs globales, comme un débit ou un flux moyen. On les traite à part.</li>
+<li>Maillages qui ne se ressemblent pas : raffiner seulement près des parois fausse le rapport <var>r</var>.</li>
+</ul>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Trois maillages et quelques lignes de calcul suffisent pour séparer ce qui dépend du maillage de ce qui dépend du modèle. Sur le <a href="/#validation">cas de validation publié sur ce site</a>, l'incertitude numérique sur le transfert de chaleur est de 0,3 % alors que l'écart à la mesure est de 14 % : c'est le modèle de turbulence qui est en cause, et le rapport peut le dire.</p>
+</div>
+
+            <h2 class="references-titre">Références</h2>
+            <ol class="references">
+<li><a href="https://doi.org/10.1115/1.2960953">I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, P. E. Raad, Procedure for Estimation and Reporting of Uncertainty Due to Discretization in CFD Applications, Journal of Fluids Engineering 130(7), 2008.</a></li>
+<li><a href="https://www.osti.gov/biblio/6817347">P. J. Roache, Perspective: A Method for Uniform Reporting of Grid Refinement Studies, Journal of Fluids Engineering 116(3), 1994.</a></li>
+            </ol>
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous avez un calcul à faire vérifier, ou vous voulez des résultats livrés avec leur incertitude ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/verification-calcul-cfd/">Voir la prestation : Relecture et vérification</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20apr%C3%A8s%20la%20note%20%C2%AB%20M%C3%A9thode%20GCI%20%C2%BB&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+            <h3 class="services-titre">Autres notes</h3>
+            <ul class="autres-services">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/">Cartographie thermique<span>Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/coefficient-perte-de-charge-k/">Coefficient K<span>Section de référence, pression totale ou statique, loi de perte de charge : ce qu'il faut préciser pour qu'un K soit utilisable.</span></a></li>
+                <li><a href="/notes/stratification-thermique-entrepot/">Stratification en hiver<span>Le mécanisme, ce qu'il donne dans un local, et les leviers à comparer avant de modifier une installation.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -2,86 +2,156 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://lumantis-sim.github.io/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/etude-aeraulique-entrepot/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/warehouse-airflow-study/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/warehouse-airflow-study/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/warehouse-airflow-study/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/caracterisation-grilles-bouches/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/grille-diffuser-characterisation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/grille-diffuser-characterisation/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/grille-diffuser-characterisation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/simulation-thermique-refroidissement/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/thermal-cooling-simulation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/thermal-cooling-simulation/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/thermal-cooling-simulation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/sous-traitance-cfd/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/sous-traitance-cfd/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-subcontracting/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/sous-traitance-cfd/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/cfd-subcontracting/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/sous-traitance-cfd/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-subcontracting/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/sous-traitance-cfd/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/verification-calcul-cfd/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/verification-calcul-cfd/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-calculation-review/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/verification-calcul-cfd/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/cfd-calculation-review/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/verification-calcul-cfd/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-calculation-review/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/verification-calcul-cfd/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/incertitude-numerique-gci/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
   </url>
 </urlset>

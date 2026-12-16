@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coefficient de perte de charge K : bien le définir | Lumantis</title>
+<meta name="description" content="Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<meta property="og:title" content="Coefficient de perte de charge K : bien le définir | Lumantis">
+<meta property="og:description" content="Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-k.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Coefficient de perte de charge K : le définir avant de le comparer",
+    "description": "Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/",
+    "url": "https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-note-k.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notes techniques",
+        "item": "https://lumantis-sim.github.io/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Coefficient K",
+        "item": "https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/notes/pressure-loss-coefficient-k/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/notes/pressure-loss-coefficient-k/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">Coefficient K</span></nav>
+            <h1>Coefficient de perte de charge K : le définir avant de le comparer</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 3 min</p>
+            <p class="chapeau">Deux fiches techniques annoncent un coefficient K pour deux grilles de même dimension, et les valeurs n'ont rien à voir. Souvent, ce n'est pas la grille qui diffère, c'est la définition.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>La définition</h2>
+<p>Le coefficient de perte de charge rapporte la perte de pression totale à la pression dynamique dans une section choisie :</p>
+<p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sub>réf</sub><sup>2</sup>)</span> <span>avec <var>v</var><sub>réf</sub> = <var>Q</var> / <var>A</var><sub>réf</sub></span></p>
+<p>Δ<var>p</var><sub>t</sub> est la perte de pression totale entre l'amont et l'aval, en pascals, <var>ρ</var> la masse volumique de l'air (environ 1,2 kg/m³ à 20 °C), <var>Q</var> le débit et <var>A</var><sub>réf</sub> la section de référence. Tout se joue dans ce dernier terme.</p>
+
+<h2>Le piège de la section de référence</h2>
+<p>Pour une même bouche, on peut prendre comme référence la section du raccordement, la section frontale de la grille, ou sa section libre de passage, plus petite à cause des ailettes. À débit donné, la vitesse de référence varie comme l'inverse de la section, et K comme le carré de la section :</p>
+<p class="formule"><var>K</var><sub>2</sub> = <var>K</var><sub>1</sub> × (<var>A</var><sub>2</sub> / <var>A</var><sub>1</sub>)<sup>2</sup></p>
+<p>Prenons une grille dont la section libre vaut 60 % de la section frontale. Un K de 3 rapporté à la section libre devient 3 × (1 / 0,6)², soit environ 8,3, rapporté à la section frontale. Même grille, même perte de charge, et presque un facteur 3 entre les deux chiffres. Un K donné sans sa section de référence ne permet aucune comparaison.</p>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Montage de calcul : gaine droite en amont, bouche, grand volume en aval, jet ; K est calculé à partir de la perte de charge et de la vitesse dans la section de référence</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">Montage de calcul</text>
+<rect class="pointille" x="172" y="36" width="256" height="190"/>
+<text x="420" y="54" text-anchor="end">grand volume en aval</text>
+<rect class="gaine" x="14" y="104" width="152" height="56"/>
+<path class="fl-neutre" d="M30 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M78 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M126 132 h26" marker-end="url(#sc-gri-neutre)"/>
+<text x="14" y="178">gaine droite en amont</text>
+<polygon class="zone-froide" points="174,110 364,82 364,182 174,154"/>
+<path class="fl-froid" d="M178 132 H352" marker-end="url(#sc-gri-froid)"/>
+<rect x="165" y="100" width="9" height="64" fill="var(--encre)"/>
+<line x1="166" y1="112" x2="173" y2="116" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="126" x2="173" y2="130" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="140" x2="173" y2="144" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="154" x2="173" y2="158" stroke="var(--plaque)" stroke-width="1.2"/>
+<text class="fort" x="170" y="92" text-anchor="middle">bouche</text>
+<circle cx="62" cy="104" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="62" y="92" text-anchor="middle">p₁</text>
+<circle cx="398" cy="206" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="384" y="210" text-anchor="end">p₂</text>
+<path class="fl-froid" d="M176 196 H362" marker-start="url(#sc-gri-froid)" marker-end="url(#sc-gri-froid)" style="stroke-width:1.2"/>
+<text class="froid" x="268" y="214" text-anchor="middle">portée du jet</text>
+<text class="fort" x="14" y="214" style="font-size:14px">K = Δp / (½ ρ v²)</text>
+<text x="14" y="232">Δp = p₁ − p₂</text>
+<text x="14" y="250">v : vitesse dans la section de référence</text></svg>
+                </div>
+                <figcaption>Le montage de calcul reprend celui des essais normalisés : gaine droite en amont, bouche, grand volume en aval.</figcaption>
+            </figure>
+
+<h2>Pression totale ou pression statique</h2>
+<p>Certains documents donnent une perte de pression statique, d'autres une perte de pression totale. Entre une gaine et une pièce, la différence est la pression dynamique dans la gaine, loin d'être négligeable aux vitesses habituelles. Pour dimensionner un réseau, c'est la perte de pression totale qui s'additionne aux autres pertes de charge. Il faut donc savoir laquelle des deux on lit.</p>
+
+<h2>K est-il constant ?</h2>
+<p>Pour une grille en écoulement turbulent, K varie peu avec le débit : la perte de charge augmente à peu près comme le carré du débit. À faible vitesse, ou pour des fentes très fines, la viscosité joue davantage et l'exposant baisse un peu. C'est pour cela qu'on calcule, ou qu'on mesure, plusieurs débits, et qu'on ajuste une loi Δ<var>p</var> = <var>C</var> · <var>Q</var><sup><var>n</var></sup> au lieu de supposer <var>n</var> = 2.</p>
+
+<h2>Ce qu'il faut préciser</h2>
+<ul>
+<li>la définition de K, et la section de référence avec sa valeur en m² ;</li>
+<li>s'il s'agit d'une perte de pression totale ou statique ;</li>
+<li>la plage de débits, et la loi ajustée sur cette plage ;</li>
+<li>les conditions : température de l'air, montage en amont (longueur de gaine droite, plénum) ;</li>
+<li>pour un calcul, l'incertitude numérique sur la perte de charge.</li>
+</ul>
+<p>La norme NF EN 12238 décrit les essais en laboratoire des bouches de diffusion par mélange, en conditions isothermes. Un calcul reprend le même principe de montage. Quand les définitions sont les mêmes, les deux approches deviennent comparables.</p>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Un coefficient K n'a de sens qu'avec sa section de référence et le type de pression utilisé. Pour une gamme de produits, il vaut mieux fixer ces définitions une fois pour toutes et les écrire dans chaque fiche.</p>
+</div>
+
+            <h2 class="references-titre">Références</h2>
+            <ol class="references">
+<li><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-12238/ventilation-for-buildings-air-terminal-devices-aerodynamic-testing-and-rati/fa042097/19171">NF EN 12238, Ventilation des bâtiments, bouches d'air : essais aérodynamiques et évaluation pour application en diffusion par mélange, AFNOR, 2001.</a></li>
+<li>I. E. Idelchik, Handbook of Hydraulic Resistance, référence classique pour les coefficients de perte de charge.</li>
+            </ol>
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous voulez des valeurs de perte de charge et de K comparables pour toute une gamme de produits ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/caracterisation-grilles-bouches/">Voir la prestation : Grilles et bouches de soufflage</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20apr%C3%A8s%20la%20note%20%C2%AB%20Coefficient%20K%20%C2%BB&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+            <h3 class="services-titre">Autres notes</h3>
+            <ul class="autres-services">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/">Cartographie thermique<span>Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/incertitude-numerique-gci/">Méthode GCI<span>Trois maillages, cinq formules et un exemple chiffré pour savoir quelle part d'un résultat dépend du maillage.</span></a></li>
+                <li><a href="/notes/stratification-thermique-entrepot/">Stratification en hiver<span>Le mécanisme, ce qu'il donne dans un local, et les leviers à comparer avant de modifier une installation.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
