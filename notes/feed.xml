@@ -70,4 +70,12 @@
     <updated>2026-12-16T09:00:00+01:00</updated>
     <summary>Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.</summary>
   </entry>
+  <entry>
+    <title>y+ : quelle hauteur pour la première maille près d'une paroi</title>
+    <link href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+    <id>https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Ce que mesure y+, lois de paroi ou couche limite résolue, et comment estimer la hauteur de la première maille avant de mailler, avec un exemple chiffré.</summary>
+  </entry>
 </feed>

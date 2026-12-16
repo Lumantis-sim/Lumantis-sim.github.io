@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y+ : taille de la première maille près d'une paroi | Lumantis</title>
+<meta name="description" content="Ce que mesure y+, lois de paroi ou couche limite résolue, et comment estimer la hauteur de la première maille avant de mailler, avec un exemple chiffré.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/">
+<meta property="og:title" content="y+ : taille de la première maille près d'une paroi | Lumantis">
+<meta property="og:description" content="Ce que mesure y+, lois de paroi ou couche limite résolue, et comment estimer la hauteur de la première maille avant de mailler, avec un exemple chiffré.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-yplus.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "y+ : quelle hauteur pour la première maille près d'une paroi",
+    "description": "Ce que mesure y+, lois de paroi ou couche limite résolue, et comment estimer la hauteur de la première maille avant de mailler, avec un exemple chiffré.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/",
+    "url": "https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-note-yplus.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notes techniques",
+        "item": "https://lumantis-sim.github.io/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "y+ et première maille",
+        "item": "https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/notes/y-plus-first-cell-height/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/notes/y-plus-first-cell-height/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">y+ et première maille</span></nav>
+            <h1>y+ : quelle hauteur pour la première maille près d'une paroi</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 5 min</p>
+            <p class="chapeau">Le y+ apparaît dans presque tous les rapports de simulation, souvent sans explication. C'est lui qui dit si le maillage près des parois est compatible avec la façon dont le calcul traite la paroi. Voici comment l'estimer avant de mailler, puis le vérifier après le calcul.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>Ce que mesure y+</h2>
+<p>Près d'une paroi, la vitesse de l'air passe de zéro à sa valeur dans l'écoulement sur une épaisseur très faible, la couche limite. Le y+ mesure la distance à la paroi dans l'unité qui convient à cette couche :</p>
+<p class="formule"><span><var>y</var><sup>+</sup> = <var>u</var><sub>τ</sub> <var>y</var> / <var>ν</var></span> <span>avec <var>u</var><sub>τ</sub> = √(<var>τ</var><sub>p</sub> / <var>ρ</var>)</span></p>
+<p><var>y</var> est la distance entre la paroi et le centre de la première maille, <var>ν</var> la viscosité cinématique du fluide, <var>τ</var><sub>p</sub> la contrainte de frottement à la paroi et <var>u</var><sub>τ</sub> la vitesse de frottement qui s'en déduit. Dans OpenFOAM, comme dans la plupart des codes à volumes finis, <var>y</var> est mesuré au centre de la maille : la hauteur de la maille vaut à peu près le double.</p>
+
+<h2>Trois zones près de la paroi</h2>
+<ul>
+<li>La sous-couche visqueuse, jusqu'à y+ ≈ 5 : la viscosité domine et la vitesse croît linéairement, u+ = y+.</li>
+<li>La zone tampon, entre 5 et 30 environ : ni l'une ni l'autre loi ne décrit bien le profil.</li>
+<li>La zone logarithmique, au-delà de 30 environ et jusqu'à quelques centaines selon le nombre de Reynolds : u+ = (1/κ) ln y+ + B, avec κ ≈ 0,41 et B ≈ 5,2.</li>
+</ul>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 300" role="img" aria-labelledby="sc-paroi-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-paroi-titre">Profil de vitesse adimensionnel u+ en fonction de y+ : sous-couche visqueuse jusqu'à y+ ≈ 5, zone tampon jusqu'à 30, puis zone logarithmique. La première maille se place vers y+ ≈ 1 pour résoudre la couche limite, ou entre 30 et 300 avec des lois de paroi.</title><defs><marker id="sc-paroi-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-paroi-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-paroi-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="18">Profil de vitesse près d'une paroi</text>
+<rect class="zone-froide" x="66.4" y="44" width="37.1" height="170"/>
+<rect class="zone-froide" x="249.2" y="44" width="112.0" height="170"/>
+<path class="pointille" d="M162.0 44 V214 M249.2 44 V214"/>
+<text x="106.0" y="58" text-anchor="middle">sous-couche</text>
+<text x="106.0" y="73" text-anchor="middle">visqueuse</text>
+<text x="205.6" y="58" text-anchor="middle">zone</text>
+<text x="205.6" y="73" text-anchor="middle">tampon</text>
+<text x="334.4" y="58" text-anchor="middle">zone logarithmique</text>
+<path d="M50.0 210.7 L52.8 210.5 L55.6 210.3 L58.4 210.1 L61.2 209.8 L64.0 209.6 L66.8 209.3 L69.6 209.1 L72.4 208.8 L75.2 208.5 L78.0 208.1 L80.8 207.8 L83.6 207.4 L86.4 207.0 L89.2 206.6 L92.0 206.2 L94.8 205.7 L97.6 205.2 L100.4 204.7 L103.2 204.1 L106.0 203.6 L108.8 202.9 L111.6 202.3 L114.4 201.6 L117.2 200.9 L120.0 200.1 L122.8 199.3 L125.6 198.4 L128.4 197.5 L131.2 196.5 L134.0 195.4 L136.8 194.3 L139.6 193.2 L142.4 191.9 L145.2 190.6 L148.0 189.3 L150.8 187.8 L153.6 186.2 L156.4 184.6 L159.2 182.8 L162.0 181.0" fill="none" stroke="var(--encre)" stroke-width="1.8"/>
+<path d="M162.0 181.0 L166.7 177.6 L171.4 173.9 L176.1 169.9 L180.9 165.4 L185.6 160.4 L190.3 155.0 L195.0 149.0 L199.7 142.3 L204.4 135.0 L209.1 127.0 L213.9 118.2 L218.6 108.4" fill="none" stroke="var(--encre)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M162.0 153.8 L169.3 151.4 L176.5 149.0 L183.8 146.6 L191.1 144.2 L198.3 141.8 L205.6 139.4 L212.8 136.9 L220.1 134.5 L227.4 132.1 L234.6 129.7 L241.9 127.3 L249.2 124.9" fill="none" stroke="var(--chaud)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M249.2 124.9 L253.4 123.5 L257.7 122.1 L261.9 120.7 L266.2 119.3 L270.5 117.9 L274.7 116.5 L279.0 115.1 L283.3 113.6 L287.5 112.2 L291.8 110.8 L296.1 109.4 L300.3 108.0 L304.6 106.6 L308.8 105.2 L313.1 103.8 L317.4 102.4 L321.6 100.9 L325.9 99.5 L330.2 98.1 L334.4 96.7 L338.7 95.3 L343.0 93.9 L347.2 92.5 L351.5 91.1 L355.8 89.6 L360.0 88.2 L364.3 86.8 L368.5 85.4 L372.8 84.0 L377.1 82.6 L381.3 81.2 L385.6 79.8 L389.9 78.4 L394.1 76.9 L398.4 75.5 L402.7 74.1 L406.9 72.7 L411.2 71.3 L415.5 69.9 L419.7 68.5" fill="none" stroke="var(--chaud)" stroke-width="1.8"/>
+<text class="fort" x="190.6" y="115.0" text-anchor="end">u+ = y+</text>
+<text class="fort chaud" x="419.7" y="108.5" text-anchor="end">loi logarithmique</text>
+<path class="trait" d="M50 44 V214 H427.7"/>
+<path class="guide" d="M83.7 214 v5"/><text x="83.7" y="232" text-anchor="middle">1</text><path class="guide" d="M195.7 214 v5"/><text x="195.7" y="232" text-anchor="middle">10</text><path class="guide" d="M307.7 214 v5"/><text x="307.7" y="232" text-anchor="middle">100</text><path class="guide" d="M419.7 214 v5"/><text x="419.7" y="232" text-anchor="middle">1000</text><text x="42" y="218.0" text-anchor="end">0</text><text x="42" y="152.0" text-anchor="end">10</text><text x="42" y="86.0" text-anchor="end">20</text>
+<text x="427.7" y="252" text-anchor="end">y+ (échelle logarithmique)</text>
+<text class="fort" x="42" y="40" text-anchor="end">u+</text>
+<circle cx="83.7" cy="207.4" r="4.5" fill="var(--froid)"/>
+<circle cx="282.9" cy="113.8" r="4.5" fill="var(--froid)"/>
+<circle cx="83.7" cy="266" r="4" fill="var(--froid)"/>
+<text class="froid" x="99.7" y="270">couche limite résolue : première maille à y+ ≈ 1</text>
+<rect class="zone-froide" x="79.7" y="280" width="12" height="12"/>
+<text class="froid" x="99.7" y="290">lois de paroi : 30 &lt; y+ &lt; 300</text></svg>
+                </div>
+                <figcaption>Profil de vitesse adimensionnel près d'une paroi lisse. Les zones bleutées sont les deux positions habituelles de la première maille.</figcaption>
+            </figure>
+
+<h2>Deux façons de traiter la paroi</h2>
+<p><strong>Résoudre la couche limite.</strong> La première maille est placée vers y+ ≈ 1, et une dizaine de mailles au moins décrivent la couche limite, en couches parallèles à la paroi. C'est nécessaire quand le frottement ou l'échange de chaleur à la paroi est justement ce que l'on cherche : un coefficient d'échange, un décollement sur une surface courbe, la convection naturelle le long d'une paroi chauffée. Le maillage compte beaucoup plus de mailles.</p>
+<p><strong>Utiliser des lois de paroi.</strong> La première maille est placée dans la zone logarithmique, entre y+ ≈ 30 et 300, et une loi empirique fait le lien avec la paroi. Le maillage est bien plus léger. C'est souvent suffisant pour la distribution d'air dans un grand volume, où le frottement sur les parois compte peu. Ces lois sont moins fiables en cas de décollement, de recirculation ou d'échange de chaleur à la paroi.</p>
+<p>Avec les lois de paroi classiques, une première maille dans la zone tampon est à éviter. Certaines formulations, comme la loi de Spalding (<code>nutUSpaldingWallFunction</code> dans OpenFOAM), décrivent tout le profil et sont plus tolérantes.</p>
+
+<h2>Estimer la première maille avant de mailler</h2>
+<p>On ne connaît pas le frottement avant le calcul, mais une corrélation de plaque plane en donne l'ordre de grandeur, ce qui suffit :</p>
+<ol>
+<li>nombre de Reynolds sur une longueur caractéristique <var>L</var> : <var>Re</var> = <var>U</var> <var>L</var> / <var>ν</var> ;</li>
+<li>coefficient de frottement, en régime turbulent : <var>C</var><sub>f</sub> ≈ 0,027 <var>Re</var><sup>−1/7</sup> ;</li>
+<li>vitesse de frottement : <var>u</var><sub>τ</sub> = <var>U</var> √(<var>C</var><sub>f</sub> / 2) ;</li>
+<li>distance visée : <var>y</var> = <var>y</var><sup>+</sup> <var>ν</var> / <var>u</var><sub>τ</sub>.</li>
+</ol>
+<p>Exemple : de l'air à 3 m/s le long d'une paroi de 2 m, <var>ν</var> = 1,5 × 10<sup>−5</sup> m²/s. On trouve <var>Re</var> = 4 × 10<sup>5</sup>, <var>C</var><sub>f</sub> ≈ 0,0043 et <var>u</var><sub>τ</sub> ≈ 0,14 m/s. Pour y+ = 1, <var>y</var> ≈ 0,11 mm, soit une première maille d'environ 0,2 mm. Avec des lois de paroi, y+ entre 30 et 100 donne <var>y</var> entre 3,2 et 11 mm, soit une première maille de 6 à 22 mm.</p>
+<p>L'écart entre les deux approches est d'un facteur 30 à 100 sur la première maille. Dans un entrepôt de plusieurs milliers de mètres carrés de parois, c'est ce qui fait passer un calcul de quelques millions de mailles à beaucoup plus.</p>
+
+<h2>Vérifier après le calcul</h2>
+<p>L'estimation reste approximative : le frottement réel varie le long des parois. Après le calcul, OpenFOAM donne le y+ sur chaque paroi avec la commande <code>simpleFoam -postProcess -func yPlus</code>, ou la fonction <code>yPlus</code> pendant le calcul. Il faut regarder sa répartition sur les parois qui comptent, pas seulement la moyenne. Aux points d'arrêt et de décollement, le frottement s'annule et le y+ chute localement : c'est normal et n'indique pas un défaut du maillage.</p>
+<p>Un rapport devrait indiquer le traitement de paroi retenu et pourquoi, le nombre de couches de mailles près des parois, et les valeurs de y+ (minimum, moyenne, maximum) sur les surfaces importantes. Une simple mention « y+ conforme » ne permet pas de juger.</p>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Le y+ se choisit avant de mailler, d'après ce que l'on veut calculer : vers 1 si le frottement ou l'échange de chaleur à la paroi est en jeu, entre 30 et 300 avec des lois de paroi pour la distribution d'air dans un grand volume. Il se vérifie ensuite, paroi par paroi.</p>
+</div>
+
+            <h2 class="references-titre">Références</h2>
+            <ol class="references">
+<li>F. M. White, Fluid Mechanics, McGraw-Hill, chapitre sur les couches limites (corrélation de frottement de plaque plane).</li>
+<li>S. B. Pope, Turbulent Flows, Cambridge University Press, 2000, chapitre 7 (écoulements près d'une paroi).</li>
+<li>D. B. Spalding, A single formula for the law of the wall, Journal of Applied Mechanics, 28(3), 1961, p. 455-458.</li>
+<li><a href="https://doc.openfoam.com/2606/tools/post-processing/function-objects/field/yPlus">Documentation OpenFOAM, fonction yPlus.</a></li>
+            </ol>
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous préparez un maillage ou vous voulez faire vérifier celui d'un calcul existant ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/sous-traitance-cfd/">Voir la prestation : Sous-traitance CFD</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20apr%C3%A8s%20la%20note%20%C2%AB%20y%2B%20et%20premi%C3%A8re%20maille%20%C2%BB&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+            <h3 class="services-titre">Autres notes</h3>
+            <ul class="autres-services">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/">Cartographie thermique<span>Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/coefficient-perte-de-charge-k/">Coefficient K<span>Section de référence, pression totale ou statique, loi de perte de charge : ce qu'il faut préciser pour qu'un K soit utilisable.</span></a></li>
+                <li><a href="/notes/incertitude-numerique-gci/">Méthode GCI<span>Trois maillages, cinq formules et un exemple chiffré pour savoir quelle part d'un résultat dépend du maillage.</span></a></li>
+                <li><a href="/notes/stratification-thermique-entrepot/">Stratification en hiver<span>Le mécanisme, ce qu'il donne dans un local, et les leviers à comparer avant de modifier une installation.</span></a></li>
+                <li><a href="/notes/devis-etude-cfd-informations/">Préparer un devis<span>Ce qui permet de chiffrer une étude rapidement et sans mauvaise surprise : la question, la géométrie, les conditions, les mesures, le livrable.</span></a></li>
+                <li><a href="/notes/openfoam-etude-industrielle/">Pourquoi OpenFOAM<span>Licence, reproductibilité, formats de fichiers, limites : ce que l'utilisation d'un code libre change pour le client d'une étude.</span></a></li>
+                <li><a href="/notes/relire-rapport-cfd-liste-controle/">Relire un rapport CFD<span>Les questions à poser à un rapport de simulation avant de s'en servir pour décider.</span></a></li>
+                <li><a href="/notes/lexique-simulation-cfd/">Lexique CFD<span>Les termes d'un rapport de simulation, expliqués en une ou deux phrases.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -70,4 +70,12 @@
     <updated>2026-12-16T09:00:00+01:00</updated>
     <summary>The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.</summary>
   </entry>
+  <entry>
+    <title>y+: how high should the first cell be near a wall</title>
+    <link href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/"/>
+    <id>https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>What y+ measures, wall functions or a resolved boundary layer, and how to estimate the first cell height before meshing, with a worked example.</summary>
+  </entry>
 </feed>

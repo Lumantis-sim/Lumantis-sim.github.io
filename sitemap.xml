@@ -210,4 +210,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-glossary/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/"/>
   </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+  </url>
 </urlset>
