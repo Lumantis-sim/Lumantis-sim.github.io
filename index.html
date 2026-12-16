@@ -84,13 +84,13 @@
             <ul class="preuves">
                 <li>Incertitude numérique chiffrée dans chaque rapport</li>
                 <li>Rapports en français ou en anglais</li>
-                <li>OpenFOAM : aucune licence refacturée</li>
+                <li>OpenFOAM : aucune licence refacturée</li>
             </ul>
             <p class="precision">Basé à Montesson (78), j'interviens en Île-de-France et à distance, et je réponds rapidement à chaque demande.</p>
 
             <figure class="sonde" id="sonde">
                 <div class="sonde-tete">
-                    <p class="sonde-titre">Un exemple : la coupe verticale d'un local de stockage<span>Tirée de l'étude de cas ci-dessous (cas fictif) : 12 m de long, 4,5 m de haut, consigne de 22 ± 3 °C</span></p>
+                    <p class="sonde-titre">Un exemple : la coupe verticale d'un local de stockage<span>Tirée de l'étude de cas ci-dessous (cas fictif) : 12 m de long, 4,5 m de haut, consigne de 22 ± 3 °C</span></p>
                     <div class="saisons" role="group" aria-label="Saison affichée">
                         <button type="button" data-saison="ete" aria-pressed="true">Été</button>
                         <button type="button" data-saison="hiver" aria-pressed="false">Hiver</button>
@@ -109,7 +109,7 @@
                         <span class="viseur" id="viseur" aria-hidden="true"></span>
                     </div>
                     <div class="lecture" id="lecture" aria-hidden="true">
-                        <span class="lecture-t" id="lectureT">18 °C</span>
+                        <span class="lecture-t" id="lectureT">18 °C</span>
                         <span class="lecture-pos" id="lecturePos">à 3,0 m du soufflage, 3,1 m du sol</span>
                         <span class="lecture-etat etat-froid" id="lectureEtat">trop froid</span>
                     </div>
@@ -123,13 +123,13 @@
                             <span style="left:28.57%">19</span>
                             <span style="left:50%">22</span>
                             <span style="left:71.43%">25</span>
-                            <span style="left:100%">29 °C</span>
+                            <span style="left:100%">29 °C</span>
                         </div>
-                        <p class="echelle-legende">Encadré : plage de consigne, 19 à 25 °C</p>
+                        <p class="echelle-legende">Encadré : plage de consigne, 19 à 25 °C</p>
                     </div>
                     <p class="sonde-aide" id="sonde-aide">Chaque point du local a une température. Passez la souris sur la coupe, ou touchez-la, pour la lire comme avec une sonde. Au clavier, déplacez la sonde avec les flèches.</p>
+                    <p class="invisible" aria-live="polite" id="sondeAnnonce"></p>
                 </figcaption>
-                <p class="invisible" aria-live="polite" id="sondeAnnonce"></p>
             </figure>
         </div>
     </section>
@@ -178,7 +178,7 @@
                         <li>Mise en données et conditions aux limites</li>
                         <li>Convergence, bilans de masse et d'énergie</li>
                         <li>Sensibilité au maillage, incertitude numérique</li>
-                        <li>Avis écrit : ce que le calcul permet de conclure, et ce qu'il ne permet pas</li>
+                        <li>Avis écrit : ce que le calcul permet de conclure, et ce qu'il ne permet pas</li>
                     </ul>
                 </article>
             </div>
@@ -201,7 +201,7 @@
                 </div>
                 <div>
                     <dt><a href="caracterisation-grilles-bouches/">Produits aérauliques</a></dt>
-                    <dd>Grilles, bouches, registres : pertes de charge, coefficient K, jets</dd>
+                    <dd>Grilles, bouches, registres : pertes de charge, coefficient K, jets</dd>
                 </div>
             </dl>
             <h3 class="services-titre">Le détail de chaque prestation</h3>
@@ -218,19 +218,19 @@
     <section class="section" id="demonstration" aria-labelledby="titre-demo">
         <div class="conteneur">
             <div class="section-tete">
-                <h2 id="titre-demo">Étude de cas : un local de stockage, été comme hiver</h2>
-                <p>Pour montrer ce qu'apporte une étude, j'ai traité un cas de bout en bout, comme pour un client : un local de stockage dont l'air doit rester entre 19 et 25&nbsp;°C. Les dimensions et les conditions sont illustratives ; la démarche, les contrôles et le rapport sont ceux d'une vraie étude.</p>
+                <h2 id="titre-demo">Étude de cas : un local de stockage, été comme hiver</h2>
+                <p>Pour montrer ce qu'apporte une étude, j'ai traité un cas de bout en bout, comme pour un client : un local de stockage dont l'air doit rester entre 19 et 25&nbsp;°C. Les dimensions et les conditions sont illustratives ; la démarche, les contrôles et le rapport sont ceux d'une vraie étude.</p>
                 <span class="etiquette">Cas fictif, données illustratives</span>
             </div>
             <div class="cas">
                 <dl class="fiche">
                     <div>
                         <dt>Contexte</dt>
-                        <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
+                        <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
                     </div>
                     <div>
                         <dt>Questions</dt>
-                        <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
+                        <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
                     </div>
                     <div>
                         <dt>Méthode</dt>
@@ -240,16 +240,16 @@
                         <dt>Résultats</dt>
                         <dd>
                             <ul class="resultats">
-                                <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
-                                <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
-                                <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
+                                <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
+                                <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
+                                <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
                                 <li>Après un redémarrage, <strong>90 à 100&nbsp;%</strong> de l'air au contact des racks est dans la plage en 15&nbsp;min.</li>
                             </ul>
                         </dd>
                     </div>
                     <div>
                         <dt>Ce que l'étude apporte</dt>
-                        <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
+                        <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
                     </div>
                     <div>
                         <dt>Livrable</dt>
@@ -272,7 +272,7 @@
                             <a class="planche-cadre" href="demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                                 <img src="demo/cartes_hiver.webp" srcset="demo/cartes_hiver-480.webp 480w, demo/cartes_hiver-640.webp 640w, demo/cartes_hiver-800.webp 800w, demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async">
                             </a>
-                            <figcaption>Température de l'air à 0,5&nbsp;m, 1,8&nbsp;m et 3,4&nbsp;m, et coupe dans l'allée centrale. L'air chaud soufflé en hauteur reste sous la toiture : le bas des racks est frais, le haut trop chaud.</figcaption>
+                            <figcaption>Température de l'air à 0,5&nbsp;m, 1,8&nbsp;m et 3,4&nbsp;m, et coupe dans l'allée centrale. L'air chaud soufflé en hauteur reste sous la toiture : le bas des racks est frais, le haut trop chaud.</figcaption>
                         </figure>
                     </div>
                     <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
@@ -280,7 +280,7 @@
                             <a class="planche-cadre" href="demo/cartes_ete.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                                 <img src="demo/cartes_ete.webp" srcset="demo/cartes_ete-480.webp 480w, demo/cartes_ete-640.webp 640w, demo/cartes_ete-800.webp 800w, demo/cartes_ete.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en été : trois plans horizontaux et une coupe verticale avec le jet d'air froid" width="1400" height="1183" loading="lazy" decoding="async">
                             </a>
-                            <figcaption>Le jet d'air refroidi plonge vers la reprise ; la chaleur de la toiture reste au-dessus des racks, qui restent dans la plage.</figcaption>
+                            <figcaption>Le jet d'air refroidi plonge vers la reprise ; la chaleur de la toiture reste au-dessus des racks, qui restent dans la plage.</figcaption>
                         </figure>
                     </div>
                     <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
@@ -296,7 +296,7 @@
                             <a class="planche-cadre" href="demo/redemarrage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                                 <img src="demo/redemarrage.webp" srcset="demo/redemarrage-480.webp 480w, demo/redemarrage-640.webp 640w, demo/redemarrage-800.webp 800w, demo/redemarrage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Après un arrêt du traitement d'air : part de l'air au contact des racks dans la plage au cours du temps, et coupes du local à 2, 5, 15 et 60 minutes en été et en hiver" width="1400" height="1181" loading="lazy" decoding="async">
                             </a>
-                            <figcaption>Redémarrage après un arrêt du traitement d'air : en haut, la part de l'air au contact des racks dans la plage ; en bas, la coupe du local à 2, 5, 15 et 60&nbsp;min. Le régime établi est atteint en 23&nbsp;min au plus.</figcaption>
+                            <figcaption>Redémarrage après un arrêt du traitement d'air : en haut, la part de l'air au contact des racks dans la plage ; en bas, la coupe du local à 2, 5, 15 et 60&nbsp;min. Le régime établi est atteint en 23&nbsp;min au plus.</figcaption>
                         </figure>
                     </div>
                     <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
@@ -314,14 +314,14 @@
                                     <source src="demo/video_temperature_demo.mp4" type="video/mp4">
                                     Votre navigateur ne lit pas cette vidéo.
                                 </video>
-                                <figcaption>Régime établi : un plan monte du sol au plafond, puis une coupe balaie le local.</figcaption>
+                                <figcaption>Régime établi : un plan monte du sol au plafond, puis une coupe balaie le local.</figcaption>
                             </figure>
                             <figure>
                                 <video controls preload="none" playsinline poster="demo/video_redemarrage.webp">
                                     <source src="demo/video_redemarrage.mp4" type="video/mp4">
                                     Votre navigateur ne lit pas cette vidéo.
                                 </video>
-                                <figcaption>Redémarrage du traitement d'air : la première heure, condensée en quelques dizaines de secondes.</figcaption>
+                                <figcaption>Redémarrage du traitement d'air : la première heure, condensée en quelques dizaines de secondes.</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -329,7 +329,7 @@
             </div>
             <div class="cas-suite">
                 <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Rapport%20de%20l%27%C3%A9tude%20de%20cas&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20rapport%20complet%20de%20l%27%C3%A9tude%20de%20cas%20(local%20de%20stockage).%0D%0A%0D%0ASoci%C3%A9t%C3%A9%20%3A%0D%0AFonction%20%3A%0D%0A">Recevoir le rapport complet</a>
-                <p>Hypothèses, résultats par saison, redémarrage et contrôles de qualité du calcul : le rapport vous est envoyé par e-mail.</p>
+                <p>Hypothèses, résultats par saison, redémarrage et contrôles de qualité du calcul : le rapport vous est envoyé par e-mail.</p>
             </div>
         </div>
     </section>
@@ -337,7 +337,7 @@
     <section class="section" id="validation" aria-labelledby="titre-validation">
         <div class="conteneur">
             <div class="section-tete">
-                <h2 id="titre-validation">Cas de validation : convection naturelle dans une cavité</h2>
+                <h2 id="titre-validation">Cas de validation : convection naturelle dans une cavité</h2>
                 <p>Un calcul n'a de valeur que si l'on sait de combien il peut se tromper. J'ai reproduit une expérience de référence, mesurée et publiée, pour montrer comment je sépare ce qui vient du maillage de ce qui vient du modèle physique.</p>
             </div>
             <div class="validation">
@@ -397,9 +397,9 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <figcaption>Maillage le plus fin. Incertitude numérique : indice de convergence en maillage (Celik et al., 2008).</figcaption>
+                        <figcaption>Maillage le plus fin. Incertitude numérique : indice de convergence en maillage (Celik et al., 2008).</figcaption>
                     </figure>
-                    <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3&nbsp;% alors que l'écart à la mesure est de 14&nbsp;% : l'écart vient du modèle de turbulence, pas du maillage. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale. C'est ce niveau de lecture que vous trouvez dans chacune de mes études.</p>
+                    <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3&nbsp;% alors que l'écart à la mesure est de 14&nbsp;% : l'écart vient du modèle de turbulence, pas du maillage. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale. C'est ce niveau de lecture que vous trouvez dans chacune de mes études.</p>
                 </div>
             </div>
             <figure class="figure-validation projet-media" data-vues>
@@ -425,7 +425,7 @@
             <ol class="etapes">
                 <li>
                     <h3>Cadrage et devis</h3>
-                    <p>Vous décrivez le besoin en quelques lignes. Je reviens vers vous avec mes questions, puis un devis ferme : hypothèses, livrables, délai.</p>
+                    <p>Vous décrivez le besoin en quelques lignes. Je reviens vers vous avec mes questions, puis un devis ferme : hypothèses, livrables, délai.</p>
                     <span class="engagement">Réponse rapide</span>
                 </li>
                 <li>
@@ -448,7 +448,7 @@
             <div class="formats">
                 <article class="format">
                     <h3>À la journée</h3>
-                    <p>Vous gardez la maîtrise du dossier et la relation avec votre client ; j'apporte la capacité de calcul.</p>
+                    <p>Vous gardez la maîtrise du dossier et la relation avec votre client ; j'apporte la capacité de calcul.</p>
                     <p class="pour">Pour les pics de charge et les délais courts.</p>
                 </article>
                 <article class="format">
@@ -458,7 +458,7 @@
                 </article>
                 <article class="format">
                     <h3>Pour une gamme de produits</h3>
-                    <p>Un protocole de calcul fixé sur un premier modèle, puis appliqué à l'identique aux suivants : vos références restent comparables. Tarif dégressif à partir du deuxième modèle.</p>
+                    <p>Un protocole de calcul fixé sur un premier modèle, puis appliqué à l'identique aux suivants : vos références restent comparables. Tarif dégressif à partir du deuxième modèle.</p>
                     <p class="pour">Pour les fabricants qui caractérisent plusieurs références.</p>
                 </article>
             </div>
@@ -493,7 +493,7 @@
                 <div class="apropos-texte">
                     <p>Je suis ingénieur diplômé de l'<strong>ISAE-ENSMA</strong> (mécanique, aérotechnique et énergétique), avec un master spécialisé en combustion turbulente et diphasique.</p>
                     <p>Mon expérience s'est construite à l'Université d'Ottawa, sur des simulations OpenFOAM d'écoulements hydrauliques menées en parallèle de mesures LIF et PIV, puis lors de mon stage de fin d'études, en recherche sur les méthodes numériques pour les écoulements compressibles multi-matériaux.</p>
-                    <p>Lumantis est une activité individuelle : vous échangez avec la personne qui fait les calculs. Je vous dis ce que le calcul permet de conclure et ce qu'il ne permet pas, et quand un sujet sort de mon périmètre, plutôt que de vous vendre une compétence que je n'ai pas.</p>
+                    <p>Lumantis est une activité individuelle : vous échangez avec la personne qui fait les calculs. Je vous dis ce que le calcul permet de conclure et ce qu'il ne permet pas, et quand un sujet sort de mon périmètre, plutôt que de vous vendre une compétence que je n'ai pas.</p>
                 </div>
                 <dl class="faits">
                     <div>
@@ -532,13 +532,13 @@
                         </div>
                     </div>
                     <div class="projet-texte">
-                        <ul class="mots" aria-label="Mots-clés">
+                        <ul class="mots">
                             <li>OpenFOAM</li>
                             <li>Compressible</li>
                             <li>Python</li>
                         </ul>
                         <h3>Propagation d'ondes de souffle</h3>
-                        <p>Simulation 3D instationnaire de la détonation d'une charge et de la propagation de l'onde associée : dynamique des gaz compressibles, champs de surpression et effets thermiques. Post-traitement automatisé en Python.</p>
+                        <p>Simulation 3D instationnaire de la détonation d'une charge et de la propagation de l'onde associée : dynamique des gaz compressibles, champs de surpression et effets thermiques. Post-traitement automatisé en Python.</p>
                         <p class="cadre-travail">Projet de bureau d'études, ISAE-ENSMA</p>
                     </div>
                 </article>
@@ -555,14 +555,14 @@
                         </div>
                     </div>
                     <div class="projet-texte">
-                        <ul class="mots" aria-label="Mots-clés">
+                        <ul class="mots">
                             <li>Surface libre</li>
                             <li>Interaction fluide-structure</li>
                             <li>Mesures LIF et PIV</li>
                         </ul>
                         <h3>Hydrodynamique et écoulements à surface libre</h3>
-                        <p>Modélisation d'écoulements hydrauliques sous OpenFOAM : dynamique de gouttes, tourbillons dans le sillage d'obstacles, impact de vagues sur des structures.</p>
-                        <p>Une campagne de mesures LIF et PIV était menée en parallèle sur le même sujet, et j'y ai apporté un appui : une double exposition, numérique et expérimentale, qui change la façon de lire un résultat de calcul.</p>
+                        <p>Modélisation d'écoulements hydrauliques sous OpenFOAM : dynamique de gouttes, tourbillons dans le sillage d'obstacles, impact de vagues sur des structures.</p>
+                        <p>Une campagne de mesures LIF et PIV était menée en parallèle sur le même sujet, et j'y ai apporté un appui : une double exposition, numérique et expérimentale, qui change la façon de lire un résultat de calcul.</p>
                         <p class="cadre-travail">Travaux de recherche, Université d'Ottawa</p>
                     </div>
                 </article>
@@ -580,27 +580,27 @@
             <div class="questions">
                 <details>
                     <summary>Quelles données faut-il fournir&nbsp;?</summary>
-                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite noir sur blanc, jamais devinée.</p>
+                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite noir sur blanc, jamais devinée.</p>
                 </details>
                 <details>
                     <summary>Combien de temps dure une étude&nbsp;?</summary>
-                    <p>Je réponds rapidement à chaque demande. Le délai de réalisation dépend du volume de calcul et de ma charge de travail du moment ; il est fixé avec vous dans le devis. Comme je travaille en indépendant, je peux m'organiser pour aller vite, et je vous tiens au courant de l'avancement tout au long de l'étude.</p>
+                    <p>Je réponds rapidement à chaque demande. Le délai de réalisation dépend du volume de calcul et de ma charge de travail du moment ; il est fixé avec vous dans le devis. Comme je travaille en indépendant, je peux m'organiser pour aller vite, et je vous tiens au courant de l'avancement tout au long de l'étude.</p>
                 </details>
                 <details>
                     <summary>Pourquoi OpenFOAM&nbsp;?</summary>
-                    <p>C'est un code de référence, utilisé dans l'industrie comme dans la recherche, et libre : aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView.</p>
+                    <p>C'est un code de référence, utilisé dans l'industrie comme dans la recherche, et libre : aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView.</p>
                 </details>
                 <details>
                     <summary>Comment savoir si un résultat de calcul est fiable&nbsp;?</summary>
-                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : le cas de validation présenté plus haut en est un exemple.</p>
+                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : le cas de validation présenté plus haut en est un exemple.</p>
                 </details>
                 <details>
                     <summary>Pouvez-vous vérifier un calcul réalisé par quelqu'un d'autre&nbsp;?</summary>
-                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a.</p>
+                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a.</p>
                 </details>
                 <details>
-                    <summary>Je fabrique des produits aérauliques : pouvez-vous caractériser une gamme&nbsp;?</summary>
-                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables.</p>
+                    <summary>Je fabrique des produits aérauliques : pouvez-vous caractériser une gamme&nbsp;?</summary>
+                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables.</p>
                 </details>
                 <details>
                     <summary>Mes données restent-elles confidentielles&nbsp;?</summary>
@@ -622,7 +622,7 @@
         <div class="conteneur contact">
             <div class="contact-texte">
                 <h2 id="titre-contact">Parlons de votre projet</h2>
-                <p>Un dossier en attente, un pic de charge, une compétence en simulation à ajouter à votre équipe ? Décrivez le besoin en quelques lignes : je vous réponds rapidement, y compris pour vous dire si le sujet sort de mon périmètre.</p>
+                <p>Un dossier en attente, un pic de charge, une compétence en simulation à ajouter à votre équipe ? Décrivez le besoin en quelques lignes : je vous réponds rapidement, y compris pour vous dire si le sujet sort de mon périmètre.</p>
                 <div class="actions">
                     <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
                 </div>
@@ -653,16 +653,16 @@
         <details class="mentions">
             <summary>Mentions légales</summary>
             <div class="mentions-corps">
-                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
-                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
-                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
-                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
-                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
-                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
-                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
-                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
