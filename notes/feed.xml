@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Notes techniques, Lumantis</title>
+  <link href="https://lumantis-sim.github.io/notes/"/>
+  <link rel="self" href="https://lumantis-sim.github.io/notes/feed.xml"/>
+  <id>https://lumantis-sim.github.io/notes/feed.xml</id>
+  <updated>2026-12-16T09:00:00+01:00</updated>
+  <author><name>Raoutsi Gueddoura</name></author>
+  <entry>
+    <title>Cartographie thermique d'un entrepôt : où placer les sondes</title>
+    <link href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+    <id>https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Ce que disent les BPD et le guide de l'OMS sur la cartographie thermique d'un entrepôt, et ce qu'une simulation apporte pour placer les sondes.</summary>
+  </entry>
+  <entry>
+    <title>Coefficient de perte de charge K : le définir avant de le comparer</title>
+    <link href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+    <id>https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.</summary>
+  </entry>
+  <entry>
+    <title>Incertitude numérique : la méthode GCI en pratique</title>
+    <link href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+    <id>https://lumantis-sim.github.io/notes/incertitude-numerique-gci/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Estimer la part de l'erreur due au maillage dans un calcul CFD avec la méthode GCI : trois maillages, ordre apparent, valeur extrapolée, exemple chiffré.</summary>
+  </entry>
+  <entry>
+    <title>Stratification en hiver : pourquoi l'air chaud reste sous la toiture</title>
+    <link href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
+    <id>https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.</summary>
+  </entry>
+</feed>

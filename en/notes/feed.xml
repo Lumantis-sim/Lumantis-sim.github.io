@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Technical notes, Lumantis</title>
+  <link href="https://lumantis-sim.github.io/en/notes/"/>
+  <link rel="self" href="https://lumantis-sim.github.io/en/notes/feed.xml"/>
+  <id>https://lumantis-sim.github.io/en/notes/feed.xml</id>
+  <updated>2026-12-16T09:00:00+01:00</updated>
+  <author><name>Raoutsi Gueddoura</name></author>
+  <entry>
+    <title>Warehouse temperature mapping: where to put the probes</title>
+    <link href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/"/>
+    <id>https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.</summary>
+  </entry>
+  <entry>
+    <title>Pressure loss coefficient K: define it before you compare it</title>
+    <link href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/"/>
+    <id>https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Why two K values for similar grilles can differ by a factor of 3: reference area, total or static pressure, pressure loss law, and what to state.</summary>
+  </entry>
+  <entry>
+    <title>Numerical uncertainty: the GCI method in practice</title>
+    <link href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/"/>
+    <id>https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.</summary>
+  </entry>
+  <entry>
+    <title>Winter stratification: why warm air stays under the roof</title>
+    <link href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"/>
+    <id>https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Why warm air supplied at high level stays under a warehouse roof in winter, why the controls miss it, and which options to compare before any works.</summary>
+  </entry>
+</feed>
