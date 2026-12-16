@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemple : grille à lames calculée sous OpenFOAM | Lumantis</title>
+<meta name="description" content="Une grille à lames fictive, droites ou inclinées à 30°, calculée sous OpenFOAM : champ de vitesse, perte de charge, coefficient K et incertitude de maillage.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/louvred-grille-example/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<meta property="og:title" content="Exemple : grille à lames calculée sous OpenFOAM | Lumantis">
+<meta property="og:description" content="Une grille à lames fictive, droites ou inclinées à 30°, calculée sous OpenFOAM : champ de vitesse, perte de charge, coefficient K et incertitude de maillage.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-exemple-grille.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Exemple de calcul : une grille à lames droites ou inclinées",
+    "description": "Une grille à lames fictive, droites ou inclinées à 30°, calculée sous OpenFOAM : champ de vitesse, perte de charge, coefficient K et incertitude de maillage.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/exemple-grille-a-lames/",
+    "url": "https://lumantis-sim.github.io/exemple-grille-a-lames/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-exemple-grille.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Grilles et bouches",
+        "item": "https://lumantis-sim.github.io/caracterisation-grilles-bouches/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Exemple de calcul",
+        "item": "https://lumantis-sim.github.io/exemple-grille-a-lames/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/louvred-grille-example/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/louvred-grille-example/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a> › <span aria-current="page">Exemple de calcul</span></nav>
+            <h1>Exemple de calcul : une grille à lames droites ou inclinées</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time></p>
+            <p class="chapeau">Pour montrer concrètement la méthode décrite sur la page Grilles et bouches, j'ai calculé une grille simple, inventée pour l'occasion, avec des lames droites puis inclinées à 30°. Le calcul est en deux dimensions : il illustre le protocole, il ne caractérise pas un produit.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>Le cas</h2>
+<ul>
+<li>Une gaine de 200 mm de hauteur, avec 600 mm de longueur droite en amont de la grille.</li>
+<li>Quatre lames de 30 × 8 mm au pas de 40 mm, en sortie de gaine, droites (0°) ou inclinées à 30°.</li>
+<li>En aval, un volume de 3 × 3 m à la pression atmosphérique, où le jet se développe librement.</li>
+<li>De l'air à 20 °C, cinq vitesses dans la gaine, de 1 à 3 m/s.</li>
+<li>OpenFOAM, solveur stationnaire simpleFoam, modèle de turbulence k-ω SST. Le maillage est non structuré et resserré autour des lames : environ 34 000 mailles pour le maillage de référence.</li>
+</ul>
+<p>Le calcul est fait sur une tranche : les lames sont supposées très longues, sans cadre ni effet de bord. Une vraie grille se calcule en 3D, à partir de son fichier CAO.</p>
+
+<h2>Le champ de vitesse</h2>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-grille/champ_fr_v-480.webp 480w, /exemple-grille/champ_fr_v-800.webp 800w, /exemple-grille/champ_fr_v.webp 810w" sizes="92vw" width="810" height="1500"><img src="/exemple-grille/champ_fr.webp" srcset="/exemple-grille/champ_fr-480.webp 480w, /exemple-grille/champ_fr-800.webp 800w, /exemple-grille/champ_fr.webp 1600w" sizes="(max-width: 900px) 92vw, 760px" alt="Champ de vitesse autour de la grille, lames droites et lames inclinées à 30°" width="1600" height="736" loading="lazy" decoding="async"></picture></div>
+<figcaption>Vitesse de l'air rapportée à la vitesse dans la gaine, pour 2 m/s dans la gaine. La gaine arrive par la gauche ; le trait vertical est la paroi où la grille débouche.</figcaption>
+</figure>
+<p>Avec les lames droites, les quatre jets qui sortent entre les lames se rejoignent en une vingtaine de centimètres et forment un seul jet, dans l'axe de la gaine. Avec les lames à 30°, l'air est dévié vers le haut : à 15 cm de la grille, le jet fait environ 14° avec l'axe, à peu près la moitié de l'angle des lames. Les lames sont courtes par rapport à leur écartement et ne guident l'air qu'en partie.</p>
+
+<h2>La perte de charge</h2>
+<p>La perte de charge est la différence de pression totale entre la gaine, en amont, et le volume où l'air est soufflé. Elle comprend l'énergie du jet, perdue dans le local, comme sur un banc d'essai où la bouche souffle à l'air libre. Le coefficient K la rapporte à la pression dynamique dans la gaine :</p>
+<p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sup>2</sup>)</span> <span>avec <var>v</var> la vitesse dans la gaine</span></p>
+<figure class="figure-service">
+<div class="planche-cadre"><img src="/exemple-grille/perte_fr.webp" srcset="/exemple-grille/perte_fr-480.webp 480w, /exemple-grille/perte_fr-800.webp 800w, /exemple-grille/perte_fr.webp 896w" sizes="(max-width: 900px) 92vw, 560px" alt="Perte de charge en fonction de la vitesse dans la gaine, pour les deux variantes" width="896" height="640" loading="lazy" decoding="async"></div>
+<figcaption>Perte de charge totale calculée pour cinq vitesses sur le maillage de référence (points), et loi Δp = C v<sup>n</sup> ajustée (courbes).</figcaption>
+</figure>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Grandeur</th><th scope="col">Lames droites</th><th scope="col">Lames à 30°</th></tr></thead>
+<tbody>
+<tr><th scope="row">K à 2 m/s (maillage fin)</th><td>1,61</td><td>2,84</td></tr>
+<tr><th scope="row">Exposant n de Δp = C v<sup>n</sup></th><td>1,97</td><td>1,99</td></tr>
+<tr><th scope="row">Incertitude numérique sur K</th><td>±3,5 %</td><td>±2,5 %</td></tr>
+<tr><th scope="row">Angle du jet à 15 cm de la grille</th><td>0°</td><td>14°</td></tr>
+</tbody>
+</table>
+<figcaption>Valeurs calculées sur le cas fictif décrit plus haut, en 2D.</figcaption>
+</figure>
+<p>Incliner les lames à 30° multiplie la perte de charge par 1,8 environ : l'air est dévié et le passage entre les lames est plus étroit. L'exposant n est proche de 2, donc K varie peu avec la vitesse sur cette plage, comme on l'attend d'un écoulement turbulent.</p>
+
+<h2>L'incertitude de maillage</h2>
+<p>Chaque variante a été calculée sur trois maillages, d'environ 15 000, 34 000 et 76 000 mailles. Avec les lames droites, K passe de 1,43 à 1,56 puis 1,61 : l'écart diminue quand le maillage s'affine, ce qui permet d'estimer la valeur limite par la méthode GCI, vers 1,66, avec une incertitude de 3,5 % sur le maillage fin. La <a href="/notes/incertitude-numerique-gci/">note sur la méthode GCI</a> détaille le calcul.</p>
+<p>Avec les lames à 30°, le calcul stationnaire ne se stabilise pas tout à fait : K oscille d'environ ±2,5 % d'une itération à l'autre, signe d'un écoulement légèrement instationnaire derrière les lames. La valeur retenue est la moyenne sur les 1 000 dernières itérations. Les trois maillages donnent alors K entre 2,81 et 2,84, un écart du même ordre que cette oscillation : la méthode GCI ne s'applique pas telle quelle, et j'indique une incertitude de ±2,5 % qui couvre les deux. Pour un vrai produit, un calcul instationnaire permettrait de trancher.</p>
+
+<h2>Ce que ce calcul ne dit pas</h2>
+<ul>
+<li>Il est en 2D : pas de cadre, pas d'extrémités de lames, pas de plénum. Ces valeurs de K ne s'appliquent à aucune grille réelle.</li>
+<li>Il n'a pas été comparé à une mesure. Pour un vrai produit, une mesure au banc, même à un seul débit, est le meilleur moyen de valider le protocole.</li>
+<li>La portée du jet n'est pas donnée : un jet plan, comme celui d'un calcul 2D, ralentit beaucoup moins vite qu'un jet réel.</li>
+</ul>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Le même montage, la même définition de K et la même vérification sur trois maillages s'appliquent à une vraie bouche, en 3D, à partir de son fichier CAO. Pour une gamme, le premier modèle sert de pilote et les suivants passent par le même protocole.</p>
+</div>
+
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous voulez les caractéristiques aérauliques d'une de vos grilles ou bouches ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/caracterisation-grilles-bouches/">Voir la prestation : Grilles et bouches</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Caract%C3%A9risation%20de%20grilles%20ou%20de%20bouches&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
