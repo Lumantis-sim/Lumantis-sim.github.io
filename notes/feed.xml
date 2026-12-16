@@ -38,4 +38,28 @@
     <updated>2026-12-16T09:00:00+01:00</updated>
     <summary>Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.</summary>
   </entry>
+  <entry>
+    <title>Devis d'étude CFD : les informations à préparer</title>
+    <link href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+    <id>https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>La question à trancher, la géométrie, les conditions de fonctionnement, les mesures, le livrable : ce qui permet de chiffrer une étude CFD vite et juste.</summary>
+  </entry>
+  <entry>
+    <title>OpenFOAM pour une étude industrielle : ce que ça change pour vous</title>
+    <link href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+    <id>https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>OpenFOAM est un code CFD libre : pas de licence à refacturer, des fichiers que vous pouvez relancer, et des limites à connaître avant de commander une étude.</summary>
+  </entry>
+  <entry>
+    <title>Relire un rapport de calcul CFD : la liste de contrôle</title>
+    <link href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+    <id>https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Les questions à poser à un rapport de simulation avant de s'en servir : géométrie, conditions aux limites, maillage, convergence, incertitude, conclusions.</summary>
+  </entry>
 </feed>

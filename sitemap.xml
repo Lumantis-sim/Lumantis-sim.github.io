@@ -154,4 +154,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
   </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-report-review-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/notes/cfd-report-review-checklist/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/cfd-report-review-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+  </url>
 </urlset>
