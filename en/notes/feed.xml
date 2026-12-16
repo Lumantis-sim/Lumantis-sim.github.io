@@ -20,7 +20,7 @@
     <id>https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/</id>
     <published>2026-12-16T09:00:00+01:00</published>
     <updated>2026-12-16T09:00:00+01:00</updated>
-    <summary>Why two K values for similar grilles can differ by a factor of 3: reference area, total or static pressure, pressure loss law, and what to state.</summary>
+    <summary>Why the K of one grille can almost triple depending on its definition: reference area, total or static pressure, pressure loss law, and what to state.</summary>
   </entry>
   <entry>
     <title>Numerical uncertainty: the GCI method in practice</title>

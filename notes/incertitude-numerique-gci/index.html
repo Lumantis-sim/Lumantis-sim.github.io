@@ -127,7 +127,7 @@
         <div class="conteneur">
             <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/notes/">Notes techniques</a> › <span aria-current="page">Méthode GCI</span></nav>
             <h1>Incertitude numérique : la méthode GCI en pratique</h1>
-            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 3 min</p>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time>, lecture 4 min</p>
             <p class="chapeau">Un résultat de simulation sans incertitude est difficile à utiliser : on ne sait pas si un écart de 3 % entre deux solutions vient de la physique ou du maillage. La méthode GCI, publiée en 2008 dans le Journal of Fluids Engineering, donne une estimation simple de la part due au maillage.</p>
         </div>
     </header>
@@ -139,7 +139,7 @@
 
 <h2>La méthode en cinq étapes</h2>
 <ol>
-<li>Réaliser trois maillages de plus en plus fins, avec un rapport de raffinement <var>r</var> d'au moins 1,3 entre deux maillages successifs. En 3D, <var>r</var> = (<var>N</var><sub>fin</sub> / <var>N</var><sub>moyen</sub>)<sup>1/3</sup>, où <var>N</var> est le nombre de mailles.</li>
+<li>Réaliser trois maillages de plus en plus fins, avec un rapport de raffinement <var>r</var> d'au moins 1,3 entre deux maillages successifs. En 3D, entre le maillage fin et le moyen, <var>r</var><sub>21</sub> = (<var>N</var><sub>fin</sub> / <var>N</var><sub>moyen</sub>)<sup>1/3</sup>, et de même <var>r</var><sub>32</sub> entre le moyen et le grossier, où <var>N</var> est le nombre de mailles.</li>
 <li>Calculer la grandeur suivie sur chacun : <var>φ</var><sub>1</sub> sur le maillage fin, <var>φ</var><sub>2</sub> sur le moyen, <var>φ</var><sub>3</sub> sur le grossier.</li>
 <li>En déduire l'ordre apparent. Avec le même rapport <var>r</var> entre les trois maillages : <var>p</var> = ln( |<var>φ</var><sub>3</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>2</sub> − <var>φ</var><sub>1</sub>| ) / ln <var>r</var>.</li>
 <li>Extrapoler la valeur pour une maille infiniment fine : <var>φ</var><sub>ext</sub> = (<var>r</var><sup><var>p</var></sup> <var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>) / (<var>r</var><sup><var>p</var></sup> − 1).</li>
@@ -188,7 +188,7 @@
 <li>Écart relatif : 1,0 / 53,4 ≈ 1,9 %.</li>
 <li>GCI = 1,25 × 1,9 % / 1,4 ≈ 1,7 %.</li>
 </ul>
-<p>On écrira : <var>φ</var> = 53,4 avec une incertitude de discrétisation de ± 1,7 %. Si une mesure donne 60, l'écart de 11 % ne peut pas venir du maillage. Il faut le chercher du côté du modèle physique ou des conditions aux limites.</p>
+<p>On écrira : <var>φ</var> = 53,4 avec une incertitude de discrétisation de ± 1,7 %. Si une mesure donne 60, l'écart, 11 % de la valeur mesurée, ne peut pas venir du maillage. Il faut le chercher du côté du modèle physique, des conditions aux limites ou de l'incertitude de la mesure.</p>
 
 <h2>Quand la méthode ne s'applique pas telle quelle</h2>
 <ul>
@@ -200,7 +200,7 @@
 
 <div class="encadre">
 <h3>À retenir</h3>
-<p>Trois maillages et quelques lignes de calcul suffisent pour séparer ce qui dépend du maillage de ce qui dépend du modèle. Sur le <a href="/#validation">cas de validation publié sur ce site</a>, l'incertitude numérique sur le transfert de chaleur est de 0,3 % alors que l'écart à la mesure est de 14 % : c'est le modèle de turbulence qui est en cause, et le rapport peut le dire.</p>
+<p>Trois maillages et quelques lignes de calcul suffisent pour séparer ce qui dépend du maillage de ce qui dépend du modèle. Sur le <a href="/#validation">cas de validation publié sur ce site</a>, l'incertitude numérique sur le transfert de chaleur est de 0,3 % alors que l'écart à la mesure est de 14 % : le maillage n'explique pas l'écart, qui vient le plus vraisemblablement du modèle de turbulence, et le rapport peut le dire.</p>
 </div>
 
             <h2 class="references-titre">Références</h2>

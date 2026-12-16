@@ -262,7 +262,22 @@
 
     <section class="section" aria-labelledby="titre-s5">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-s5">Frequently asked questions</h2></div>
+            <div class="section-tete"><h2 id="titre-s5">Simulation assumptions</h2></div>
+            <div class="texte">
+<ul>
+<li>Airflow with buoyancy, computed in OpenFOAM, steady or transient depending on the question.</li>
+<li>Turbulence represented by a RANS model, usually k–ω SST. The choice is justified in the report.</li>
+<li>Boundary conditions taken from your data: supply flow rates and temperatures, return, walls and roof with their build-up or measured temperatures, internal heat gains.</li>
+<li>Mesh refined near the air terminals, walls and racks, with a check of the mesh effect on the results.</li>
+<li>Convergence judged on the stability of temperatures at virtual probes and on the mass and energy balances.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Frequently asked questions</h2></div>
             <div class="questions">
                 <details>
                     <summary>Does this replace temperature mapping?</summary>

@@ -20,7 +20,7 @@
     <id>https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/</id>
     <published>2026-12-16T09:00:00+01:00</published>
     <updated>2026-12-16T09:00:00+01:00</updated>
-    <summary>Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.</summary>
+    <summary>Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.</summary>
   </entry>
   <entry>
     <title>Incertitude numérique : la méthode GCI en pratique</title>

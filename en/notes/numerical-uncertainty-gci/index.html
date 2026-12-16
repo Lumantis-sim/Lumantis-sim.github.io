@@ -139,7 +139,7 @@
 
 <h2>The method in five steps</h2>
 <ol>
-<li>Build three increasingly fine meshes, with a refinement ratio <var>r</var> of at least 1.3 between successive meshes. In 3D, <var>r</var> = (<var>N</var><sub>fine</sub> / <var>N</var><sub>medium</sub>)<sup>1/3</sup>, where <var>N</var> is the number of cells.</li>
+<li>Build three increasingly fine meshes, with a refinement ratio <var>r</var> of at least 1.3 between successive meshes. In 3D, between the fine and medium meshes, <var>r</var><sub>21</sub> = (<var>N</var><sub>fine</sub> / <var>N</var><sub>medium</sub>)<sup>1/3</sup>, and likewise <var>r</var><sub>32</sub> between the medium and coarse meshes, where <var>N</var> is the number of cells.</li>
 <li>Compute the quantity of interest on each: <var>φ</var><sub>1</sub> on the fine mesh, <var>φ</var><sub>2</sub> on the medium one, <var>φ</var><sub>3</sub> on the coarse one.</li>
 <li>Derive the apparent order. With the same ratio <var>r</var> between the three meshes: <var>p</var> = ln( |<var>φ</var><sub>3</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>2</sub> − <var>φ</var><sub>1</sub>| ) / ln <var>r</var>.</li>
 <li>Extrapolate the value for an infinitely fine mesh: <var>φ</var><sub>ext</sub> = (<var>r</var><sup><var>p</var></sup> <var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>) / (<var>r</var><sup><var>p</var></sup> − 1).</li>
@@ -188,7 +188,7 @@
 <li>Relative difference: 1.0 / 53.4 ≈ 1.9%.</li>
 <li>GCI = 1.25 × 1.9% / 1.4 ≈ 1.7%.</li>
 </ul>
-<p>The result is reported as <var>φ</var> = 53.4 with a discretisation uncertainty of ± 1.7%. If a measurement gives 60, the 11% gap cannot come from the mesh. It has to be looked for in the physical model or the boundary conditions.</p>
+<p>The result is reported as <var>φ</var> = 53.4 with a discretisation uncertainty of ± 1.7%. If a measurement gives 60, the gap, 11% of the measured value, cannot come from the mesh. It has to be looked for in the physical model, the boundary conditions or the measurement uncertainty.</p>
 
 <h2>When the method does not apply as is</h2>
 <ul>
@@ -200,7 +200,7 @@
 
 <div class="encadre">
 <h3>Key points</h3>
-<p>Three meshes and a few lines of arithmetic are enough to separate what depends on the mesh from what depends on the model. On the <a href="/en/#validation">validation case published on this site</a>, the numerical uncertainty on heat transfer is 0.3% while the difference from the measurement is 14%: the turbulence model is the cause, and the report can say so.</p>
+<p>Three meshes and a few lines of arithmetic are enough to separate what depends on the mesh from what depends on the model. On the <a href="/en/#validation">validation case published on this site</a>, the numerical uncertainty on heat transfer is 0.3% while the difference from the measurement is 14%: the mesh does not explain the gap, which most likely comes from the turbulence model, and the report can say so.</p>
 </div>
 
             <h2 class="references-titre">References</h2>

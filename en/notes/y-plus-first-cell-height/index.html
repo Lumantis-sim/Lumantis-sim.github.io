@@ -190,7 +190,7 @@
 <li>friction velocity: <var>u</var><sub>τ</sub> = <var>U</var> √(<var>C</var><sub>f</sub> / 2);</li>
 <li>target distance: <var>y</var> = <var>y</var><sup>+</sup> <var>ν</var> / <var>u</var><sub>τ</sub>.</li>
 </ol>
-<p>Example: air at 3 m/s along a 2 m wall, <var>ν</var> = 1.5 × 10<sup>−5</sup> m²/s. This gives <var>Re</var> = 4 × 10<sup>5</sup>, <var>C</var><sub>f</sub> ≈ 0.0043 and <var>u</var><sub>τ</sub> ≈ 0.14 m/s. For y+ = 1, <var>y</var> ≈ 0.11 mm, so a first cell of about 0.2 mm. With wall functions, y+ between 30 and 100 gives <var>y</var> between 3.2 and 11 mm, so a first cell of 6 to 22 mm.</p>
+<p>Example: air at 3 m/s along a 2 m wall, <var>ν</var> = 1.5 × 10<sup>−5</sup> m²/s. This gives <var>Re</var> = 4 × 10<sup>5</sup>, <var>C</var><sub>f</sub> ≈ 0.0043 and <var>u</var><sub>τ</sub> ≈ 0.14 m/s. For y+ = 1, <var>y</var> ≈ 0.11 mm, so a first cell of about 0.2 mm. With wall functions, y+ between 30 and 100 gives <var>y</var> between 3.2 and 11 mm, so a first cell of 6 to 22 mm. The example aims at the low end of the range: the upper limit depends on the Reynolds number, and staying around 30 to 100 keeps the first cell well inside the boundary layer.</p>
 <p>The two approaches differ by a factor of 30 to 100 on the first cell. In a warehouse with thousands of square metres of walls, that is what takes a calculation from a few million cells to many more.</p>
 
 <h2>Checking after the run</h2>

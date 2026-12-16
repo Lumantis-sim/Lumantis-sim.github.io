@@ -262,7 +262,22 @@
 
     <section class="section" aria-labelledby="titre-s5">
         <div class="conteneur">
-            <div class="section-tete"><h2 id="titre-s5">Questions fréquentes</h2></div>
+            <div class="section-tete"><h2 id="titre-s5">Les hypothèses du calcul</h2></div>
+            <div class="texte">
+<ul>
+<li>Écoulement de l'air avec flottabilité, calculé sous OpenFOAM, en régime permanent ou instationnaire selon la question posée.</li>
+<li>Turbulence représentée par un modèle RANS, en général k–ω SST. Le choix est justifié dans le rapport.</li>
+<li>Conditions aux limites tirées de vos données : débits et températures de soufflage, reprise, parois et toiture avec leur composition ou leurs températures mesurées, apports de chaleur internes.</li>
+<li>Maillage resserré près des bouches, des parois et des racks, avec un contrôle de l'effet du maillage sur les résultats.</li>
+<li>Convergence jugée sur la stabilité des températures aux sondes virtuelles et sur les bilans de masse et d'énergie.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Questions fréquentes</h2></div>
             <div class="questions">
                 <details>
                     <summary>Est-ce que ça remplace une cartographie thermique ?</summary>

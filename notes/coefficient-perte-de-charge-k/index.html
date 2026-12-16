@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coefficient de perte de charge K : bien le définir | Lumantis</title>
-<meta name="description" content="Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.">
+<meta name="description" content="Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f4f6f8">
 <meta name="color-scheme" content="light">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Lumantis">
 <meta property="og:url" content="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
 <meta property="og:title" content="Coefficient de perte de charge K : bien le définir | Lumantis">
-<meta property="og:description" content="Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.">
+<meta property="og:description" content="Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.">
 <meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-note-k.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Coefficient de perte de charge K : le définir avant de le comparer",
-    "description": "Pourquoi deux coefficients K de grilles semblables peuvent différer d'un facteur 3 : section de référence, pression totale ou statique, loi de perte de charge.",
+    "description": "Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.",
     "inLanguage": "fr",
     "datePublished": "2026-12-16",
     "dateModified": "2026-12-16",
@@ -142,7 +142,7 @@
 <h2>Le piège de la section de référence</h2>
 <p>Pour une même bouche, on peut prendre comme référence la section du raccordement, la section frontale de la grille, ou sa section libre de passage, plus petite à cause des ailettes. À débit donné, la vitesse de référence varie comme l'inverse de la section, et K comme le carré de la section :</p>
 <p class="formule"><var>K</var><sub>2</sub> = <var>K</var><sub>1</sub> × (<var>A</var><sub>2</sub> / <var>A</var><sub>1</sub>)<sup>2</sup></p>
-<p>Prenons une grille dont la section libre vaut 60 % de la section frontale. Un K de 3 rapporté à la section libre devient 3 × (1 / 0,6)², soit environ 8,3, rapporté à la section frontale. Même grille, même perte de charge, et presque un facteur 3 entre les deux chiffres. Un K donné sans sa section de référence ne permet aucune comparaison.</p>
+<p>Prenons une grille dont la section libre vaut 60 % de la section frontale. Un K de 3 rapporté à la section libre devient 3 × (1 / 0,6)², soit environ 8,3, rapporté à la section frontale. Même grille, même perte de charge, et un facteur 2,8 entre les deux chiffres. Un K donné sans sa section de référence ne permet aucune comparaison.</p>
             <figure class="figure-service">
                 <div class="planche-cadre schema-cadre">
                     <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Montage de calcul : gaine droite en amont, bouche, grand volume en aval, jet ; K est calculé à partir de la perte de charge et de la vitesse dans la section de référence</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
