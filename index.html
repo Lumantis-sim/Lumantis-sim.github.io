@@ -140,7 +140,7 @@
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-prestations">Ce que je prends en charge</h2>
-                <p>Quatre blocs, du plus simple à déléguer au regard le plus extérieur. La plupart des collaborations commencent par le premier.</p>
+                <p>Quatre types de missions, de la plus simple à déléguer à la plus indépendante. La plupart des collaborations commencent par la première.</p>
             </div>
             <div class="blocs">
                 <article class="bloc">
@@ -582,7 +582,7 @@
             <div class="questions">
                 <details>
                     <summary>Quelles données faut-il fournir&nbsp;?</summary>
-                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite noir sur blanc, jamais devinée.</p>
+                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite, jamais devinée. Le détail est dans la note <a href="/notes/devis-etude-cfd-informations/">Devis d'étude CFD : les informations à préparer</a>.</p>
                 </details>
                 <details>
                     <summary>Combien de temps dure une étude&nbsp;?</summary>
@@ -590,19 +590,19 @@
                 </details>
                 <details>
                     <summary>Pourquoi OpenFOAM&nbsp;?</summary>
-                    <p>C'est un code de référence, utilisé dans l'industrie comme dans la recherche, et libre : aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView.</p>
+                    <p>C'est un code de référence, utilisé dans l'industrie comme dans la recherche, et libre : aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView. Avantages et limites dans la note <a href="/notes/openfoam-etude-industrielle/">OpenFOAM pour une étude industrielle</a>.</p>
                 </details>
                 <details>
                     <summary>Comment savoir si un résultat de calcul est fiable&nbsp;?</summary>
-                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : le cas de validation présenté plus haut en est un exemple.</p>
+                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : le cas de validation présenté plus haut en est un exemple. La méthode est expliquée dans la note <a href="/notes/incertitude-numerique-gci/">Incertitude numérique : la méthode GCI</a>.</p>
                 </details>
                 <details>
                     <summary>Pouvez-vous vérifier un calcul réalisé par quelqu'un d'autre&nbsp;?</summary>
-                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a.</p>
+                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a. Les questions que je pose sont dans la note <a href="/notes/relire-rapport-cfd-liste-controle/">Relire un rapport de calcul CFD</a>.</p>
                 </details>
                 <details>
                     <summary>Je fabrique des produits aérauliques : pouvez-vous caractériser une gamme&nbsp;?</summary>
-                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables.</p>
+                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables. Pourquoi la définition de K compte : <a href="/notes/coefficient-perte-de-charge-k/">la note sur le coefficient K</a>.</p>
                 </details>
                 <details>
                     <summary>Mes données restent-elles confidentielles&nbsp;?</summary>

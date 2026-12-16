@@ -1014,3 +1014,18 @@ strong { font-weight: 620; }
 .pied-liens a { color: var(--doux); text-decoration-color: var(--filet-fort); }
 .pied-liens a:hover { color: var(--encre); }
 .formule span { display: inline-block; margin-right: 1.4em; white-space: nowrap; }
+.page-404 .liens-404 { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.page-404 .liens-404 a { color: var(--nuit); }
+
+/* --- Impression ------------------------------------------------------------------ */
+@media print {
+    @page { margin: 16mm 15mm; }
+    body { background: #fff; font-size: 11pt; }
+    .entete, .lien-evitement, .pied-liens, .mentions, .actions, .appel-mobile, .langue-mobile, .bouton-menu, #contact .autres-services, .services-titre { display: none !important; }
+    .section, .service-intro { padding-block: 10mm 0; border: 0; }
+    .note-texte, .texte { max-width: none; color: #222; }
+    .note-texte a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; word-break: break-all; }
+    .figure-service, .encadre, .formule, .tableau, .planche-cadre { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    a { color: inherit; }
+}
