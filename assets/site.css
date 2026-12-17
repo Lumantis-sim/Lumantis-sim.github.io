@@ -1017,6 +1017,30 @@ strong { font-weight: 620; }
 .page-404 .liens-404 { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .page-404 .liens-404 a { color: var(--nuit); }
 
+/* --- Téléphone ----------------------------------------------------------------
+   Figures et schémas sur toute la largeur de l'écran, zones tactiles
+   d'au moins 40 px, tableaux lisibles. */
+@media (max-width: 640px) {
+    .planche-cadre {
+        margin-inline: calc(-1 * var(--marge));
+        padding: 6px;
+        border-inline: 0;
+        border-radius: 0;
+    }
+    .planche-cadre.schema-cadre { padding: 10px 6px; }
+    .fil a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+    .pied-liens { gap: 0 20px; }
+    .pied-liens a { display: inline-block; padding-block: 10px; }
+    .marque { padding-block: 7px; margin-block: -7px; }
+    .domaines dt a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+    .copier { min-height: 40px; padding-inline: 14px; }
+    .mentions summary { padding-block: 10px; }
+}
+@media (max-width: 374px) {
+    .tableau table { font-size: 0.86rem; }
+    .tableau th, .tableau td { padding: 8px 3px; }
+}
+
 /* --- Impression ------------------------------------------------------------------ */
 @media print {
     @page { margin: 16mm 15mm; }
