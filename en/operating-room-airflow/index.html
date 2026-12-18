@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating room and patient room airflow CFD | Lumantis</title>
+<meta name="description" content="CFD simulation of air in an operating room, a protected patient room or a healthcare cleanroom: real protected zone, recirculation, variants compared.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/operating-room-airflow/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/air-bloc-operatoire/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/operating-room-airflow/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/air-bloc-operatoire/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/operating-room-airflow/">
+<meta property="og:title" content="Operating room and patient room airflow CFD | Lumantis">
+<meta property="og:description" content="CFD simulation of air in an operating room, a protected patient room or a healthcare cleanroom: real protected zone, recirculation, variants compared.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-operating-room-airflow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Simulation of airflow in operating rooms and patient rooms",
+    "serviceType": "Airflow simulation for operating rooms and healthcare spaces",
+    "description": "CFD simulation of air in an operating room, a protected patient room or a healthcare cleanroom: real protected zone, recirculation, variants compared.",
+    "url": "https://lumantis-sim.github.io/en/operating-room-airflow/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Airflow in healthcare",
+        "item": "https://lumantis-sim.github.io/en/operating-room-airflow/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/air-bloc-operatoire/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/air-bloc-operatoire/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Airflow in healthcare</span></nav>
+            <h1>Simulation of airflow in operating rooms and patient rooms</h1>
+            <p class="chapeau">A supply ceiling is sized for an empty test room. In a real room, the lamps, pendants, staff and equipment heat distort the flow. I simulate the air in the room as it will actually be built, to show what is left of the protected zone.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20an%20operating%20room%20or%20healthcare%20space&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/nozzle-validation/">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Who this is for</h2></div>
+            <div class="texte">
+<p>For manufacturers of supply ceilings, unidirectional flow units and air purifiers, who need to show a hospital what their product will do in <em>its</em> room. For engineering firms and installers designing an operating room, a protected patient room, a cleanroom or a hospital pharmacy. For hospital technical teams who see a problem and want to understand it.</p>
+<p>I simulate the air in the room. I do not carry out acceptance measurements, I issue no certification, and I do not make claims about a patient's infection risk: that belongs to infection control teams and accredited bodies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">What the simulation shows</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>The real extent of the protected zone, with lamps, pendants, the table and the staff in place.</li>
+<li>Recirculation and dead zones, where air stagnates instead of being swept away.</li>
+<li>The path of particles released by the staff, and where they can come back towards the surgical field.</li>
+<li>The effect of heat: lamps, lighting, equipment, occupants. Heat is often what distorts the flow.</li>
+<li>Air transfer between rooms of different cleanliness classes when a door opens.</li>
+<li>The temperatures felt by the staff, which decide whether a solution is acceptable as much as cleanliness does.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 516 258" role="img" aria-labelledby="sc-san-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-san-titre">Operating room cross-section: the supply ceiling sends clean air down to the table, the lamp and the staff's heat deflect the flow, particles emitted by the staff are carried to the returns</title><defs><marker id="sc-san-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-san-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-san-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Operating room, cross-section</text>
+<rect class="contour" x="20" y="36" width="320" height="210"/>
+<polygon class="zone-froide" points="120,46 240,46 228,178 132,178"/>
+<rect x="120" y="36" width="120" height="10" fill="var(--soufflage)"/>
+<path class="guide" d="M240 41 H348"/><text class="vert fort" x="352" y="45">supply ceiling</text>
+<path class="fl-froid" d="M140 54 V166" marker-end="url(#sc-san-froid)"/>
+<path class="fl-froid" d="M220 54 V166" marker-end="url(#sc-san-froid)"/>
+<path class="fl-froid" d="M180 112 V166" marker-end="url(#sc-san-froid)"/>
+<path class="fl-chaud" d="M180 95 C 175 86, 188 80, 181 66" style="stroke-width:1.6"/>
+<ellipse cx="180" cy="102" rx="22" ry="6" fill="#4a5462"/>
+<path class="guide" d="M202 100 H348"/><text x="352" y="104">lamp (heat)</text>
+<path class="guide" d="M231 124 H348"/><text class="froid fort" x="352" y="128">protected zone</text>
+<rect x="138" y="175" width="84" height="9" rx="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<rect class="solide" x="135" y="184" width="90" height="7"/>
+<rect class="solide" x="173" y="191" width="14" height="55"/>
+<circle cx="92" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<rect x="80" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<circle cx="268" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<rect x="256" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<circle cx="72" cy="160" r="2.4" class="chaud"/><circle cx="64" cy="174" r="2.4" class="chaud"/><circle cx="58" cy="188" r="2.4" class="chaud"/>
+<circle cx="288" cy="162" r="2.4" class="chaud"/><circle cx="296" cy="177" r="2.4" class="chaud"/>
+<path class="guide" d="M281 168 H348"/><text class="chaud" x="352" y="172">staff: particles emitted</text>
+<path class="fl-froid" d="M132 197 C 104 204, 62 212, 32 220" marker-end="url(#sc-san-froid)"/>
+<path class="fl-froid" d="M228 197 C 256 204, 300 212, 326 220" marker-end="url(#sc-san-froid)"/>
+<rect x="20" y="210" width="7" height="28" fill="#4a5462"/>
+<rect x="333" y="210" width="7" height="28" fill="#4a5462"/>
+<path class="guide" d="M340 226 H348"/><text class="fort" x="352" y="230">return</text>
+<line x1="20" y1="246" x2="340" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                </div>
+                <figcaption>Clean air flows down to the table, but the lamp and the staff's heat deflect it. That difference is what the simulation measures.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Comparing variants before the work starts</h2></div>
+            <div class="texte">
+<p>This is the most useful case. Each variant is computed under the same conditions, so the results can be compared directly: size and position of the supply ceiling, flow rate, return positions, ceiling height, position of pendants and screens.</p>
+<p>On a refurbishment where headroom is limited, the simulation shows whether a more compact solution still reaches the expected level, before you order it.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">What you receive</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Velocity and temperature maps</dt>
+                    <dd>In section and at the height of the surgical field or the bed, for each configuration.</dd>
+                </div>
+                <div>
+                    <dt>The protected zone outlined</dt>
+                    <dd>Where the air comes down cleanly, and where that zone closes in.</dd>
+                </div>
+                <div>
+                    <dt>Particle paths</dt>
+                    <dd>Where they start, where they go, and what reaches the zone to be protected.</dd>
+                </div>
+                <div>
+                    <dt>Comparison of variants</dt>
+                    <dd>The options studied, side by side, under the same conditions.</dd>
+                </div>
+                <div>
+                    <dt>Simulation checks</dt>
+                    <dd>Convergence, balances, mesh effect, and what the study does not cover.</dd>
+                </div>
+                <div>
+                    <dt>Report and meeting</dt>
+                    <dd>A report in English or French, videos where they help, and a meeting to go through it.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">The method can be checked</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>For this kind of study, the question that matters is whether the simulation deserves trust. So I reproduced, with OpenFOAM, a benchmark published by the FDA, the US health authority: a nozzle measured in five independent laboratories.</p>
+<p>The simulation stays within 3.7% of the measurements on average, while the laboratories differ from each other by 11.7%. The geometry and the measurements are public, so anyone can reproduce the case.</p>
+<p><a href="/en/nozzle-validation/">See the full validation case</a></p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/validation/champ.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Temperature field and streamlines in a cavity in turbulent natural convection" width="1555" height="660" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>A second validation case, in natural convection, compared with the measurements of Ampofo and Karayiannis (2003). <a href="/en/#validation">See the full case</a>.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>Plans of the room, with ceiling height and the position of supply and return.</li>
+<li>Flow rates, supply temperatures and, where it exists, the filtration level.</li>
+<li>The equipment present: lamps, pendants, screens, table, with their heat output if you have it.</li>
+<li>The number of people and where they stand during the typical procedure to be studied.</li>
+<li>Your measurements if there are any: they are used to check that the model reproduces the real room.</li>
+</ul>
+<p>Detailed CAD helps, but dimensioned plans and photographs are enough to start.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Does the simulation replace acceptance testing?</summary>
+                    <p>No. Measurements record the state of a room that exists; the simulation is for before, to design and compare, and for after, to explain a disappointing result. The two go together.</p>
+                </details>
+                <details>
+                    <summary>Can you draw conclusions about infection risk?</summary>
+                    <p>No, and nobody should do that from a simulation alone. I provide physical quantities: velocities, temperatures, particle paths, local air change. The clinical interpretation belongs to infection control teams.</p>
+                </details>
+                <details>
+                    <summary>Are the particles real bacteria?</summary>
+                    <p>No. I transport particles of a size representative of bacteria-carrying particles, or a passive tracer. The report states the assumption used and its limits.</p>
+                </details>
+                <details>
+                    <summary>Do my plans and CAD stay confidential?</summary>
+                    <p>Yes. I will sign a non-disclosure agreement if you want one, and your files are used only for your study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20an%20operating%20room%20or%20healthcare%20space&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
+            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
+            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
+            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
+            <a href="/en/cfd-calculation-review/">Calculation review</a>
+            <a href="/en/notes/">Technical notes</a>
+            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

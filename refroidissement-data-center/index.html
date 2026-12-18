@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refroidissement de data centers par simulation CFD | Lumantis</title>
+<meta name="description" content="Simulation CFD d'une salle informatique : température d'entrée de chaque baie, points chauds, recirculations, perte d'un climatiseur, variantes comparées.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/refroidissement-data-center/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/refroidissement-data-center/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/data-centre-cooling/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/refroidissement-data-center/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/refroidissement-data-center/">
+<meta property="og:title" content="Refroidissement de data centers par simulation CFD | Lumantis">
+<meta property="og:description" content="Simulation CFD d'une salle informatique : température d'entrée de chaque baie, points chauds, recirculations, perte d'un climatiseur, variantes comparées.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-refroidissement-data-center.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Refroidissement des salles informatiques et des data centers",
+    "serviceType": "Simulation aéraulique et thermique de salles informatiques",
+    "description": "Simulation CFD d'une salle informatique : température d'entrée de chaque baie, points chauds, recirculations, perte d'un climatiseur, variantes comparées.",
+    "url": "https://lumantis-sim.github.io/refroidissement-data-center/",
+    "inLanguage": "fr",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Refroidissement de data centers",
+        "item": "https://lumantis-sim.github.io/refroidissement-data-center/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/data-centre-cooling/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/data-centre-cooling/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Refroidissement de data centers</span></nav>
+            <h1>Refroidissement des salles informatiques et des data centers</h1>
+            <p class="chapeau">Une salle peut avoir assez de froid et des serveurs qui chauffent quand même. Ce qui compte n'est pas la puissance installée mais l'air qui arrive devant chaque baie. Je calcule la salle entière pour trouver où il manque, et pourquoi.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20a%C3%A9raulique%20d%27une%20salle%20informatique&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Dans quels cas c'est utile</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Quand une baie chauffe sans explication, quand vous voulez densifier une salle sans savoir si le refroidissement suivra, ou quand vous préparez une extension et devez choisir entre plusieurs implantations.</p>
+<p>C'est aussi utile aux fabricants d'unités de refroidissement : votre machine est dimensionnée, mais le client vous demande ce que cela donnera dans <em>sa</em> salle. Le calcul répond à cette question-là, avec ses baies, ses allées et sa hauteur de plafond.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 256" role="img" aria-labelledby="sc-dat-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-dat-titre">Salle informatique en coupe : le climatiseur souffle l'air froid sous le faux plancher, il remonte dans l'allée froide, traverse les baies et revient chaud par le plafond ; une partie de l'air chaud repasse au-dessus d'une baie et crée un point chaud</title><defs><marker id="sc-dat-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-dat-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-dat-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Salle informatique, vue en coupe</text>
+<rect class="contour" x="20" y="36" width="400" height="210"/>
+<rect class="zone-froide" x="21" y="210" width="398" height="35"/>
+<line x1="20" y1="210" x2="420" y2="210" stroke="var(--encre)" stroke-width="1.6"/>
+<line x1="176" y1="210" x2="244" y2="210" stroke="var(--plaque)" stroke-width="2" stroke-dasharray="4 4"/>
+<text class="froid" x="360" y="232" text-anchor="middle">faux plancher</text>
+<rect class="boite-forte" x="26" y="96" width="38" height="114"/>
+<text class="fort" x="24" y="78">climatiseur</text>
+<path class="fl-froid" d="M45 196 V226 H200" marker-end="url(#sc-dat-froid)"/>
+<path class="fl-froid" d="M186 206 V128" marker-end="url(#sc-dat-froid)"/>
+<path class="fl-froid" d="M234 206 V140" marker-end="url(#sc-dat-froid)"/>
+<rect class="rack" x="120" y="100" width="50" height="110"/>
+<rect class="rack" x="250" y="100" width="50" height="110"/>
+<line class="guide" x1="120" y1="137" x2="170" y2="137"/><line class="guide" x1="120" y1="173" x2="170" y2="173"/>
+<line class="guide" x1="250" y1="137" x2="300" y2="137"/><line class="guide" x1="250" y1="173" x2="300" y2="173"/>
+<path class="fl-chaud" d="M166 160 H96" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M254 160 H332" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M340 150 C 372 104, 320 56, 230 54 C 140 52, 84 66, 68 98" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M296 94 C 286 78, 262 82, 248 106" marker-end="url(#sc-dat-chaud)" style="stroke-width:1.6"/>
+<circle cx="256" cy="112" r="7" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+<text class="chaud fort" x="334" y="70">recirculation</text>
+<path class="guide" d="M268 108 L 330 104"/><text class="chaud" x="334" y="108">point chaud</text>
+<text class="froid fort" x="210" y="92" text-anchor="middle">allée froide</text>
+<text class="chaud" x="368" y="194" text-anchor="middle">allée chaude</text></svg>
+                </div>
+                <figcaption>L'air froid remonte dans l'allée froide et traverse les baies. Quand une partie de l'air chaud repasse par-dessus une baie, un point chaud apparaît.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Ce que le calcul donne</h2></div>
+            <div class="texte">
+<ul>
+<li>La température de l'air à l'entrée de chaque baie, sur toute sa hauteur. C'est la grandeur qui décide, bien plus que la température moyenne de la salle.</li>
+<li>Les recirculations : l'air chaud qui repasse par-dessus ou autour d'une baie et revient devant les serveurs.</li>
+<li>Les contournements : l'air froid qui retourne au climatiseur sans avoir traversé une baie, et qui est donc dépensé pour rien.</li>
+<li>L'effet d'un confinement d'allée, d'une dalle perforée déplacée, d'une plaque d'obturation ajoutée.</li>
+<li>Les scénarios dégradés : perte d'un climatiseur, montée en température pendant une coupure, forte chaleur extérieure.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Les scénarios dégradés</h2></div>
+            <div class="texte">
+<p>C'est souvent la partie la plus utile. Une salle peut fonctionner normalement et basculer en quelques minutes quand une unité s'arrête, parce que le flux d'air se réorganise et qu'une rangée se retrouve en recirculation.</p>
+<p>Le calcul instationnaire montre quelles baies dépassent leur température d'entrée admissible, et au bout de combien de temps. Cela permet de dimensionner le secours sur un fait plutôt que sur une marge forfaitaire.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Ce que vous recevez</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Température d'entrée baie par baie</dt>
+                    <dd>En bas, au milieu et en haut de chaque baie, pour chaque scénario.</dd>
+                </div>
+                <div>
+                    <dt>Cartes et coupes de la salle</dt>
+                    <dd>Température et vitesse de l'air, allée par allée.</dd>
+                </div>
+                <div>
+                    <dt>Recirculations et contournements</dt>
+                    <dd>Où ils se produisent et quelle part du débit ils représentent.</dd>
+                </div>
+                <div>
+                    <dt>Comparaison des variantes</dt>
+                    <dd>Confinement, dalles, implantation, débits : calculés dans les mêmes conditions.</dd>
+                </div>
+                <div>
+                    <dt>Scénarios dégradés</dt>
+                    <dd>Perte d'une unité ou coupure, avec l'évolution dans le temps.</dd>
+                </div>
+                <div>
+                    <dt>Rapport et réunion</dt>
+                    <dd>Un rapport en français ou en anglais, des vidéos quand elles aident, une réunion de restitution.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">Les données dont j'ai besoin</h2></div>
+            <div class="texte">
+<ul>
+<li>Le plan de la salle : dimensions, hauteur, faux plancher ou non, implantation des baies et des unités de refroidissement.</li>
+<li>La puissance dissipée par baie, ou au moins par rangée, et le débit d'air des serveurs.</li>
+<li>Les débits et températures de soufflage des unités, et la position des dalles perforées.</li>
+<li>Le confinement en place s'il y en a.</li>
+<li>Vos relevés de température s'il y en a : ils servent à caler le modèle sur la salle actuelle.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Faut-il modéliser chaque serveur ?</summary>
+                    <p>Non. Chaque baie est représentée par son débit d'air et sa puissance dissipée, ce qui suffit pour la température d'entrée. Descendre à l'intérieur d'un serveur est une autre étude, utile seulement si la question porte sur le matériel lui-même.</p>
+                </details>
+                <details>
+                    <summary>Peut-on estimer le gain énergétique d'une solution ?</summary>
+                    <p>On peut comparer les débits et les températures de reprise entre variantes, ce qui donne une tendance solide. Un chiffrage financier complet suppose des hypothèses d'exploitation qui sortent du calcul, et je les laisse à votre exploitant.</p>
+                </details>
+                <details>
+                    <summary>Mes plans et mes puissances restent-ils confidentiels ?</summary>
+                    <p>Oui. Je signe un accord de confidentialité si vous le souhaitez, et vos données ne servent qu'à votre étude.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20a%C3%A9raulique%20d%27une%20salle%20informatique&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, ventilation, échangeurs</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé<span>Blocs opératoires, chambres, salles propres</span></a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux<span>Inhalateurs, pompes, chaîne du froid</span></a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants<span>Sorbonnes, hottes, bras aspirants</span></a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
+            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
+            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
+            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
+            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
+            <a href="/notes/">Notes techniques</a>
+            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

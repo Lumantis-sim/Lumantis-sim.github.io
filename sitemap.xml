@@ -85,6 +85,76 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/verification-calcul-cfd/"/>
   </url>
   <url>
+    <loc>https://lumantis-sim.github.io/air-bloc-operatoire/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/air-bloc-operatoire/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/operating-room-airflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/air-bloc-operatoire/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/operating-room-airflow/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/air-bloc-operatoire/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/operating-room-airflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/air-bloc-operatoire/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/simulation-dispositifs-medicaux/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/medical-device-simulation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/medical-device-simulation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/medical-device-simulation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/captage-polluants-sorbonnes/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/refroidissement-data-center/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/data-centre-cooling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/data-centre-cooling/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/data-centre-cooling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/simulation-combustion-bruleurs/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/combustion-burner-simulation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/combustion-burner-simulation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/combustion-burner-simulation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/"/>
+  </url>
+  <url>
     <loc>https://lumantis-sim.github.io/exemple-grille-a-lames/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-grille-a-lames/"/>
@@ -97,6 +167,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-grille-a-lames/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/louvred-grille-example/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-grille-a-lames/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/validation-buse/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation-buse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/nozzle-validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation-buse/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/nozzle-validation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation-buse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/nozzle-validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation-buse/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/notes/</loc>

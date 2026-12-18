@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data centre cooling simulation with CFD | Lumantis</title>
+<meta name="description" content="CFD simulation of a data hall: inlet temperature at every rack, hot spots, recirculation, loss of a cooling unit, variants compared under the same conditions.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/data-centre-cooling/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/refroidissement-data-center/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/data-centre-cooling/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/refroidissement-data-center/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/data-centre-cooling/">
+<meta property="og:title" content="Data centre cooling simulation with CFD | Lumantis">
+<meta property="og:description" content="CFD simulation of a data hall: inlet temperature at every rack, hot spots, recirculation, loss of a cooling unit, variants compared under the same conditions.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-data-centre-cooling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Cooling of data halls and server rooms",
+    "serviceType": "Airflow and thermal simulation of data halls",
+    "description": "CFD simulation of a data hall: inlet temperature at every rack, hot spots, recirculation, loss of a cooling unit, variants compared under the same conditions.",
+    "url": "https://lumantis-sim.github.io/en/data-centre-cooling/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Data centre cooling",
+        "item": "https://lumantis-sim.github.io/en/data-centre-cooling/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/refroidissement-data-center/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/refroidissement-data-center/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Data centre cooling</span></nav>
+            <h1>Cooling of data halls and server rooms</h1>
+            <p class="chapeau">A room can have enough cooling and still have servers running hot. What counts is not the installed capacity but the air arriving in front of each rack. I compute the whole room to find where it is missing, and why.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20a%20data%20hall&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#demonstration">See the case study</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">When this is useful</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>When a rack runs hot with no obvious reason, when you want to increase density without knowing whether cooling will keep up, or when you are planning an extension and have to choose between layouts.</p>
+<p>It is also useful to manufacturers of cooling units: your machine is sized, but the client asks what it will do in <em>their</em> hall. The simulation answers that question, with their racks, their aisles and their ceiling height.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 256" role="img" aria-labelledby="sc-dat-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-dat-titre">Data hall cross-section: the cooling unit blows cold air under the raised floor, it rises in the cold aisle, passes through the racks and returns warm along the ceiling; part of the hot air spills over a rack and creates a hot spot</title><defs><marker id="sc-dat-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-dat-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-dat-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Data hall, cross-section</text>
+<rect class="contour" x="20" y="36" width="400" height="210"/>
+<rect class="zone-froide" x="21" y="210" width="398" height="35"/>
+<line x1="20" y1="210" x2="420" y2="210" stroke="var(--encre)" stroke-width="1.6"/>
+<line x1="176" y1="210" x2="244" y2="210" stroke="var(--plaque)" stroke-width="2" stroke-dasharray="4 4"/>
+<text class="froid" x="360" y="232" text-anchor="middle">raised floor</text>
+<rect class="boite-forte" x="26" y="96" width="38" height="114"/>
+<text class="fort" x="24" y="78">cooling unit</text>
+<path class="fl-froid" d="M45 196 V226 H200" marker-end="url(#sc-dat-froid)"/>
+<path class="fl-froid" d="M186 206 V128" marker-end="url(#sc-dat-froid)"/>
+<path class="fl-froid" d="M234 206 V140" marker-end="url(#sc-dat-froid)"/>
+<rect class="rack" x="120" y="100" width="50" height="110"/>
+<rect class="rack" x="250" y="100" width="50" height="110"/>
+<line class="guide" x1="120" y1="137" x2="170" y2="137"/><line class="guide" x1="120" y1="173" x2="170" y2="173"/>
+<line class="guide" x1="250" y1="137" x2="300" y2="137"/><line class="guide" x1="250" y1="173" x2="300" y2="173"/>
+<path class="fl-chaud" d="M166 160 H96" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M254 160 H332" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M340 150 C 372 104, 320 56, 230 54 C 140 52, 84 66, 68 98" marker-end="url(#sc-dat-chaud)"/>
+<path class="fl-chaud" d="M296 94 C 286 78, 262 82, 248 106" marker-end="url(#sc-dat-chaud)" style="stroke-width:1.6"/>
+<circle cx="256" cy="112" r="7" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+<text class="chaud fort" x="334" y="70">recirculation</text>
+<path class="guide" d="M268 108 L 330 104"/><text class="chaud" x="334" y="108">hot spot</text>
+<text class="froid fort" x="210" y="92" text-anchor="middle">cold aisle</text>
+<text class="chaud" x="368" y="194" text-anchor="middle">hot aisle</text></svg>
+                </div>
+                <figcaption>Cold air rises in the cold aisle and passes through the racks. When some of the hot air spills back over a rack, a hot spot appears.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">What the simulation gives</h2></div>
+            <div class="texte">
+<ul>
+<li>The air temperature at the inlet of each rack, over its full height. That is the quantity that decides, far more than the room average.</li>
+<li>Recirculation: hot air that spills over or around a rack and comes back in front of the servers.</li>
+<li>Bypass: cold air that returns to the cooling unit without passing through a rack, and is therefore spent for nothing.</li>
+<li>The effect of aisle containment, of a perforated tile moved, of a blanking panel added.</li>
+<li>Failure scenarios: loss of a cooling unit, temperature rise during an outage, hot outdoor conditions.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Failure scenarios</h2></div>
+            <div class="texte">
+<p>This is often the most useful part. A room can run normally and tip over within minutes when a unit stops, because the airflow reorganises and a row ends up in recirculation.</p>
+<p>A transient simulation shows which racks exceed their allowable inlet temperature, and after how long. That lets you size backup on a fact rather than on a blanket margin.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">What you receive</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Inlet temperature rack by rack</dt>
+                    <dd>At the bottom, middle and top of each rack, for each scenario.</dd>
+                </div>
+                <div>
+                    <dt>Maps and sections of the hall</dt>
+                    <dd>Air temperature and velocity, aisle by aisle.</dd>
+                </div>
+                <div>
+                    <dt>Recirculation and bypass</dt>
+                    <dd>Where they occur and what share of the flow they represent.</dd>
+                </div>
+                <div>
+                    <dt>Comparison of variants</dt>
+                    <dd>Containment, tiles, layout, flow rates: computed under the same conditions.</dd>
+                </div>
+                <div>
+                    <dt>Failure scenarios</dt>
+                    <dd>Loss of a unit or an outage, with how it develops over time.</dd>
+                </div>
+                <div>
+                    <dt>Report and meeting</dt>
+                    <dd>A report in English or French, videos where they help, and a meeting to go through it.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>The layout of the hall: dimensions, height, raised floor or not, position of racks and cooling units.</li>
+<li>The power dissipated per rack, or at least per row, and the server airflow.</li>
+<li>Supply flow rates and temperatures of the units, and the position of perforated tiles.</li>
+<li>The containment in place, if any.</li>
+<li>Your temperature records if you have them: they are used to calibrate the model on the current room.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Does every server need to be modelled?</summary>
+                    <p>No. Each rack is represented by its airflow and dissipated power, which is enough for the inlet temperature. Going inside a server is a separate study, useful only if the question is about the hardware itself.</p>
+                </details>
+                <details>
+                    <summary>Can you estimate the energy saving of a solution?</summary>
+                    <p>Flow rates and return temperatures can be compared between variants, which gives a solid trend. A full financial figure needs operating assumptions that lie outside the simulation, and I leave those to your operations team.</p>
+                </details>
+                <details>
+                    <summary>Do my layouts and power figures stay confidential?</summary>
+                    <p>Yes. I will sign a non-disclosure agreement if you want one, and your data is used only for your study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20a%20data%20hall&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
+            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
+            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
+            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
+            <a href="/en/cfd-calculation-review/">Calculation review</a>
+            <a href="/en/notes/">Technical notes</a>
+            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

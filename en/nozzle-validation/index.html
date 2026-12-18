@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation: the FDA benchmark nozzle in OpenFOAM | Lumantis</title>
+<meta name="description" content="A public FDA benchmark reproduced with OpenFOAM: 3.7% difference from measurements in five laboratories, and a mesh uncertainty of 0.11%.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/nozzle-validation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation-buse/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/nozzle-validation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation-buse/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/nozzle-validation/">
+<meta property="og:title" content="Validation: the FDA benchmark nozzle in OpenFOAM | Lumantis">
+<meta property="og:description" content="A public FDA benchmark reproduced with OpenFOAM: 3.7% difference from measurements in five laboratories, and a mesh uncertainty of 0.11%.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-validation-buse.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Validation on a benchmark: the FDA nozzle",
+    "description": "A public FDA benchmark reproduced with OpenFOAM: 3.7% difference from measurements in five laboratories, and a mesh uncertainty of 0.11%.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/nozzle-validation/",
+    "url": "https://lumantis-sim.github.io/en/nozzle-validation/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-validation-buse.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Medical devices",
+        "item": "https://lumantis-sim.github.io/en/medical-device-simulation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Validation: FDA nozzle",
+        "item": "https://lumantis-sim.github.io/en/nozzle-validation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/validation-buse/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/validation-buse/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/medical-device-simulation/">Medical devices</a> › <span aria-current="page">Validation: FDA nozzle</span></nav>
+            <h1>Validation on a benchmark: the FDA nozzle</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time></p>
+            <p class="chapeau">A simulation is only worth its verification. I reproduced with OpenFOAM a benchmark published by the US health authority and measured in five independent laboratories, so you can judge the method on numbers rather than on a promise.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+        <div class="note-texte">
+
+<h2>Why this case</h2>
+<p>When a company hands a study to an outside engineer, it needs a way to judge whether the simulation deserves trust. The difficulty is that every study is different, and comparing one to reality assumes measurements that the client does not always have.</p>
+<p>The FDA, the US health authority, created two benchmark models to answer exactly this need for medical devices: a nozzle and a centrifugal blood pump, measured by several independent laboratories. The geometry, the conditions and the measurements are public, and these cases underpin the ASME V&amp;V 40 standard. Reproducing them is the most direct way to show what a simulation chain is worth.</p>
+<p>I reproduced the nozzle, in its sudden-expansion orientation, at a throat Reynolds number of 500. The simulation is run with OpenFOAM, axisymmetric and laminar, which is what this Reynolds number calls for.</p>
+
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 480 182" role="img" aria-labelledby="sc-bus-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-bus-titre">FDA benchmark nozzle to scale: 12 mm pipe, 20 degree converging cone, 4 mm diameter and 40 mm long throat, sudden expansion back to 12 mm where a jet forms; positions of the measured profiles</title><defs><marker id="sc-bus-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-bus-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-bus-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">FDA benchmark nozzle (to scale)</text>
+<polygon class="zone-froide" points="14,86 74,86 165,102 325,102 325,86 465,86 465,134 325,134 325,118 165,118 74,134 14,134"/>
+<polygon points="325,102 460,97 460,123 325,118" fill="var(--froid)" fill-opacity="0.28"/>
+<line class="pointille" x1="10" y1="110" x2="470" y2="110"/>
+<path class="trait" d="M14 86 H74 L165 102 H325 V86 H465" style="stroke-width:2.4"/>
+<path class="trait" d="M14 134 H74 L165 118 H325 V134 H465" style="stroke-width:2.4"/>
+<path class="fl-neutre" d="M20 110 H60" marker-end="url(#sc-bus-neutre)"/>
+<path class="fl-froid" d="M330 110 H452" marker-end="url(#sc-bus-froid)"/>
+<path class="fl-neutre" d="M440 92 C 400 88, 350 89, 334 95" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<path class="fl-neutre" d="M440 128 C 400 132, 350 131, 334 125" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<text class="fort" x="44" y="78" text-anchor="middle">Ø 12 mm</text>
+<text x="112" y="80" >20° cone</text>
+<text class="fort" x="240" y="164" text-anchor="middle">throat: Ø 4 mm, 40 mm long</text>
+<path class="guide" d="M325 84 L 325 62"/><text x="325" y="56" text-anchor="middle">sudden expansion</text>
+<text class="froid fort" x="400" y="80" text-anchor="middle">jet</text>
+<line class="guide" x1="69" y1="140" x2="69" y2="148"/><line class="guide" x1="133" y1="140" x2="133" y2="148"/><line class="guide" x1="245" y1="140" x2="245" y2="148"/><line class="guide" x1="293" y1="140" x2="293" y2="148"/><line class="guide" x1="325" y1="140" x2="325" y2="148"/><line class="guide" x1="357" y1="140" x2="357" y2="148"/><line class="guide" x1="389" y1="140" x2="389" y2="148"/><line class="guide" x1="421" y1="140" x2="421" y2="148"/><line class="guide" x1="453" y1="140" x2="453" y2="148"/>
+<text x="470" y="164" text-anchor="end">measured profiles (PIV)</text></svg>
+                </div>
+                <figcaption>The nozzle geometry, to scale. Flow arrives from the left, passes the throat, then opens suddenly into the wide pipe where it forms a jet.</figcaption>
+            </figure>
+
+<h2>The simulation conditions</h2>
+<ul>
+<li>Fluid: Newtonian blood analogue, density 1056 kg/m³, viscosity 3.5 mPa·s, as in the experiments.</li>
+<li>Flow rate: 5.206 mL/s, that is a mean velocity of 0.414 m/s in the throat and a Reynolds number of 500.</li>
+<li>Parabolic profile imposed at the inlet, fixed pressure at the outlet, no-slip walls.</li>
+<li>Three meshes, from 6,295 to 31,473 cells, with a refinement ratio of 1.5 between them.</li>
+<li>Convergence pushed to residuals below 10⁻¹⁰ on both pressure and velocity.</li>
+</ul>
+
+<h2>The result</h2>
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/axe_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+<img src="/validation-buse/axe_en.webp" srcset="/validation-buse/axe_en-480.webp 480w, /validation-buse/axe_en-800.webp 800w, /validation-buse/axe_en.webp 1135w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Computed velocity along the nozzle axis compared with PIV measurements from five laboratories" width="1135" height="639" loading="lazy" decoding="async">
+</a>
+<figcaption>The simulation follows the measurements along the whole length. The blue band is the range across the five laboratories: it is wider than the gap between the simulation and their mean.</figcaption>
+</figure>
+<p>Along the axis, the difference between the simulation and the laboratory mean is 3.7% on average and 6.2% at most. Meanwhile the five laboratories differ from each other by 11.7%. In other words the simulation falls inside the scatter of the measurements: you cannot ask more of it than the experiment itself can establish.</p>
+<div class="tableau"><table><caption>Velocity along the axis. “Measured” is the mean of the five laboratories; z = 0 is the sudden expansion.</caption><thead><tr><th scope="col">z (mm)</th><th scope="col">Measured (m/s)</th><th scope="col">Range across labs</th><th scope="col">Simulation (m/s)</th><th scope="col">Difference</th></tr></thead><tbody><tr><td>-88</td><td>0.087</td><td>0.083 – 0.093</td><td>0.092</td><td>5.8%</td></tr><tr><td>-64</td><td>0.088</td><td>0.085 – 0.089</td><td>0.093</td><td>5.7%</td></tr><tr><td>-48</td><td>0.200</td><td>0.189 – 0.236</td><td>0.188</td><td>5.6%</td></tr><tr><td>-20</td><td>0.680</td><td>0.658 – 0.715</td><td>0.678</td><td>0.4%</td></tr><tr><td>-8</td><td>0.733</td><td>0.702 – 0.768</td><td>0.728</td><td>0.7%</td></tr><tr><td>0</td><td>0.728</td><td>0.709 – 0.753</td><td>0.750</td><td>3.0%</td></tr><tr><td>+8</td><td>0.726</td><td>0.693 – 0.740</td><td>0.734</td><td>1.1%</td></tr><tr><td>+16</td><td>0.701</td><td>0.671 – 0.721</td><td>0.714</td><td>1.9%</td></tr><tr><td>+24</td><td>0.666</td><td>0.651 – 0.677</td><td>0.691</td><td>3.8%</td></tr><tr><td>+32</td><td>0.638</td><td>0.628 – 0.654</td><td>0.666</td><td>4.4%</td></tr><tr><td>+60</td><td>0.537</td><td>0.444 – 0.587</td><td>0.570</td><td>6.2%</td></tr><tr><td>+80</td><td>0.479</td><td>0.417 – 0.558</td><td>0.505</td><td>5.5%</td></tr></tbody></table></div>
+
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/profils_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+<img src="/validation-buse/profils_en.webp" srcset="/validation-buse/profils_en-480.webp 480w, /validation-buse/profils_en-800.webp 800w, /validation-buse/profils_en-1200.webp 1200w, /validation-buse/profils_en.webp 1445w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Computed and measured velocity profiles at four positions along the nozzle" width="1445" height="661" loading="lazy" decoding="async">
+</a>
+<figcaption>Radial profiles, before the throat and in the jet. The rms difference between simulation and measurement is 1.2 to 3.7% of the peak velocity depending on position.</figcaption>
+</figure>
+<p>The profiles tell the same story. Just after the expansion, where the jet is still well formed, the difference is 1.2% of the peak velocity. Further downstream, at 60 mm, it rises to 3.7%, but the scatter between laboratories there reaches 10.3%: this is where the measurement itself becomes difficult.</p>
+
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/champ_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+<img src="/validation-buse/champ_en.webp" srcset="/validation-buse/champ_en-480.webp 480w, /validation-buse/champ_en-800.webp 800w, /validation-buse/champ_en-1200.webp 1200w, /validation-buse/champ_en.webp 1421w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Computed velocity field in the nozzle, from the contraction to the jet" width="1421" height="517" loading="lazy" decoding="async">
+</a>
+<figcaption>The computed velocity field. The jet leaves the throat and spreads slowly, surrounded by a recirculation zone along the wall.</figcaption>
+</figure>
+
+<h2>Mesh uncertainty</h2>
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/maillage_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+<img src="/validation-buse/maillage_en.webp" srcset="/validation-buse/maillage_en-480.webp 480w, /validation-buse/maillage_en-800.webp 800w, /validation-buse/maillage_en.webp 941w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Peak velocity on the axis for three meshes of increasing refinement" width="941" height="632" loading="lazy" decoding="async">
+</a>
+<figcaption>Peak velocity on the axis for the three meshes. The gap between the fine mesh and the extrapolated value gives the numerical uncertainty.</figcaption>
+</figure>
+<p>The three meshes give 0.7475, 0.7490 and 0.7497 m/s for the peak velocity on the axis. The observed order of convergence is 1.77, close to the theoretical order of the scheme, and the mesh uncertainty computed with the GCI method is 0.11%.</p>
+<p>This value is small because the case is simple and the mesh structured. On a real industrial geometry it is larger, and that is exactly why it is quantified in every report. The method is set out in the note <a href="/en/notes/numerical-uncertainty-gci/">Numerical uncertainty: the GCI method</a>.</p>
+
+<h2>What this case does not show</h2>
+<p>The computed pressure drop between −88 and +80 mm is 301 Pa, against a laboratory mean of 349 Pa. The gap looks large, but the laboratories themselves report between 230 and 413 Pa for the same experiment: pressure here is far less reproducible than velocity, and it cannot settle the question.</p>
+<p>This case is laminar and axisymmetric. It validates the flow solution, the meshing and the post-processing chain, not turbulence models, which are validated on other cases such as <a href="/en/#validation">the natural convection cavity</a> shown on the home page.</p>
+
+<h2>Reproducing this simulation</h2>
+<p>The geometry and the measurements come from the FDA's public repository, <a href="https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks" target="_blank" rel="noopener">CFD and Blood Damage Benchmarks</a>. The reference publications are Hariharan et al. (2011) for the PIV measurements and Stewart et al. (2012) for the interlaboratory study. The case files can be handed over if you want to reproduce it.</p>
+
+        </div>
+    </div>
+    </article>
+
+    <section class="section" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Are you developing a medical device, or designing a healthcare space?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/medical-device-simulation/">See the service: Medical devices</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20of%20a%20medical%20device&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
+            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
+            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
+            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
+            <a href="/en/cfd-calculation-review/">Calculation review</a>
+            <a href="/en/notes/">Technical notes</a>
+            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var bouton = document.getElementById('boutonMenu');
+    var menu = document.getElementById('menuMobile');
+    function ouvrir(o) {
+        menu.classList.toggle('ouvert', o);
+        bouton.setAttribute('aria-expanded', String(o));
+        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    }
+    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    var entete = document.getElementById('entete');
+    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
+    defile();
+    window.addEventListener('scroll', defile, { passive: true });
+})();
+</script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
