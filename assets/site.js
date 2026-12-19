@@ -251,6 +251,7 @@
             var lw = lecture.offsetWidth, lh = lecture.offsetHeight;
             var lx = gauche + 18;
             if (lx + lw > w - 4) lx = gauche - 18 - lw;
+            lx = lw + 8 > w ? 4 : borne(lx, 4, w - lw - 4);
             var ly = borne(haut - lh / 2, 6, h - lh - 6);
             lecture.style.left = lx + 'px';
             lecture.style.top = ly + 'px';

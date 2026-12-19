@@ -66,6 +66,8 @@
     --nuit-2: #26394B;
     --acier: #40596B;
     --petrole: #4D8290;
+    --petrole-texte: #3A6671;   /* pétrole assombri : petits libellés sur fond clair */
+    --petrole-clair: #7FC0CE;   /* pétrole éclairci : petits libellés et focus sur fond sombre */
     --brume: #DCE3E8;
     --papier: #F4F3EF;
     --plaque: #FFFFFF;
@@ -197,7 +199,8 @@ a:hover { color: var(--nuit); }
 .fond-nuit-2 { background: var(--nuit-2); }
 
 .fond-nuit, .fond-nuit-2 {
-    --focus: #7FC0CE;
+    --focus: var(--petrole-clair);
+    --petrole-texte: var(--petrole-clair);
     color: var(--papier);
 }
 .fond-nuit h1, .fond-nuit h2, .fond-nuit h3, .fond-nuit h4,
@@ -417,7 +420,7 @@ a:hover { color: var(--nuit); }
 .texte p + p { margin-top: 0; }
 .texte ul { margin: 0.4em 0 1.1em; padding-left: 1.25em; }
 .texte li { margin-bottom: 9px; }
-.texte li::marker { color: var(--petrole); }
+.texte li::marker { color: var(--petrole-texte); }
 .texte strong { font-weight: 600; color: var(--nuit); }
 .texte a { color: var(--acier); }
 
@@ -459,7 +462,7 @@ a:hover { color: var(--nuit); }
     font-weight: 500;
     text-decoration: none;
 }
-.index-liens a:hover { color: var(--petrole); }
+.index-liens a:hover { color: var(--petrole-texte); }
 .index-liens a span {
     flex: 1 1 18rem;
     color: var(--acier);
@@ -591,7 +594,8 @@ figcaption a { color: inherit; }
 .accueil {
     background: var(--nuit);
     color: var(--papier);
-    --focus: #7FC0CE;
+    --focus: var(--petrole-clair);
+    --petrole-texte: var(--petrole-clair);
     padding-block: clamp(40px, 5.5vw, 76px);
     overflow: hidden;
 }
@@ -802,7 +806,7 @@ figcaption a { color: inherit; }
 .bloc-tete { display: flex; align-items: baseline; gap: 12px; }
 .bloc-num {
     flex: none;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 0.9rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -812,7 +816,7 @@ figcaption a { color: inherit; }
 .bloc p { margin: 0; color: var(--acier); }
 .bloc ul { margin: 0; padding: 0; list-style: none; color: var(--acier); font-size: 0.93rem; }
 .bloc li { margin-bottom: 5px; }
-.bloc li::before { content: "— "; color: var(--petrole); }
+.bloc li::before { content: "— "; color: var(--petrole-texte); }
 @media (min-width: 900px) {
     .bloc {
         grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
@@ -833,7 +837,7 @@ figcaption a { color: inherit; }
 }
 .domaines dt { margin: 0 0 3px; color: var(--nuit); font-weight: 600; font-size: 1rem; }
 .domaines dt a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--filet-fort); }
-.domaines dt a:hover { color: var(--petrole); border-bottom-color: var(--petrole); }
+.domaines dt a:hover { color: var(--petrole-texte); border-bottom-color: var(--petrole-texte); }
 .domaines dd { margin: 0; color: var(--acier); font-size: 0.94rem; }
 @media (min-width: 720px) {
     .domaines { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 4.5vw, 72px); }
@@ -915,7 +919,7 @@ figcaption a { color: inherit; }
 .cas-rubriques { padding-block: clamp(36px, 4.6vw, 60px); }
 .resultats { margin: 0; padding-left: 1.25em; }
 .resultats li { margin-bottom: 9px; }
-.resultats li::marker { color: var(--petrole); }
+.resultats li::marker { color: var(--petrole-texte); }
 .resultats strong { color: var(--nuit); font-weight: 600; }
 
 .cas-suite { margin-top: clamp(26px, 3.4vw, 36px); }
@@ -956,7 +960,7 @@ figcaption a { color: inherit; }
     content: counter(etape);
     display: block;
     margin-bottom: 8px;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 0.9rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -970,7 +974,7 @@ figcaption a { color: inherit; }
     border: 0;
     border-top: 1px solid var(--filet);
     padding-top: 8px;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 0.84rem;
     font-weight: 600;
 }
@@ -1021,7 +1025,7 @@ figcaption a { color: inherit; }
 .faits div { padding: 13px 0; border-bottom: 1px solid var(--filet); }
 .faits dt {
     margin: 0 0 3px;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -1039,7 +1043,28 @@ figcaption a { color: inherit; }
 .travaux-texte h3 { margin: 0 0 6px; font-size: 1.12rem; }
 .travaux-texte p { margin: 0 0 0.7em; color: var(--brume); font-size: 0.95rem; }
 .travaux-texte p:last-child { margin-bottom: 0; }
-.travaux-texte .cadre-travail { margin-top: 10px; color: var(--petrole); font-size: 0.85rem; font-weight: 600; }
+.travaux-texte .cadre-travail { margin-top: 10px; color: var(--petrole-clair); font-size: 0.85rem; font-weight: 600; }
+
+.outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    color: var(--brume);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+.outils li + li { padding-left: 14px; border-left: 1px solid var(--filet-sombre); }
+
+.validation-chapeau {
+    margin: clamp(26px, 3.4vw, 40px) 0 0;
+    color: var(--acier);
+    font-size: 0.95rem;
+}
+.validation-chapeau + .validation-figures { margin-top: clamp(16px, 2vw, 22px); }
+.fig-libelle { color: var(--nuit); font-weight: 600; }
 
 .galerie { display: grid; gap: clamp(22px, 3vw, 36px); margin-top: clamp(30px, 4vw, 46px); }
 .projet-fig { margin: 0; }
@@ -1071,7 +1096,7 @@ figcaption a { color: inherit; }
 .questions summary::after {
     content: "+";
     margin-left: auto;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 1.2rem;
     line-height: 1;
 }
@@ -1147,7 +1172,8 @@ figcaption a { color: inherit; }
     padding-block: clamp(36px, 4.4vw, 56px);
     background: var(--nuit);
     color: var(--brume);
-    --focus: #7FC0CE;
+    --focus: var(--petrole-clair);
+    --petrole-texte: var(--petrole-clair);
     font-size: 0.92rem;
 }
 .pied a { color: var(--brume); text-decoration: none; }
@@ -1195,7 +1221,8 @@ figcaption a { color: inherit; }
     padding-block: clamp(32px, 4.4vw, 60px);
     background: var(--nuit);
     color: var(--papier);
-    --focus: #7FC0CE;
+    --focus: var(--petrole-clair);
+    --petrole-texte: var(--petrole-clair);
 }
 .service-intro h1 { max-width: 20ch; color: var(--papier); }
 .service-intro .chapeau { margin-top: 18px; color: var(--brume); }
@@ -1239,7 +1266,7 @@ figcaption a { color: inherit; }
     font-weight: 500;
     text-decoration: none;
 }
-.autres-services a:hover { color: var(--petrole); }
+.autres-services a:hover { color: var(--petrole-texte); }
 .autres-services a span {
     flex: 1 1 16rem;
     color: var(--acier);
@@ -1289,7 +1316,8 @@ figcaption a { color: inherit; }
     padding-block: clamp(32px, 4.4vw, 60px);
     background: var(--nuit);
     color: var(--papier);
-    --focus: #7FC0CE;
+    --focus: var(--petrole-clair);
+    --petrole-texte: var(--petrole-clair);
 }
 .note-tete h1 { max-width: 22ch; color: var(--papier); font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
 .note-meta {
@@ -1302,6 +1330,7 @@ figcaption a { color: inherit; }
 
 .note-corps { padding-block: clamp(36px, 5vw, 68px); }
 .note-grille { display: grid; gap: clamp(26px, 3.4vw, 48px); align-items: start; }
+.note-grille > * { min-width: 0; }
 .note-texte { max-width: var(--mesure); color: var(--encre); font-size: 1.0625rem; counter-reset: fignum tabnum; }
 .note-texte figure:not(.tableau) { counter-increment: fignum; }
 .note-texte figure:not(.tableau) > figcaption::before { content: "Figure " counter(fignum) ". "; color: var(--nuit); font-weight: 600; }
@@ -1318,7 +1347,7 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
 .note-texte h3 { margin: 1.7em 0 0.4em; }
 .note-texte ul, .note-texte ol { margin: 0.4em 0 1.1em; padding-left: 1.25em; }
 .note-texte li { margin-bottom: 8px; }
-.note-texte li::marker { color: var(--petrole); }
+.note-texte li::marker { color: var(--petrole-texte); }
 .note-texte strong { color: var(--nuit); font-weight: 600; }
 .note-texte var { color: var(--nuit); font-family: var(--titre); font-style: italic; }
 .note-texte figure { margin: clamp(24px, 3.2vw, 34px) 0; }
@@ -1350,7 +1379,7 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
 }
 .sommaire-titre {
     margin: 0 0 10px;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-family: var(--police);
     font-size: 0.78rem;
     font-weight: 600;
@@ -1361,7 +1390,7 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
 .sommaire ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filet); }
 .sommaire li { border-bottom: 1px solid var(--filet); }
 .sommaire a { display: block; padding: 9px 0; color: var(--acier); text-decoration: none; }
-.sommaire a:hover { color: var(--petrole); }
+.sommaire a:hover { color: var(--petrole-texte); }
 
 .sommaire-repli { margin-bottom: clamp(24px, 3vw, 32px); }
 .sommaire-repli > summary {
@@ -1397,11 +1426,11 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
     color: var(--nuit);
     text-decoration: none;
 }
-.note-nav a:hover { color: var(--petrole); }
+.note-nav a:hover { color: var(--petrole-texte); }
 .note-nav .sens {
     display: block;
     margin-bottom: 4px;
-    color: var(--petrole);
+    color: var(--petrole-texte);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -1429,7 +1458,7 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
     font-weight: 500;
     line-height: 1.25;
 }
-.liste-notes a:hover .titre-note { color: var(--petrole); }
+.liste-notes a:hover .titre-note { color: var(--petrole-texte); }
 .liste-notes .resume { display: block; max-width: var(--mesure); margin-top: 6px; color: var(--acier); font-size: 0.97rem; }
 .liste-notes .date {
     display: block;
@@ -1503,7 +1532,7 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
 }
 .page-404 .liens-404 li { border-bottom: 1px solid var(--filet); }
 .page-404 .liens-404 a { display: block; padding: 12px 0; color: var(--nuit); text-decoration: none; }
-.page-404 .liens-404 a:hover { color: var(--petrole); }
+.page-404 .liens-404 a:hover { color: var(--petrole-texte); }
 .page-404 .en { margin-top: 30px; font-size: 0.9rem; }
 
 /* ==========================================================================

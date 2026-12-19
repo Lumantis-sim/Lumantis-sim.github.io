@@ -468,24 +468,25 @@
                     <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3&nbsp;% alors que l'écart à la mesure est de 14&nbsp;% : le maillage n'explique pas l'écart, qui vient le plus vraisemblablement du modèle de turbulence. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale. C'est ce niveau de lecture que vous trouvez dans chacune de mes études.</p>
                 </div>
             </div>
+            <p class="validation-chapeau">Figures du rapport du cas de validation.</p>
             <div class="validation-figures">
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="validation/champ.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                         <picture><source media="(max-width: 699px)" srcset="validation/champ_v-480.webp 480w, validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="validation/champ.webp" srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique.</figcaption>
+                    <figcaption><b class="fig-libelle">Champs.</b> Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique.</figcaption>
                 </figure>
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="validation/profils.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                         <picture><source media="(max-width: 699px)" srcset="validation/profils_v-480.webp 480w, validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="validation/profils.webp" srcset="validation/profils-480.webp 480w, validation/profils-640.webp 640w, validation/profils-800.webp 800w, validation/profils-1200.webp 1200w, validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures" width="1473" height="436" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures.</figcaption>
+                    <figcaption><b class="fig-libelle">Comparaison aux mesures.</b> Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures.</figcaption>
                 </figure>
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="validation/maillages.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                         <picture><source media="(max-width: 699px)" srcset="validation/maillages_v-480.webp 480w, validation/maillages_v.webp 670w" sizes="100vw" width="670" height="1345"><img src="validation/maillages.webp" srcset="validation/maillages-480.webp 480w, validation/maillages-640.webp 640w, validation/maillages-800.webp 800w, validation/maillages-1200.webp 1200w, validation/maillages.webp 1583w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille" width="1583" height="505" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>Les trois maillages, resserrés vers les parois, et la taille de la première maille.</figcaption>
+                    <figcaption><b class="fig-libelle">Maillages.</b> Les trois maillages, resserrés vers les parois, et la taille de la première maille.</figcaption>
                 </figure>
             </div>
             <div class="cas-suite">
@@ -612,9 +613,11 @@
             </div>
             <div class="travaux-texte">
                 <div><h3>Propagation d'ondes de souffle</h3>
+                        <ul class="outils"><li>OpenFOAM</li><li>Compressible</li><li>Python</li></ul>
                         <p>Simulation 3D instationnaire de la détonation d'une charge et de la propagation de l'onde associée : dynamique des gaz compressibles, champs de surpression et effets thermiques. Post-traitement automatisé en Python.</p>
                         <p class="cadre-travail">Projet de bureau d'études, ISAE-ENSMA</p></div>
                 <div><h3>Hydrodynamique et écoulements à surface libre</h3>
+                        <ul class="outils"><li>Surface libre</li><li>Goutte</li><li>Sillage d'obstacle</li><li>Impact de vague</li><li>Interaction fluide-structure</li><li>Mesures LIF et PIV</li></ul>
                         <p>Modélisation numérique d'écoulements hydrauliques : dynamique de gouttes, tourbillons dans le sillage d'obstacles, impact de vagues sur des structures.</p>
                         <p>Une campagne de mesures LIF et PIV était menée en parallèle sur le même sujet, et j'y ai apporté un appui : une double exposition, numérique et expérimentale, qui change la façon de lire un résultat de calcul.</p>
                         <p class="cadre-travail">Travaux de recherche, Université d'Ottawa</p></div>

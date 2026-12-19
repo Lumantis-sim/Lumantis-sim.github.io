@@ -468,24 +468,25 @@
                     <p class="lecture-validation"><strong>How to read it.</strong> On heat transfer, the numerical uncertainty is 0.3% while the difference from the measurement is 14%: the mesh does not explain the gap, which most likely comes from the turbulence model. Only the core stratification still depends noticeably on the mesh, and the report says so. You get this level of interpretation in every one of my studies.</p>
                 </div>
             </div>
+            <p class="validation-chapeau">Figures from the validation case report.</p>
             <div class="validation-figures">
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="/validation/champ.webp" target="_blank" rel="noopener" title="Open the full-size image">
                         <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>Temperature field and streamlines in the cavity, and velocity magnitude on a log scale.</figcaption>
+                    <figcaption><b class="fig-libelle">Fields.</b> Temperature field and streamlines in the cavity, and velocity magnitude on a log scale.</figcaption>
                 </figure>
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Open the full-size image">
                         <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements.</figcaption>
+                    <figcaption><b class="fig-libelle">Comparison with measurements.</b> Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements.</figcaption>
                 </figure>
                 <figure class="figure-validation">
                     <a class="planche-cadre" href="/validation/maillages.webp" target="_blank" rel="noopener" title="Open the full-size image">
                         <picture><source media="(max-width: 699px)" srcset="/validation/maillages_v-480.webp 480w, /validation/maillages_v.webp 670w" sizes="100vw" width="670" height="1345"><img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 1180px) 92vw, 1090px" alt="The three meshes, refined towards the walls, and the first cell size" width="1583" height="505" loading="lazy" decoding="async"></picture>
                     </a>
-                    <figcaption>The three meshes, refined towards the walls, and the first cell size.</figcaption>
+                    <figcaption><b class="fig-libelle">Meshes.</b> The three meshes, refined towards the walls, and the first cell size.</figcaption>
                 </figure>
             </div>
             <div class="cas-suite">
@@ -612,9 +613,11 @@
             </div>
             <div class="travaux-texte">
                 <div><h3>Blast wave propagation</h3>
+                        <ul class="outils"><li>OpenFOAM</li><li>Compressible</li><li>Python</li></ul>
                         <p>3D transient simulation of a charge detonation and the propagation of the resulting wave: compressible gas dynamics, overpressure fields and thermal effects. Automated Python post-processing.</p>
                         <p class="cadre-travail">Student engineering project, ISAE-ENSMA</p></div>
                 <div><h3>Hydrodynamics and free-surface flows</h3>
+                        <ul class="outils"><li>Free surface</li><li>Droplet</li><li>Obstacle wake</li><li>Wave impact</li><li>Fluid–structure interaction</li><li>LIF and PIV measurements</li></ul>
                         <p>Numerical modelling of hydraulic flows: droplet dynamics, vortices in the wake of obstacles, wave impact on structures.</p>
                         <p>An LIF and PIV measurement campaign was run in parallel on the same topic, and I supported it: working on both the numerical and the experimental side changes the way you read a simulation result.</p>
                         <p class="cadre-travail">Research work, University of Ottawa</p></div>
