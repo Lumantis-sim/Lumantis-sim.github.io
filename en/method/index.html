@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method, ways of working and FAQ | Lumantis</title>
+<meta name="description" content="How a CFD study runs, from scoping to report. The three ways of working, practical information and answers to frequently asked questions.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/method/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/methode/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/method/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/methode/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/method/">
+<meta property="og:title" content="Method, ways of working and FAQ | Lumantis">
+<meta property="og:description" content="How a CFD study runs, from scoping to report. The three ways of working, practical information and answers to frequently asked questions.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-method.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "How a study runs",
+    "description": "How a CFD study runs, from scoping to report. The three ways of working, practical information and answers to frequently asked questions.",
+    "url": "https://lumantis-sim.github.io/en/method/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Method",
+        "item": "https://lumantis-sim.github.io/en/method/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/services/">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/" aria-current="page">Method</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/methode/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/methode/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/services/">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/" aria-current="page">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/methode/" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Method</span></nav>
+            <h1>How a study runs</h1>
+            <p class="chapeau">A CFD result depends on its assumptions as much as on the software. They are written down in the quote, every result is checked before it reaches you, and you are kept informed of progress throughout the study.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/case-study/">See a sample study</a>
+            </div>
+            <ul class="preuves">
+                <li>Numerical uncertainty quantified in every report</li>
+                <li>Reports in English or French</li>
+                <li>Open-source software: no licence costs passed on</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="etapes" aria-labelledby="titre-etapes">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-etapes">The four steps</h2>
+            </div>
+            <ol class="etapes">
+                <li>
+                    <h3>Scoping and quote</h3>
+                    <p>You describe the need in a few lines. I come back to you with my questions, then a fixed quote: assumptions, deliverables, lead time.</p>
+                    <span class="engagement">Quick reply</span>
+                </li>
+                <li>
+                    <h3>Data and model</h3>
+                    <p>Geometry, operating conditions and available measurements become a digital model, meshed and then checked.</p>
+                    <span class="engagement">Mesh sensitivity test</span>
+                </li>
+                <li>
+                    <h3>Simulation and checks</h3>
+                    <p>Simulation, then checks of convergence, balances and, where they exist, measurements.</p>
+                    <span class="engagement">Numerical uncertainty quantified</span>
+                </li>
+                <li>
+                    <h3>Report and debrief</h3>
+                    <p>A clear report, in English or French, the result files and a meeting to discuss them.</p>
+                    <span class="engagement">Results in open formats</span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="formules" aria-labelledby="titre-formules">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-formules">Three ways of working</h2>
+            </div>
+            <div class="formats">
+                <article class="format">
+                    <h3>Day rate</h3>
+                    <p>You keep control of the project and of the relationship with your client; I bring the simulation capacity.</p>
+                    <p class="pour">For workload peaks and tight deadlines.</p>
+                </article>
+                <article class="format">
+                    <h3>Fixed price</h3>
+                    <p>Written scope, assumptions and limits made explicit, fixed quote, then a report you can use. 30% deposit on order.</p>
+                    <p class="pour">For a study with a stable, well-defined scope.</p>
+                </article>
+                <article class="format">
+                    <h3>For a product range</h3>
+                    <p>A simulation protocol set on a first model, then applied identically to the next ones, so your products remain comparable. Lower rate from the second model onwards.</p>
+                    <p class="pour">For manufacturers characterising several products.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pratique" aria-labelledby="titre-pratique">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-pratique">Practical information</h2>
+            </div>
+            <dl class="cadre-pro">
+                <div>
+                    <dt>Registration</dt>
+                    <dd>SIRET 105 448 096 00013</dd>
+                </div>
+                <div>
+                    <dt>Confidentiality</dt>
+                    <dd>Happy to sign an NDA</dd>
+                </div>
+                <div>
+                    <dt>Software</dt>
+                    <dd>Open-source tools (OpenFOAM, ParaView, Python), no licence costs passed on</dd>
+                </div>
+                <div>
+                    <dt>Invoicing</dt>
+                    <dd>VAT not applicable, art. 293 B of the French tax code</dd>
+                </div>
+                <div>
+                    <dt>Area covered</dt>
+                    <dd>Paris region and remote</dd>
+                </div>
+                <div>
+                    <dt>Response</dt>
+                    <dd>Quick, for every request</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="titre-questions">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-questions">Frequently asked questions</h2>
+            </div>
+            <div class="questions">
+                <details>
+                    <summary>What data do I need to provide?</summary>
+                    <p>The geometry (CAD, drawings or 3D model), the operating conditions (flow rates, pressures, temperatures, fluid properties) and, if you have them, measurements for comparison. We draw up the list together during scoping; a missing piece of data becomes a written assumption, never a guess. The details are in the note <a href="/en/notes/cfd-quote-what-to-send/">Quoting a CFD study: what to prepare</a>.</p>
+                </details>
+                <details>
+                    <summary>How long does a study take?</summary>
+                    <p>I reply quickly to every request. The lead time depends on the amount of computation and on my workload at the time; it is agreed with you in the quote. As an independent, I can organise myself to move fast, and I keep you informed of progress throughout.</p>
+                </details>
+                <details>
+                    <summary>Which software do you use?</summary>
+                    <p>For the simulations, mainly OpenFOAM: a reference code, used in industry as well as research, and open source. No licence costs are passed on, simulations are reproducible and the case files can be handed over to you. Around the simulations, I write my own tools in Python and C++ (preparation, post-processing, reports), and I use Cantera for combustion chemistry. Results are delivered in open formats, readable with ParaView. Benefits and limits are in the note <a href="/en/notes/openfoam-industrial-study/">OpenFOAM for an industrial study</a>.</p>
+                </details>
+                <details>
+                    <summary>How do I know whether a simulation result is reliable?</summary>
+                    <p>Every study checks convergence, closes the mass and energy balances and measures the effect of the mesh on the results. The report gives a numerical uncertainty for the key quantities and, where measurements exist, compares them with the simulation. You then know what comes from the model and what comes from the numerics: the <a href="/en/validation/">validation cases</a> are two examples. The method is explained in the note <a href="/en/notes/numerical-uncertainty-gci/">Numerical uncertainty: the GCI method</a>.</p>
+                </details>
+                <details>
+                    <summary>Can you check a calculation done by someone else?</summary>
+                    <p>Yes. I go through the case setup, convergence, balances and mesh sensitivity, then give you a written opinion: what the calculation allows you to conclude, its limits, and the points to rework, if any. The questions I ask are in the note <a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report</a>.</p>
+                </details>
+                <details>
+                    <summary>I manufacture air distribution products: can you characterise a range?</summary>
+                    <p>Yes: pressure loss versus flow rate, K coefficient, velocities, flow distribution and discharge directions, from your CAD files (STEP). The protocol is set and validated on a first model, then applied identically to the next ones so that your products remain comparable. Why the definition of K matters: <a href="/en/notes/pressure-loss-coefficient-k/">the note on the K coefficient</a>.</p>
+                </details>
+                <details>
+                    <summary>Does my data stay confidential?</summary>
+                    <p>Yes. I sign a non-disclosure agreement if you wish, your data is used only for your study, and it is deleted at the end of the project on request. If your security policy requires it, we decide together where the simulations run.</p>
+                </details>
+                <details>
+                    <summary>What language are the reports in?</summary>
+                    <p>English or French, your choice.</p>
+                </details>
+                <details>
+                    <summary>What if my problem is outside your scope?</summary>
+                    <p>I tell you at the scoping stage. A quick “this isn't for me” is better than a badly run study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Where to go next</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/en/validation/">Validation<span>Two calculations compared with published measurements, with their differences.</span></a></li>
+                <li><a href="/en/services/">Services<span>Ten topics: the question asked, what you receive, the closest published case.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

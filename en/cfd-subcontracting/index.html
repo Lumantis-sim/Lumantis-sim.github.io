@@ -70,6 +70,12 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "Services",
+        "item": "https://lumantis-sim.github.io/en/services/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "CFD subcontracting",
         "item": "https://lumantis-sim.github.io/en/cfd-subcontracting/"
       }
@@ -89,11 +95,11 @@
             <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
         </a>
         <nav class="navigation" aria-label="Main navigation">
-            <a href="/en/#prestations">Services</a>
-            <a href="/en/#demonstration">Case study</a>
-            <a href="/en/#validation">Validation</a>
+            <a href="/en/services/" aria-current="true">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/">Method</a>
+            <a href="/en/about/">About</a>
             <a href="/en/notes/">Notes</a>
-            <a href="/en/#apropos">About</a>
             <a href="/sous-traitance-cfd/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
@@ -105,12 +111,12 @@
         </button>
     </div>
     <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
-        <a href="/en/#prestations">Services</a>
-        <a href="/en/#demonstration">Case study</a>
-        <a href="/en/#validation">Validation case</a>
-        <a href="/en/#methode">Method</a>
-        <a href="/en/notes/">Technical notes</a>
-        <a href="/en/#apropos">About</a>
+        <a href="/en/services/" aria-current="true">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/sous-traitance-cfd/" lang="fr" hreflang="fr" title="Version française">FR</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -119,12 +125,12 @@
 
     <section class="service-intro">
         <div class="conteneur">
-            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">CFD subcontracting</span></nav>
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/services/">Services</a> › <span aria-current="page">CFD subcontracting</span></nav>
             <h1>CFD subcontracting for engineering firms</h1>
             <p class="chapeau">You have a CFD study to deliver and not enough time or people to do it. I take on all or part of the simulation work in OpenFOAM, and you stay in charge of the project.</p>
             <div class="actions">
                 <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20subcontracting&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
-                <a class="bouton bouton-clair" href="/en/#demonstration">See the case study</a>
+                <a class="bouton bouton-clair" href="/en/case-study/">See the case study</a>
             </div>
         </div>
     </section>
@@ -185,7 +191,7 @@
                 <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Open the full-size image">
                     <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Zones too cold and too warm at the three rack heights, in summer and winter" width="1400" height="779" loading="lazy" decoding="async"></picture>
                 </a>
-                <figcaption>A figure from a report, taken from the <a href="/en/#demonstration">case study</a> (fictitious case, labels in French).</figcaption>
+                <figcaption>A figure from a report, taken from the <a href="/en/case-study/">case study</a> (fictitious case, labels in French).</figcaption>
             </figure>
             </div>
         </div>
@@ -265,6 +271,10 @@
                 <li><a href="/en/data-centre-cooling/">Data centres</a></li>
                 <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
                 <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
                 <li><a href="/en/notes/">Technical notes</a></li>
                 <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
             </ul>
@@ -279,7 +289,7 @@
                 <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
                 <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
-                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
                 <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>

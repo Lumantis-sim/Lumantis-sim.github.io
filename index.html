@@ -10,6 +10,26 @@
 <meta name="author" content="Raoutsi Gueddoura">
 <meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
+<script>
+/* Anciennes ancres de l'accueil : elles mènent aux pages dédiées. */
+(function () {
+    var pages = {
+        'demonstration': '/etude-de-cas/',
+        'validation': '/validation/',
+        'methode': '/methode/',
+        'apropos': '/a-propos/',
+        'travaux': '/a-propos/#travaux',
+        'questions': '/methode/#questions',
+        'methode-formats': '/methode/#formules'
+    };
+    function rediriger() {
+        var page = pages[location.hash.slice(1)];
+        if (page) location.replace(page);
+    }
+    rediriger();
+    window.addEventListener('hashchange', rediriger);
+})();
+</script>
 <link rel="canonical" href="https://lumantis-sim.github.io/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/">
 <link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/">
@@ -34,7 +54,6 @@
 
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
-<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
 </head>
 <body class="accueil-page">
 
@@ -47,11 +66,10 @@
             <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
         </a>
         <nav class="navigation" aria-label="Navigation principale">
-            <a href="#prestations" data-section>Prestations</a>
-            <a href="#demonstration" data-section>Étude de cas</a>
-            <a href="#validation" data-section>Validation</a>
-            <a href="#methode" data-section>Méthode</a>
-            <a href="#apropos" data-section>À propos</a>
+            <a href="/prestations/">Prestations</a>
+            <a href="/etude-de-cas/">Étude de cas</a>
+            <a href="/methode/">Méthode</a>
+            <a href="/a-propos/">À propos</a>
             <a href="/notes/">Notes</a>
             <a href="/en/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -64,13 +82,12 @@
         </button>
     </div>
     <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
-        <a href="#prestations">Prestations</a>
-        <a href="#demonstration">Étude de cas</a>
-        <a href="#validation">Cas de validation</a>
-        <a href="#methode">Méthode</a>
-        <a href="#apropos">À propos</a>
-        <a href="#travaux">Travaux</a>
-        <a href="/notes/">Notes techniques</a>
+        <a href="/prestations/">Prestations</a>
+        <a href="/etude-de-cas/">Étude de cas</a>
+        <a href="/methode/">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/" lang="en" hreflang="en" title="English version">EN</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -81,24 +98,17 @@
         <div class="conteneur">
             <div class="accueil-grille">
             <div class="accueil-texte">
-            <h1 id="titre-accueil">Simulation CFD, en renfort de vos équipes</h1>
-            <p class="chapeau">Ingénieur ISAE-ENSMA indépendant, je prends en charge vos simulations d'écoulements, de transferts de chaleur et d'aéraulique, du maillage au rapport. Pour les bureaux d'études et les industriels qui veulent absorber un pic de charge, ajouter une compétence en simulation à leurs équipes ou faire vérifier un calcul.</p>
-            <div class="actions">
-                <a class="bouton" href="#contact">Décrire votre besoin</a>
-                <a class="bouton bouton-clair" href="#demonstration">Voir l'étude de cas</a>
-            </div>
-            <ul class="preuves">
-                <li>Incertitude numérique chiffrée dans chaque rapport</li>
-                <li>Rapports en français ou en anglais</li>
-                <li>Logiciels libres : aucune licence refacturée</li>
-            </ul>
-            <p class="precision">Basé à Montesson (78), j'interviens en Île-de-France et à distance, et je réponds rapidement à chaque demande.</p>
-
+                <h1 id="titre-accueil">Simulation d'écoulements et de chaleur, pour vos produits et vos locaux</h1>
+                <p class="chapeau">Ingénieur ISAE-ENSMA indépendant, je fais de la simulation numérique des écoulements (CFD) pour des industriels et des bureaux d'études. Vous voyez ce qui se passe dans votre produit ou votre local avant de fabriquer ou de lancer des travaux.</p>
+                <div class="actions">
+                    <a class="bouton" href="#contact">Décrire votre besoin</a>
+                    <a class="bouton bouton-clair" href="/etude-de-cas/">Voir un exemple d'étude</a>
+                </div>
             </div>
 
             <figure class="sonde" id="sonde">
                 <div class="sonde-tete">
-                    <p class="sonde-titre">Un exemple : la coupe verticale d'un local de stockage<span>Tirée de l'étude de cas ci-dessous (cas fictif) : 12 m de long, 4,5 m de haut, consigne de 22 ± 3 °C</span></p>
+                    <p class="sonde-titre" id="sonde-aide">Coupe d'un local de stockage (cas fictif). Touchez-la pour lire la température.<span class="invisible"> Au clavier, déplacez la sonde avec les flèches.</span></p>
                     <div class="saisons" role="group" aria-label="Saison affichée">
                         <button type="button" data-saison="ete" aria-pressed="true">Été</button>
                         <button type="button" data-saison="hiver" aria-pressed="false">Hiver</button>
@@ -133,1013 +143,147 @@
                             <span style="left:71.43%">25</span>
                             <span style="left:100%">29 °C</span>
                         </div>
-                        <p class="echelle-legende">Encadré : plage de consigne, 19 à 25 °C</p>
                     </div>
-                    <p class="sonde-aide" id="sonde-aide">Chaque point du local a une température. Passez la souris sur la coupe, ou touchez-la, pour la lire comme avec une sonde. Au clavier, déplacez la sonde avec les flèches.</p>
                     <p class="invisible" aria-live="polite" id="sondeAnnonce"></p>
                 </figcaption>
             </figure>
-        </div>
+            </div>
         </div>
     </section>
 
     <section class="section fond-ivoire" id="prestations" aria-labelledby="titre-prestations">
         <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-prestations">Ce que je prends en charge</h2>
-                <p>Partez de votre situation. Chaque sujet s'ouvre sur la question à laquelle le calcul répond, ce que vous recevez et le cas publié le plus proche.</p>
-            </div>
-            <div class="explorateur">
-                <h3 class="situation">Vous fabriquez un produit</h3>
-                <h4 class="sujet"><button type="button" id="sujet-grilles" aria-expanded="true" aria-controls="fiche-grilles">Grilles et bouches de soufflage</button></h4>
-                <div class="sujet-fiche" id="fiche-grilles" role="group" aria-labelledby="sujet-grilles">
-                    <p class="sujet-question">Quelle perte de charge et quel jet, sans passer chaque référence au banc ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Montage de calcul : gaine droite en amont, bouche, grand volume en aval, jet ; K est calculé à partir de la perte de charge et de la vitesse dans la section de référence</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="14" y="22">Montage de calcul</text>
-                                <rect class="pointille" x="172" y="36" width="256" height="190"/>
-                                <text x="420" y="54" text-anchor="end">grand volume en aval</text>
-                                <rect class="gaine" x="14" y="104" width="152" height="56"/>
-                                <path class="fl-neutre" d="M30 132 h30" marker-end="url(#sc-gri-neutre)"/>
-                                <path class="fl-neutre" d="M78 132 h30" marker-end="url(#sc-gri-neutre)"/>
-                                <path class="fl-neutre" d="M126 132 h26" marker-end="url(#sc-gri-neutre)"/>
-                                <text x="14" y="178">gaine droite en amont</text>
-                                <polygon class="zone-froide" points="174,110 364,82 364,182 174,154"/>
-                                <path class="fl-froid" d="M178 132 H352" marker-end="url(#sc-gri-froid)"/>
-                                <rect x="165" y="100" width="9" height="64" fill="var(--encre)"/>
-                                <line x1="166" y1="112" x2="173" y2="116" stroke="var(--plaque)" stroke-width="1.2"/>
-                                <line x1="166" y1="126" x2="173" y2="130" stroke="var(--plaque)" stroke-width="1.2"/>
-                                <line x1="166" y1="140" x2="173" y2="144" stroke="var(--plaque)" stroke-width="1.2"/>
-                                <line x1="166" y1="154" x2="173" y2="158" stroke="var(--plaque)" stroke-width="1.2"/>
-                                <text class="fort" x="170" y="92" text-anchor="middle">bouche</text>
-                                <circle cx="62" cy="104" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <text class="fort" x="62" y="92" text-anchor="middle">p₁</text>
-                                <circle cx="398" cy="206" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <text class="fort" x="384" y="210" text-anchor="end">p₂</text>
-                                <path class="fl-froid" d="M176 196 H362" marker-start="url(#sc-gri-froid)" marker-end="url(#sc-gri-froid)" style="stroke-width:1.2"/>
-                                <text class="froid" x="268" y="214" text-anchor="middle">portée du jet</text>
-                                <text class="fort" x="14" y="214" style="font-size:14px">K = Δp / (½ ρ v²)</text>
-                                <text x="14" y="232">Δp = p₁ − p₂</text>
-                                <text x="14" y="250">v : vitesse dans la section de référence</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>La courbe de perte de charge et sa loi, le coefficient K avec sa section de référence, la direction et la portée du jet.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="/exemple-grille-a-lames/">Exemple de calcul : grille à lames</a>. Grille fictive, en 2D : K vaut 1,61 avec des lames droites et 2,84 avec des lames à 30°.</dd>
-                            </div>
-                        </dl>
+            <div class="section-tete"><h2 id="titre-prestations">Quelle est votre situation&nbsp;?</h2></div>
+            <div class="situations">
+                <div class="situation-bloc">
+                    <div>
+                        <h3>Vous fabriquez un produit</h3>
+                        <p>Je calcule son comportement à partir de votre CAO, avant le prototype ou en complément des essais.</p>
                     </div>
-                    <a class="bouton bouton-clair" href="/caracterisation-grilles-bouches/">Voir la prestation<span class="invisible"> : Grilles et bouches de soufflage</span></a>
+                    <ul>
+                        <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage</a></li>
+                        <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                        <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                        <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                        <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                    </ul>
                 </div>
-                <h4 class="sujet"><button type="button" id="sujet-thermique" aria-expanded="false" aria-controls="fiche-thermique">Thermique et refroidissement</button></h4>
-                <div class="sujet-fiche" id="fiche-thermique" role="group" aria-labelledby="sujet-thermique" hidden>
-                    <p class="sujet-question">Où sont les points chauds, et quelle solution les fait baisser ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 262" role="img" aria-labelledby="sc-the-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-the-titre">Armoire ventilée : l'air entre en bas, passe le long des composants et sort par le ventilateur ; la chaleur traverse aussi la plaque</title><defs><marker id="sc-the-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-the-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-the-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="70" y="22">Armoire ventilée, vue en coupe</text>
-                                <rect x="70" y="36" width="300" height="200" fill="var(--plaque)"/>
-                                <path class="trait" d="M70 190 V36 H370 V52 M370 84 V236 H70 V220"/>
-                                <text class="froid fort" x="8" y="168">entrée</text><text class="froid fort" x="8" y="184">d'air</text>
-                                <path class="fl-froid" d="M14 198 H62" marker-end="url(#sc-the-froid)"/>
-                                <path class="fl-froid" d="M14 212 H62" marker-end="url(#sc-the-froid)"/>
-                                <rect class="solide" x="196" y="60" width="12" height="150"/>
-                                <rect x="208" y="76" width="46" height="34" fill="var(--chaud)" fill-opacity="0.85"/>
-                                <rect x="208" y="146" width="46" height="34" fill="var(--chaud)" fill-opacity="0.45"/>
-                                <circle cx="236" cy="86" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-                                <path class="guide" d="M242 84 L 266 76"/>
-                                <text class="chaud fort" x="270" y="78">point chaud</text>
-                                <text x="262" y="168">composants</text>
-                                <text x="202" y="228" text-anchor="middle">plaque (conduction)</text>
-                                <path class="fl-froid" d="M88 205 C 200 216, 320 214, 344 170"/>
-                                <path class="fl-chaud" d="M344 170 C 354 140, 354 104, 358 86" marker-end="url(#sc-the-chaud)"/>
-                                <circle cx="370" cy="68" r="13" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
-                                <path d="M370 68 L370 57 M370 68 L380 74 M370 68 L360 74" stroke="var(--encre)" stroke-width="2.2" stroke-linecap="round"/>
-                                <path class="fl-chaud" d="M386 62 H428" marker-end="url(#sc-the-chaud)"/>
-                                <path class="fl-chaud" d="M386 74 H428" marker-end="url(#sc-the-chaud)"/>
-                                <text class="chaud fort" x="432" y="46" text-anchor="end">sortie</text>
-                                <text class="fort" x="70" y="256">fluide et solide calculés ensemble</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>Un tableau qui compare les solutions, incertitude comprise, les champs de température et de vitesse, et les contrôles du calcul.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#validation">Cavité en convection naturelle</a>. Un transfert de chaleur calculé sur trois maillages, puis comparé à des mesures.</dd>
-                            </div>
-                        </dl>
+                <div class="situation-bloc">
+                    <div>
+                        <h3>Vous concevez ou exploitez un local</h3>
+                        <p>Je montre où passent l'air et la chaleur, et ce que changerait une modification.</p>
                     </div>
-                    <a class="bouton bouton-clair" href="/simulation-thermique-refroidissement/">Voir la prestation<span class="invisible"> : Thermique et refroidissement</span></a>
+                    <ul>
+                        <li><a href="/etude-aeraulique-entrepot/">Entrepôts et locaux de stockage</a></li>
+                        <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                        <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                    </ul>
                 </div>
-                <h4 class="sujet"><button type="button" id="sujet-captage" aria-expanded="false" aria-controls="fiche-captage">Captage des polluants</button></h4>
-                <div class="sujet-fiche" id="fiche-captage" role="group" aria-labelledby="sujet-captage" hidden>
-                    <p class="sujet-question">Le captage tient-il au poste réel, courants d'air compris ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 400 256" role="img" aria-labelledby="sc-cap-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-cap-titre">Sorbonne en coupe : l'air est aspiré par l'ouverture et extrait en haut, le polluant monte de la source vers l'extraction ; un tourbillon peut ramener une partie du polluant vers la zone respiratoire de l'opérateur</title><defs><marker id="sc-cap-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-cap-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-cap-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="20" y="22">Sorbonne de laboratoire, vue en coupe</text>
-                                <rect x="220" y="40" width="140" height="160" fill="var(--plaque)"/>
-                                <path class="trait" d="M220 118 V40 H270 M310 40 H360 V200"/>
-                                <rect class="gaine" x="270" y="12" width="40" height="28"/>
-                                <path class="fl-chaud" d="M290 34 V6" marker-end="url(#sc-cap-chaud)"/>
-                                <text class="chaud fort" x="318" y="26">extraction</text>
-                                <line x1="220" y1="40" x2="220" y2="118" stroke="var(--encre)" stroke-width="3.4"/>
-                                <text x="228" y="58">vitre</text>
-                                <rect x="220" y="200" width="140" height="46" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <line x1="220" y1="200" x2="360" y2="200" stroke="var(--encre)" stroke-width="2"/>
-                                <path class="fl-neutre" d="M176 140 H232" marker-end="url(#sc-cap-neutre)"/>
-                                <path class="fl-neutre" d="M176 164 H232" marker-end="url(#sc-cap-neutre)"/>
-                                <path class="fl-neutre" d="M176 188 H232" marker-end="url(#sc-cap-neutre)"/>
-                                <text x="170" y="222" text-anchor="middle">air aspiré</text>
-                                <rect x="320" y="178" width="16" height="22" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <path class="zone-chaude" d="M316 176 C 300 140, 304 96, 286 50 L 300 46 C 318 96, 336 140, 340 176 Z"/>
-                                <path class="fl-chaud" d="M328 174 C 326 136, 306 92, 292 50" marker-end="url(#sc-cap-chaud)"/>
-                                <text class="fort" x="316" y="194" text-anchor="end">source</text>
-                                <path class="fl-chaud" d="M226 124 C 196 116, 156 108, 124 104" marker-end="url(#sc-cap-chaud)"/>
-                                <text class="chaud fort" x="126" y="90">fuite possible</text>
-                                <circle class="pointille" cx="96" cy="104" r="25"/>
-                                <circle cx="92" cy="104" r="12" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <rect x="72" y="120" width="40" height="126" rx="10" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <path class="guide" d="M82 60 L 90 78"/><text x="20" y="54">zone respiratoire</text>
-                                <line x1="20" y1="246" x2="380" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>La concentration au niveau du visage de l'opérateur, les trajets du polluant et les fuites, et l'effet de plusieurs débits.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#validation">Cavité en convection naturelle</a>. Un écoulement d'air comparé à des profils de vitesse mesurés.</dd>
-                            </div>
-                        </dl>
+                <div class="situation-bloc">
+                    <div>
+                        <h3>Vous avez un calcul à faire ou à relire</h3>
+                        <p>Je prends en charge tout ou partie du calcul, ou je vérifie celui que vous avez déjà.</p>
                     </div>
-                    <a class="bouton bouton-clair" href="/captage-polluants-sorbonnes/">Voir la prestation<span class="invisible"> : Captage des polluants</span></a>
-                </div>
-                <h4 class="sujet"><button type="button" id="sujet-dispositifs" aria-expanded="false" aria-controls="fiche-dispositifs">Dispositifs médicaux</button></h4>
-                <div class="sujet-fiche" id="fiche-dispositifs" role="group" aria-labelledby="sujet-dispositifs" hidden>
-                    <p class="sujet-question">Comment le fluide traverse-t-il l'appareil, et où vont les particules ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 480 182" role="img" aria-labelledby="sc-bus-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-bus-titre">Buse de référence FDA à l'échelle : conduite de 12 mm, cône convergent de 20 degrés, col de 4 mm de diamètre et 40 mm de long, élargissement brusque vers 12 mm où se forme un jet ; positions des profils mesurés</title><defs><marker id="sc-bus-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-bus-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-bus-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="14" y="22">Buse de référence FDA (à l'échelle)</text>
-                                <polygon class="zone-froide" points="14,86 74,86 165,102 325,102 325,86 465,86 465,134 325,134 325,118 165,118 74,134 14,134"/>
-                                <polygon points="325,102 460,97 460,123 325,118" fill="var(--froid)" fill-opacity="0.28"/>
-                                <line class="pointille" x1="10" y1="110" x2="470" y2="110"/>
-                                <path class="trait" d="M14 86 H74 L165 102 H325 V86 H465" style="stroke-width:2.4"/>
-                                <path class="trait" d="M14 134 H74 L165 118 H325 V134 H465" style="stroke-width:2.4"/>
-                                <path class="fl-neutre" d="M20 110 H60" marker-end="url(#sc-bus-neutre)"/>
-                                <path class="fl-froid" d="M330 110 H452" marker-end="url(#sc-bus-froid)"/>
-                                <path class="fl-neutre" d="M440 92 C 400 88, 350 89, 334 95" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
-                                <path class="fl-neutre" d="M440 128 C 400 132, 350 131, 334 125" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
-                                <text class="fort" x="44" y="78" text-anchor="middle">Ø 12 mm</text>
-                                <text x="112" y="80" >cône de 20°</text>
-                                <text class="fort" x="240" y="164" text-anchor="middle">col : Ø 4 mm, 40 mm de long</text>
-                                <path class="guide" d="M325 84 L 325 62"/><text x="325" y="56" text-anchor="middle">élargissement brusque</text>
-                                <text class="froid fort" x="400" y="80" text-anchor="middle">jet</text>
-                                <line class="guide" x1="69" y1="140" x2="69" y2="148"/><line class="guide" x1="133" y1="140" x2="133" y2="148"/><line class="guide" x1="245" y1="140" x2="245" y2="148"/><line class="guide" x1="293" y1="140" x2="293" y2="148"/><line class="guide" x1="325" y1="140" x2="325" y2="148"/><line class="guide" x1="357" y1="140" x2="357" y2="148"/><line class="guide" x1="389" y1="140" x2="389" y2="148"/><line class="guide" x1="421" y1="140" x2="421" y2="148"/><line class="guide" x1="453" y1="140" x2="453" y2="148"/>
-                                <text x="470" y="164" text-anchor="end">profils mesurés (PIV)</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>Le champ de vitesse et la perte de charge, les zones de recirculation, et selon l'appareil la trajectoire des particules ou le cisaillement.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="/validation-buse/">Buse de référence de la FDA</a>. Un cas public, mesuré par trois laboratoires indépendants.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/simulation-dispositifs-medicaux/">Voir la prestation<span class="invisible"> : Dispositifs médicaux</span></a>
-                </div>
-                <h4 class="sujet"><button type="button" id="sujet-combustion" aria-expanded="false" aria-controls="fiche-combustion">Combustion</button></h4>
-                <div class="sujet-fiche" id="fiche-combustion" role="group" aria-labelledby="sujet-combustion" hidden>
-                    <p class="sujet-question">La flamme tient-elle dans ce foyer, et que produit-elle ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 540 252" role="img" aria-labelledby="sc-com-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-com-titre">Brûleur et foyer en coupe : combustible au centre, air autour, flamme dans le foyer, recirculation des fumées le long des parois, sortie des fumées ; on compare la longueur de flamme à celle du foyer</title><defs><marker id="sc-com-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-com-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-com-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="20" y="22">Brûleur et foyer, vue en coupe</text>
-                                <rect x="110" y="50" width="320" height="150" fill="var(--plaque)"/>
-                                <path class="trait" d="M110 116 V50 H430 V108 M430 152 V200 H110 V144" style="stroke-width:3"/>
-                                <rect class="gaine" x="20" y="125" width="90" height="10"/>
-                                <rect class="gaine" x="34" y="108" width="76" height="10"/>
-                                <rect class="gaine" x="34" y="142" width="76" height="10"/>
-                                <text class="fort" x="20" y="100">air</text>
-                                <text class="fort" x="20" y="176">combustible</text>
-                                <path class="guide" d="M30 162 L 40 136"/>
-                                <path d="M112 130 C 150 102, 250 106, 318 130 C 250 154, 150 158, 112 130 Z" fill="var(--chaud)" fill-opacity="0.32"/>
-                                <path d="M114 130 C 150 114, 210 116, 252 130 C 210 144, 150 146, 114 130 Z" fill="var(--chaud)" fill-opacity="0.55"/>
-                                <ellipse cx="284" cy="130" rx="22" ry="9" fill="none" stroke="var(--chaud)" stroke-width="1.6" stroke-dasharray="3 3"/>
-                                <text class="chaud fort" x="284" y="98" text-anchor="middle">zone la plus chaude : NOx</text>
-                                <path class="fl-neutre" d="M400 66 C 310 76, 170 80, 130 96" marker-end="url(#sc-com-neutre)"/>
-                                <path class="fl-neutre" d="M400 194 C 310 204, 170 200, 130 164" marker-end="url(#sc-com-neutre)"/>
-                                <text x="270" y="70" text-anchor="middle">recirculation des fumées</text>
-                                <path class="fl-chaud" d="M330 130 H462" marker-end="url(#sc-com-chaud)"/>
-                                <path class="fl-chaud" d="M420 118 H462" marker-end="url(#sc-com-chaud)"/>
-                                <path class="fl-chaud" d="M420 142 H462" marker-end="url(#sc-com-chaud)"/>
-                                <text class="chaud fort" x="470" y="110">fumées</text>
-                                <path class="fl-chaud" d="M114 220 H316" marker-start="url(#sc-com-chaud)" marker-end="url(#sc-com-chaud)" style="stroke-width:1.2"/>
-                                <text class="chaud" x="215" y="214" text-anchor="middle">longueur de flamme</text>
-                                <path class="fl-neutre" d="M112 244 H428" marker-start="url(#sc-com-neutre)" marker-end="url(#sc-com-neutre)" style="stroke-width:1.2"/>
-                                <text x="270" y="238" text-anchor="middle">longueur du foyer</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>La forme et la longueur de la flamme, les températures et les flux aux parois, et des indicateurs de NOx et de CO pour comparer des variantes.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#validation">Cavité en convection naturelle</a>. Un calcul thermique contrôlé de bout en bout : maillage, bilan d'énergie, mesures.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/simulation-combustion-bruleurs/">Voir la prestation<span class="invisible"> : Combustion</span></a>
-                </div>
-                <h3 class="situation">Vous concevez ou exploitez un local</h3>
-                <h4 class="sujet"><button type="button" id="sujet-entrepots" aria-expanded="false" aria-controls="fiche-entrepots">Entrepôts et locaux de stockage</button></h4>
-                <div class="sujet-fiche" id="fiche-entrepots" role="group" aria-labelledby="sujet-entrepots" hidden>
-                    <p class="sujet-question">Où l'air sort-il de la consigne, et pourquoi ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-ent-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-ent-titre">Schéma du modèle : soufflage en hauteur, reprise en partie basse, deux rangées de racks et sondes à surveiller</title><defs><marker id="sc-ent-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-ent-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-ent-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="20" y="22">Coupe verticale du local</text>
-                                <rect class="contour" x="20" y="36" width="400" height="204"/>
-                                <rect class="zone-chaude" x="21" y="37" width="398" height="38"/>
-                                <text class="chaud" x="220" y="61" text-anchor="middle">air chaud sous la toiture</text>
-                                <rect x="20" y="88" width="7" height="20" fill="var(--soufflage)"/>
-                                <text class="vert fort" x="34" y="96">soufflage</text>
-                                <path class="fl-froid" d="M30 104 C 110 102, 196 112, 220 196" marker-end="url(#sc-ent-froid)"/>
-                                <rect class="rack" x="118" y="124" width="50" height="116"/>
-                                <line class="guide" x1="118" y1="163" x2="168" y2="163"/><line class="guide" x1="118" y1="201" x2="168" y2="201"/>
-                                <rect class="rack" x="272" y="124" width="50" height="116"/>
-                                <line class="guide" x1="272" y1="163" x2="322" y2="163"/><line class="guide" x1="272" y1="201" x2="322" y2="201"/>
-                                <rect x="413" y="206" width="7" height="26" fill="#4a5462"/>
-                                <text class="fort" x="405" y="200" text-anchor="end">reprise</text>
-                                <circle cx="112" cy="134" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <circle cx="112" cy="228" r="4.5" fill="var(--froid)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <circle cx="264" cy="134" r="4.5" fill="var(--chaud)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <circle cx="264" cy="228" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <path class="guide" d="M268 130 L 292 104"/>
-                                <text x="414" y="100" text-anchor="end">sondes à surveiller</text>
-                                <line x1="20" y1="240" x2="420" y2="240" stroke="var(--encre)" stroke-width="2.6"/>
-                                <text x="143" y="258" text-anchor="middle">racks</text>
-                                <text x="297" y="258" text-anchor="middle">racks</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>Les cartes de température pour chaque saison, la part d'air hors consigne autour des produits, et les points à surveiller lors de la cartographie.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#demonstration">Étude de cas : local de stockage</a>. En hiver, 7 °C d'écart entre le sol et le plafond, que la régulation sur la reprise ne voit pas.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/etude-aeraulique-entrepot/">Voir la prestation<span class="invisible"> : Entrepôts et locaux de stockage</span></a>
-                </div>
-                <h4 class="sujet"><button type="button" id="sujet-sante" aria-expanded="false" aria-controls="fiche-sante">Air en milieu de santé</button></h4>
-                <div class="sujet-fiche" id="fiche-sante" role="group" aria-labelledby="sujet-sante" hidden>
-                    <p class="sujet-question">Que reste-t-il de la zone protégée une fois la salle équipée ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 516 258" role="img" aria-labelledby="sc-san-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-san-titre">Bloc opératoire en coupe : le plafond soufflant envoie de l'air propre vers la table, la lampe et la chaleur de l'équipe dévient l'écoulement, les particules émises par l'équipe sont entraînées vers les reprises</title><defs><marker id="sc-san-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-san-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-san-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="20" y="22">Bloc opératoire, vue en coupe</text>
-                                <rect class="contour" x="20" y="36" width="320" height="210"/>
-                                <polygon class="zone-froide" points="120,46 240,46 228,178 132,178"/>
-                                <rect x="120" y="36" width="120" height="10" fill="var(--soufflage)"/>
-                                <path class="guide" d="M240 41 H348"/><text class="vert fort" x="352" y="45">plafond soufflant</text>
-                                <path class="fl-froid" d="M140 54 V166" marker-end="url(#sc-san-froid)"/>
-                                <path class="fl-froid" d="M220 54 V166" marker-end="url(#sc-san-froid)"/>
-                                <path class="fl-froid" d="M180 112 V166" marker-end="url(#sc-san-froid)"/>
-                                <path class="fl-chaud" d="M180 95 C 175 86, 188 80, 181 66" style="stroke-width:1.6"/>
-                                <ellipse cx="180" cy="102" rx="22" ry="6" fill="#4a5462"/>
-                                <path class="guide" d="M202 100 H348"/><text x="352" y="104">lampe (chaleur)</text>
-                                <path class="guide" d="M231 124 H348"/><text class="froid fort" x="352" y="128">zone protégée</text>
-                                <rect x="138" y="175" width="84" height="9" rx="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
-                                <rect class="solide" x="135" y="184" width="90" height="7"/>
-                                <rect class="solide" x="173" y="191" width="14" height="55"/>
-                                <circle cx="92" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <rect x="80" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <circle cx="268" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <rect x="256" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
-                                <circle cx="72" cy="160" r="2.4" class="chaud"/><circle cx="64" cy="174" r="2.4" class="chaud"/><circle cx="58" cy="188" r="2.4" class="chaud"/>
-                                <circle cx="288" cy="162" r="2.4" class="chaud"/><circle cx="296" cy="177" r="2.4" class="chaud"/>
-                                <path class="guide" d="M281 168 H348"/><text class="chaud" x="352" y="172">équipe : particules émises</text>
-                                <path class="fl-froid" d="M132 197 C 104 204, 62 212, 32 220" marker-end="url(#sc-san-froid)"/>
-                                <path class="fl-froid" d="M228 197 C 256 204, 300 212, 326 220" marker-end="url(#sc-san-froid)"/>
-                                <rect x="20" y="210" width="7" height="28" fill="#4a5462"/>
-                                <rect x="333" y="210" width="7" height="28" fill="#4a5462"/>
-                                <path class="guide" d="M340 226 H348"/><text class="fort" x="352" y="230">reprise</text>
-                                <line x1="20" y1="246" x2="340" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>L'étendue réelle de la zone protégée avec les lampes, les bras et l'équipe, les recirculations, et l'air qui passe quand une porte s'ouvre.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#validation">Cavité en convection naturelle</a>. La chaleur y met l'air en mouvement, comme dans une salle occupée.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/air-bloc-operatoire/">Voir la prestation<span class="invisible"> : Air en milieu de santé</span></a>
-                </div>
-                <h4 class="sujet"><button type="button" id="sujet-datacenter" aria-expanded="false" aria-controls="fiche-datacenter">Data centers</button></h4>
-                <div class="sujet-fiche" id="fiche-datacenter" role="group" aria-labelledby="sujet-datacenter" hidden>
-                    <p class="sujet-question">Quelle température arrive devant chaque baie, même quand une unité s'arrête ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 256" role="img" aria-labelledby="sc-dat-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-dat-titre">Salle informatique en coupe : le climatiseur souffle l'air froid sous le faux plancher, il remonte dans l'allée froide, traverse les baies et revient chaud par le plafond ; une partie de l'air chaud repasse au-dessus d'une baie et crée un point chaud</title><defs><marker id="sc-dat-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-dat-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-dat-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="20" y="22">Salle informatique, vue en coupe</text>
-                                <rect class="contour" x="20" y="36" width="400" height="210"/>
-                                <rect class="zone-froide" x="21" y="210" width="398" height="35"/>
-                                <line x1="20" y1="210" x2="420" y2="210" stroke="var(--encre)" stroke-width="1.6"/>
-                                <line x1="176" y1="210" x2="244" y2="210" stroke="var(--plaque)" stroke-width="2" stroke-dasharray="4 4"/>
-                                <text class="froid" x="360" y="232" text-anchor="middle">faux plancher</text>
-                                <rect class="boite-forte" x="26" y="96" width="38" height="114"/>
-                                <text class="fort" x="24" y="58">climatiseur</text>
-                                <path class="guide" d="M34 64 L 40 92"/>
-                                <path class="fl-froid" d="M45 196 V226 H200" marker-end="url(#sc-dat-froid)"/>
-                                <path class="fl-froid" d="M186 206 V128" marker-end="url(#sc-dat-froid)"/>
-                                <path class="fl-froid" d="M234 206 V140" marker-end="url(#sc-dat-froid)"/>
-                                <rect class="rack" x="120" y="100" width="50" height="110"/>
-                                <rect class="rack" x="250" y="100" width="50" height="110"/>
-                                <line class="guide" x1="120" y1="137" x2="170" y2="137"/><line class="guide" x1="120" y1="173" x2="170" y2="173"/>
-                                <line class="guide" x1="250" y1="137" x2="300" y2="137"/><line class="guide" x1="250" y1="173" x2="300" y2="173"/>
-                                <path class="fl-chaud" d="M166 160 H96" marker-end="url(#sc-dat-chaud)"/>
-                                <path class="fl-chaud" d="M254 160 H332" marker-end="url(#sc-dat-chaud)"/>
-                                <path class="fl-chaud" d="M340 150 C 372 104, 320 56, 230 54 C 140 52, 84 66, 68 98" marker-end="url(#sc-dat-chaud)"/>
-                                <path class="fl-chaud" d="M296 94 C 286 78, 262 82, 248 106" marker-end="url(#sc-dat-chaud)" style="stroke-width:1.6"/>
-                                <circle cx="256" cy="112" r="7" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-                                <text class="chaud fort" x="334" y="70">recirculation</text>
-                                <path class="guide" d="M268 108 L 344 104"/><text class="chaud" x="414" y="104" text-anchor="end">point chaud</text>
-                                <text class="froid fort" x="210" y="92" text-anchor="middle">allée froide</text>
-                                <text class="chaud" x="368" y="194" text-anchor="middle">allée chaude</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>La température d'entrée baie par baie, les recirculations et les contournements, et le temps dont vous disposez en cas de panne.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#demonstration">Étude de cas : local de stockage</a>. La même démarche sur un local complet, redémarrage du traitement d'air compris.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/refroidissement-data-center/">Voir la prestation<span class="invisible"> : Data centers</span></a>
-                </div>
-                <h3 class="situation">Vous avez un calcul à faire ou à relire</h3>
-                <h4 class="sujet"><button type="button" id="sujet-soustraitance" aria-expanded="false" aria-controls="fiche-soustraitance">Sous-traitance CFD</button></h4>
-                <div class="sujet-fiche" id="fiche-soustraitance" role="group" aria-labelledby="sujet-soustraitance" hidden>
-                    <p class="sujet-question">Quelle partie du calcul voulez-vous me confier ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 260" role="img" aria-labelledby="sc-sou-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-sou-titre">Vous fournissez la géométrie, les hypothèses et l'échéance ; je fais le maillage, le calcul, le post-traitement et le rapport ; vous relisez et envoyez au client. Un maillage existant peut être importé dans OpenFOAM et les résultats exportés en EnSight ou VTK.</title><defs><marker id="sc-sou-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-sou-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-sou-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs><text class="titre" x="1" y="18">Qui fait quoi</text><rect class="boite" x="1" y="30" width="134" height="112" rx="8"/><text class="fort" x="13" y="54">Vous</text><text x="13" y="74">géométrie</text><text x="13" y="92">hypothèses</text><text x="13" y="110">échéance</text><path class="fl-neutre" d="M137 86 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="30" width="134" height="112" rx="8"/><text class="fort" x="165" y="54">Lumantis</text><text x="165" y="74">maillage</text><text x="165" y="92">calcul</text><text x="165" y="110">post-traitement</text><text x="165" y="128">rapport</text><path class="fl-neutre" d="M289 86 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="30" width="134" height="112" rx="8"/><text class="fort" x="317" y="54">Vous</text><text x="317" y="74">relecture</text><text x="317" y="92">envoi au client</text><text class="titre" x="1" y="178">Échange de fichiers</text><rect class="boite" x="1" y="190" width="134" height="66" rx="8"/><text class="fort" x="13" y="214">Maillage existant</text><text x="13" y="234">Fluent, Gmsh, UNV</text><path class="fl-neutre" d="M137 223 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="190" width="134" height="66" rx="8"/><text class="fort" x="165" y="214">OpenFOAM</text><text x="165" y="234">calcul</text><path class="fl-neutre" d="M289 223 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="190" width="134" height="66" rx="8"/><text class="fort" x="317" y="214">Résultats</text><text x="317" y="234">EnSight, VTK</text></svg>
-                        </div>
-                        <dl class="sujet-points sujet-etapes">
-                            <div>
-                                <dt>Géométrie et maillage</dt>
-                                <dd>Nettoyage, simplification, snappyHexMesh, cfMesh, blockMesh, étude de sensibilité au maillage.</dd>
-                            </div>
-                            <div>
-                                <dt>Calcul</dt>
-                                <dd>Mise en données, stationnaire ou instationnaire, en parallèle, suivi de convergence et bilans.</dd>
-                            </div>
-                            <div>
-                                <dt>Exploitation et scripts</dt>
-                                <dd>Cartes, coupes, sondes, vidéos, chaînes Python, solveurs et utilitaires OpenFOAM en C++.</dd>
-                            </div>
-                            <div>
-                                <dt>Rapport</dt>
-                                <dd>Lisible par un non-spécialiste, en français ou en anglais.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#demonstration">Étude de cas : local de stockage</a>. Traitée de bout en bout, comme pour un client.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/sous-traitance-cfd/">Voir la prestation<span class="invisible"> : Sous-traitance CFD</span></a>
-                </div>
-                <h4 class="sujet"><button type="button" id="sujet-relecture" aria-expanded="false" aria-controls="fiche-relecture">Relecture et vérification</button></h4>
-                <div class="sujet-fiche" id="fiche-relecture" role="group" aria-labelledby="sujet-relecture" hidden>
-                    <p class="sujet-question">Jusqu'où peut-on se fier à ce calcul ?</p>
-                    <div class="sujet-corps">
-                        <div class="planche-cadre schema-cadre">
-                                <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Trois maillages, grossier, moyen et fin : la grandeur suivie converge vers une valeur extrapolée, et l'écart donne l'incertitude numérique</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
-                                <text class="titre" x="0" y="20">Effet du maillage sur une grandeur suivie</text>
-                                <rect class="zone-froide" x="52" y="106" width="372" height="22"/>
-                                <text class="froid" x="420" y="121" text-anchor="end">incertitude numérique (GCI)</text>
-                                <path class="trait" d="M50 44 V220 H428"/>
-                                <text x="428" y="242" text-anchor="end">taille de maille h</text>
-                                <text x="50" y="238" text-anchor="middle">0</text>
-                                <text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">grandeur suivie</text>
-                                <path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
-                                <path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
-                                <circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
-                                <text x="60" y="94">valeur extrapolée (h → 0)</text>
-                                <circle cx="130" cy="118" r="5" fill="var(--encre)"/>
-                                <circle cx="210" cy="132" r="5" fill="var(--encre)"/>
-                                <circle cx="330" cy="172" r="5" fill="var(--encre)"/>
-                                <text class="fort" x="130" y="148" text-anchor="middle">fin</text>
-                                <text class="fort" x="210" y="160" text-anchor="middle">moyen</text>
-                                <text class="fort" x="330" y="198" text-anchor="middle">grossier</text></svg>
-                        </div>
-                        <dl class="sujet-points">
-                            <div>
-                                <dt>Ce que je contrôle</dt>
-                                <dd>Mise en données, modèles, maillage, convergence, bilans de masse et d'énergie, incertitude numérique.</dd>
-                            </div>
-                            <div>
-                                <dt>Vous recevez</dt>
-                                <dd>Un avis écrit : ce que le calcul permet de conclure, ce qu'il ne permet pas, et les points à reprendre par ordre d'importance.</dd>
-                            </div>
-                            <div class="sujet-cas">
-                                <dt>Cas publié le plus proche</dt>
-                                <dd><a href="#validation">Cavité en convection naturelle</a>. Trois maillages comparés aux mesures : le même contrôle que sur un calcul relu.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <a class="bouton bouton-clair" href="/verification-calcul-cfd/">Voir la prestation<span class="invisible"> : Relecture et vérification</span></a>
+                    <ul>
+                        <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                        <li><a href="/verification-calcul-cfd/">Relecture et vérification</a></li>
+                    </ul>
                 </div>
             </div>
-            <p class="sujets-suite">J'ai aussi travaillé sur les écoulements compressibles (ondes de choc, détentes, mélanges de gaz) et à surface libre (vagues, gouttes, sillages d'obstacles) : voir les <a href="#travaux">travaux de recherche</a>.</p>
+            <div class="actions"><a class="bouton bouton-clair" href="/prestations/">Voir les dix prestations en détail</a></div>
         </div>
     </section>
 
-    <section class="section section-bandes" id="demonstration" aria-labelledby="titre-demo">
-        <div class="bande cas-bandeau fond-nuit-2">
-            <div class="conteneur">
-                <div class="section-tete">
-                <h2 id="titre-demo">Étude de cas : un local de stockage, été comme hiver</h2>
-                <p>Pour montrer ce qu'apporte une étude, j'ai traité un cas de bout en bout, comme pour un client : un local de stockage dont l'air doit rester entre 19 et 25&nbsp;°C. Les dimensions et les conditions sont illustratives ; la démarche, les contrôles et le rapport sont ceux d'une vraie étude.</p>
+    <section class="section fond-nuit-2" id="exemple" aria-labelledby="titre-exemple">
+        <div class="conteneur exemple">
+            <div class="section-tete">
+                <h2 id="titre-exemple">Un exemple d'étude : un local de stockage</h2>
+                <p>L'air doit rester entre 19 et 25&nbsp;°C autour des produits. En hiver, l'air chaud soufflé en hauteur reste sous la toiture, et une régulation qui mesure l'air repris ne voit pas le problème.</p>
             </div>
-                <p class="cas-mention">Cas fictif, données illustratives</p>
+            <a class="planche-cadre" href="/demo/cartes_hiver.webp" data-agrandi-v="/demo/cartes_hiver_v.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                <img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 899px) 92vw, 600px" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async">
+            </a>
+            <div class="exemple-resultats">
                 <dl class="cas-chiffres">
-                    <div>
-                        <dt>63&nbsp;360</dt>
-                        <dd>mailles</dd>
-                    </div>
-                    <div>
-                        <dt>0,8&nbsp;%</dt>
-                        <dd>bilan d'énergie bouclé à cette précision près</dd>
-                    </div>
                     <div>
                         <dt>7&nbsp;°C</dt>
                         <dd>d'écart entre le sol et le plafond, en hiver</dd>
                     </div>
                     <div>
+                        <dt>10&nbsp;%</dt>
+                        <dd>de l'air autour des racks hors de la plage, en hiver</dd>
+                    </div>
+                    <div>
                         <dt>90 à 100&nbsp;%</dt>
-                        <dd>de l'air au contact des racks dans la plage, 15&nbsp;min après un redémarrage</dd>
+                        <dd>de cet air dans la plage, 15&nbsp;min après un redémarrage</dd>
                     </div>
                 </dl>
-            </div>
-        </div>
-
-        <div class="bande cas-visuel fond-blanc">
-            <div class="conteneur">
-                <div class="onglets" role="tablist" aria-label="Résultats de l'étude de cas">
-                        <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Hiver</button>
-                        <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Été</button>
-                        <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Zones hors plage</button>
-                        <button type="button" role="tab" id="onglet-redemarrage" aria-controls="panneau-redemarrage" aria-selected="false" tabindex="-1">Redémarrage</button>
-                        <button type="button" role="tab" id="onglet-local" aria-controls="panneau-local" aria-selected="false" tabindex="-1">Le local</button>
-                        <button type="button" role="tab" id="onglet-videos" aria-controls="panneau-videos" aria-selected="false" tabindex="-1">Vidéos</button>
-                    </div>
-
-                    <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
-                        <figure class="planche">
-                            <a class="planche-cadre" href="demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <picture><source media="(max-width: 699px)" srcset="demo/cartes_hiver_v-480.webp 480w, demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="demo/cartes_hiver.webp" srcset="demo/cartes_hiver-480.webp 480w, demo/cartes_hiver-640.webp 640w, demo/cartes_hiver-800.webp 800w, demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async"></picture>
-                            </a>
-                            <figcaption>Température de l'air à 0,5&nbsp;m, 1,8&nbsp;m et 3,4&nbsp;m, et coupe dans l'allée centrale. L'air chaud soufflé en hauteur reste sous la toiture : le bas des racks est frais, le haut trop chaud.</figcaption>
-                        </figure>
-                    </div>
-                    <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
-                        <figure class="planche">
-                            <a class="planche-cadre" href="demo/cartes_ete.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <picture><source media="(max-width: 699px)" srcset="demo/cartes_ete_v-480.webp 480w, demo/cartes_ete_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="demo/cartes_ete.webp" srcset="demo/cartes_ete-480.webp 480w, demo/cartes_ete-640.webp 640w, demo/cartes_ete-800.webp 800w, demo/cartes_ete.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Cartographie des températures en été : trois plans horizontaux et une coupe verticale avec le jet d'air froid" width="1400" height="1183" loading="lazy" decoding="async"></picture>
-                            </a>
-                            <figcaption>Le jet d'air refroidi plonge vers la reprise ; la chaleur de la toiture reste au-dessus des racks, qui restent dans la plage.</figcaption>
-                        </figure>
-                    </div>
-                    <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
-                        <figure class="planche">
-                            <a class="planche-cadre" href="demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <picture><source media="(max-width: 699px)" srcset="demo/zones_hors_plage_v-480.webp 480w, demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="demo/zones_hors_plage.webp" srcset="demo/zones_hors_plage-480.webp 480w, demo/zones_hors_plage-640.webp 640w, demo/zones_hors_plage-800.webp 800w, demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Zones trop froides et trop chaudes aux trois hauteurs de rack, en été et en hiver" width="1400" height="779" loading="lazy" decoding="async"></picture>
-                            </a>
-                            <figcaption>Zones hors de la plage 19–25&nbsp;°C aux trois hauteurs de rack. Elles indiquent où placer les sondes lors de la cartographie thermique.</figcaption>
-                        </figure>
-                    </div>
-                    <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
-                        <figure class="planche">
-                            <a class="planche-cadre" href="demo/redemarrage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <picture><source media="(max-width: 699px)" srcset="demo/redemarrage_v-480.webp 480w, demo/redemarrage_v.webp 730w" sizes="100vw" width="730" height="1934"><img src="demo/redemarrage.webp" srcset="demo/redemarrage-480.webp 480w, demo/redemarrage-640.webp 640w, demo/redemarrage-800.webp 800w, demo/redemarrage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Après un arrêt du traitement d'air : part de l'air au contact des racks dans la plage au cours du temps, et coupes du local à 2, 5, 15 et 60 minutes en été et en hiver" width="1400" height="1181" loading="lazy" decoding="async"></picture>
-                            </a>
-                            <figcaption>Redémarrage après un arrêt du traitement d'air : en haut, la part de l'air au contact des racks dans la plage ; en bas, la coupe du local à 2, 5, 15 et 60&nbsp;min. Le régime établi est atteint en 23&nbsp;min au plus.</figcaption>
-                        </figure>
-                    </div>
-                    <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
-                        <figure class="planche">
-                            <a class="planche-cadre" href="demo/local.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                                <img src="demo/local.webp" srcset="demo/local-480.webp 480w, demo/local-640.webp 640w, demo/local-800.webp 800w, demo/local.webp 1133w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Le local étudié : 12 m sur 8 m et 4,5 m de haut, soufflage en hauteur sur un mur, reprise en partie basse sur le mur opposé, deux rangées de racks" width="1133" height="459" loading="lazy" decoding="async">
-                            </a>
-                            <figcaption>Soufflage en hauteur d'un côté, reprise en partie basse de l'autre, deux rangées de racks de part et d'autre de l'allée centrale.</figcaption>
-                        </figure>
-                    </div>
-                    <div class="panneau" role="tabpanel" id="panneau-videos" aria-labelledby="onglet-videos" tabindex="0" hidden>
-                        <div class="videos">
-                            <figure>
-                                <video controls preload="none" playsinline poster="demo/video_temperature_demo.webp">
-                                    <source src="demo/video_temperature_demo.mp4" type="video/mp4">
-                                    Votre navigateur ne lit pas cette vidéo.
-                                </video>
-                                <figcaption>Régime établi : un plan monte du sol au plafond, puis une coupe balaie le local.</figcaption>
-                            </figure>
-                            <figure>
-                                <video controls preload="none" playsinline poster="demo/video_redemarrage.webp">
-                                    <source src="demo/video_redemarrage.mp4" type="video/mp4">
-                                    Votre navigateur ne lit pas cette vidéo.
-                                </video>
-                                <figcaption>Redémarrage du traitement d'air : la première heure, condensée en quelques dizaines de secondes.</figcaption>
-                            </figure>
-                        </div>
-                    </div>
-            </div>
-        </div>
-
-        <div class="bande cas-rubriques fond-blanc">
-            <div class="conteneur">
-                <dl class="fiche">
-                    <div>
-                        <dt>Contexte</dt>
-                        <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
-                    </div>
-                    <div>
-                        <dt>Questions</dt>
-                        <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
-                    </div>
-                    <div>
-                        <dt>Méthode</dt>
-                        <dd>OpenFOAM, écoulement instationnaire avec flottabilité, 63&nbsp;360 mailles, parois et soufflage propres à chaque saison. Stabilité de 18 sondes virtuelles vérifiée, bilan d'énergie bouclé à 0,8&nbsp;% près.</dd>
-                    </div>
-                    <div>
-                        <dt>Résultats</dt>
-                        <dd>
-                            <ul class="resultats">
-                                <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
-                                <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
-                                <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
-                                <li>Après un redémarrage, <strong>90 à 100&nbsp;%</strong> de l'air au contact des racks est dans la plage en 15&nbsp;min.</li>
-                            </ul>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Ce que l'étude apporte</dt>
-                        <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
-                    </div>
-                    <div>
-                        <dt>Livrable</dt>
-                        <dd>Un rapport de 9 pages, deux vidéos et une réunion de restitution.</dd>
-                    </div>
-                </dl>
-                <div class="cas-suite">
-                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Rapport%20de%20l%27%C3%A9tude%20de%20cas&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20rapport%20complet%20de%20l%27%C3%A9tude%20de%20cas%20(local%20de%20stockage).%0D%0A%0D%0ASoci%C3%A9t%C3%A9%20%3A%0D%0AFonction%20%3A%0D%0A">Recevoir le rapport complet</a>
-                <p>Hypothèses, résultats par saison, redémarrage et contrôles de qualité du calcul : le rapport vous est envoyé par e-mail.</p>
-            </div>
+                <p class="cas-mention">Cas fictif, données illustratives</p>
+                <div class="actions"><a class="bouton" href="/etude-de-cas/">Lire l'étude complète</a></div>
             </div>
         </div>
     </section>
 
-    <section class="section fond-ivoire" id="validation" aria-labelledby="titre-validation">
-        <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-validation">Deux calculs comparés à des mesures publiées</h2>
-                <p>Un calcul n'a de valeur que si l'on sait de combien il peut se tromper. J'ai refait deux expériences de référence pour séparer ce qui vient du maillage de ce qui vient du modèle physique.</p>
-            </div>
-            <div class="tableau comparatif">
-                <table role="table">
-                    <caption class="invisible">Les deux cas de validation, côte à côte</caption>
-                    <thead role="rowgroup">
-                        <tr role="row">
-                            <td role="cell"><span class="invisible">Critère</span></td>
-                            <th scope="col" role="columnheader">Cavité en convection naturelle</th>
-                            <th scope="col" role="columnheader">Buse de référence de la FDA</th>
-                        </tr>
-                    </thead>
-                    <tbody role="rowgroup">
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Incertitude numérique</th>
-                            <td role="cell"><b>0,3 %</b> sur le transfert de chaleur</td>
-                            <td role="cell"><b>0,11 %</b> sur la vitesse maximale</td>
-                        </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Écart à la mesure</th>
-                            <td role="cell"><b>14 %</b> sur le transfert de chaleur</td>
-                            <td role="cell"><b>3,7 %</b> en moyenne sur l'axe</td>
-                        </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Écoulement</th>
-                            <td role="cell">Air entre une paroi à 50 °C et une autre à 10 °C, dans une cavité de 0,75 m. Turbulent, Ra = 1,58 × 10<sup>9</sup>.</td>
-                            <td role="cell">Jet à la sortie d'un col de 4 mm. Laminaire, Re = 500.</td>
-                        </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Mesures</th>
-                            <td role="cell">Ampofo et Karayiannis (2003)</td>
-                            <td role="cell">Trois laboratoires indépendants, cinq essais</td>
-                        </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Mis à l'épreuve</th>
-                            <td role="cell">Le modèle de turbulence et la convection naturelle</td>
-                            <td role="cell">La résolution de l'écoulement, le maillage et le post-traitement</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="onglets" role="tablist" aria-label="Détail des cas de validation">
-                <button type="button" role="tab" id="onglet-cavite" aria-controls="panneau-cavite" aria-selected="true">Cavité</button>
-                <button type="button" role="tab" id="onglet-buse" aria-controls="panneau-buse" aria-selected="false" tabindex="-1">Buse de la FDA</button>
-            </div>
-            <p class="figures-aide">Touchez une figure pour l'agrandir.</p>
-
-            <div class="panneau" role="tabpanel" id="panneau-cavite" aria-labelledby="onglet-cavite" tabindex="0">
-                <div class="validation-figures">
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures" width="1473" height="436" loading="lazy" decoding="async"></picture>
-                        </a>
-                        <figcaption>Vitesse et température à mi-hauteur, et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures.</figcaption>
-                    </figure>
-                </div>
-                <div class="validation-paire">
-                    <figure class="tableau">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Grandeur</th>
-                                        <th scope="col">Calcul</th>
-                                        <th scope="col">Mesure</th>
-                                        <th scope="col">Incertitude numérique</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th scope="row">Nusselt moyen, paroi chaude</th>
-                                        <td>54,3</td>
-                                        <td>62,9</td>
-                                        <td>0,3&nbsp;%</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Pic de vitesse, côté chaud</th>
-                                        <td>0,257&nbsp;m/s</td>
-                                        <td>0,213&nbsp;m/s</td>
-                                        <td>1,3&nbsp;%</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Température au centre (T*)</th>
-                                        <td>0,497</td>
-                                        <td>0,52</td>
-                                        <td>0,02&nbsp;%</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Stratification du cœur</th>
-                                        <td>0,77</td>
-                                        <td>non publiée</td>
-                                        <td>16&nbsp;%</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <figcaption>Maillage le plus fin. Incertitude numérique : indice de convergence en maillage (Celik et al., 2008). L'article ne publie pas de valeur de stratification du cœur ; la littérature donne environ 0,5 pour cette cavité, un écart connu que les études attribuent aux parois d'extrémité, donc au caractère tridimensionnel de l'essai.</figcaption>
-                        </figure>
-                    <div>
-                        <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3 % et l'écart à la mesure de 14 %. Le maillage n'explique donc pas cet écart. Il peut venir du modèle de turbulence, du rayonnement entre parois que la mesure ne corrige pas, ou de la non-uniformité des parois de l'expérience. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale.</p>
-                        <dl class="validation-points">
-                            <div>
-                                <dt>Calcul</dt>
-                                <dd>OpenFOAM, modèle k–ω SST, stationnaire et instationnaire, trois maillages de 6 400 à 32 400 mailles</dd>
-                            </div>
-                            <div>
-                                <dt>Contrôles</dt>
-                                <dd>Convergence, bilan d'énergie bouclé à 0,2 % près, sensibilité aux conditions aux limites</dd>
-                            </div>
-                            <div>
-                                <dt>Rapport</dt>
-                                <dd>13 pages, en français ou en anglais, et deux vidéos, sur demande.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
-                <div class="validation-paire">
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation/champ.webp" data-agrandi-v="/validation/champ_v.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 859px) 92vw, 530px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Température et lignes de courant, et norme de la vitesse en échelle logarithmique.</figcaption>
-                    </figure>
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation/maillages.webp" data-agrandi-v="/validation/maillages_v.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 859px) 92vw, 530px" alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille" width="1583" height="505" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Les trois maillages, resserrés vers les parois, et la taille de la première maille.</figcaption>
-                    </figure>
-                </div>
-            </div>
-
-            <div class="panneau" role="tabpanel" id="panneau-buse" aria-labelledby="onglet-buse" tabindex="0" hidden>
-                <div class="validation-paire">
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation-buse/axe_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <img src="/validation-buse/axe_fr.webp" srcset="/validation-buse/axe_fr-480.webp 480w, /validation-buse/axe_fr-800.webp 800w, /validation-buse/axe_fr.webp 1135w" sizes="(max-width: 859px) 92vw, 530px" alt="Vitesse calculée sur l'axe de la buse comparée aux mesures PIV des cinq essais (trois laboratoires)" width="1135" height="639" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Vitesse sur l'axe : le calcul, et les mesures des cinq essais.</figcaption>
-                    </figure>
-                    <div>
-                        <p class="lecture-validation"><strong>Lecture.</strong> Les cinq essais s'écartent eux-mêmes de 4,9 % de leur moyenne. Le calcul s'en écarte de 3,7 % en moyenne et de 6,2 % au maximum, et il sort de l'étendue des essais sur 4 des 12 points. Ce cas est laminaire : il ne dit rien des modèles de turbulence, que la cavité met à l'épreuve.</p>
-                        <dl class="validation-points">
-                            <div>
-                                <dt>Calcul</dt>
-                                <dd>OpenFOAM, axisymétrique, trois maillages de 6 295 à 31 473 mailles</dd>
-                            </div>
-                            <div>
-                                <dt>Contrôles</dt>
-                                <dd>Résidus inférieurs à 10<sup>−10</sup>, convergence en maillage d'ordre 1,77</dd>
-                            </div>
-                        </dl>
-                        <p class="validation-livrable"><a class="bouton bouton-clair" href="/validation-buse/">Voir le cas complet</a></p>
-                    </div>
-                </div>
-                <div class="validation-paire">
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation-buse/champ_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <img src="/validation-buse/champ_fr.webp" srcset="/validation-buse/champ_fr-480.webp 480w, /validation-buse/champ_fr-800.webp 800w, /validation-buse/champ_fr-1200.webp 1200w, /validation-buse/champ_fr.webp 1421w" sizes="(max-width: 859px) 92vw, 530px" alt="Champ de vitesse calculé dans la buse, du convergent au jet" width="1421" height="517" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Le champ de vitesse, du convergent au jet.</figcaption>
-                    </figure>
-                    <figure class="figure-validation">
-                        <a class="planche-cadre" href="/validation-buse/profils_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                            <img src="/validation-buse/profils_fr.webp" srcset="/validation-buse/profils_fr-480.webp 480w, /validation-buse/profils_fr-800.webp 800w, /validation-buse/profils_fr-1200.webp 1200w, /validation-buse/profils_fr.webp 1451w" sizes="(max-width: 859px) 92vw, 530px" alt="Profils de vitesse calculés et mesurés à quatre positions le long de la buse" width="1451" height="661" loading="lazy" decoding="async">
-                        </a>
-                        <figcaption>Profils de vitesse à quatre positions le long de la buse.</figcaption>
-                    </figure>
-                </div>
+    <section class="section fond-blanc" id="fiabilite" aria-labelledby="titre-fiabilite">
+        <div class="conteneur duo">
+            <h2 id="titre-fiabilite">Peut-on se fier au calcul&nbsp;?</h2>
+            <div>
+                <p class="chapeau">Un calcul n'a de valeur que si l'on sait de combien il peut se tromper. J'ai refait deux expériences dont les mesures sont publiées : l'écart est de 3,7&nbsp;% en moyenne sur la vitesse dans une buse, et de 14&nbsp;% sur un transfert de chaleur. J'explique d'où ces écarts peuvent venir.</p>
+                <div class="actions"><a class="bouton bouton-clair" href="/validation/">Voir les deux cas de validation</a></div>
             </div>
         </div>
     </section>
 
-    <section class="section section-bandes" id="methode" aria-labelledby="titre-methode">
-        <div class="bande fond-blanc">
+    <section class="section fond-ivoire" id="deroule" aria-labelledby="titre-deroule">
         <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-methode">Comment se déroule une étude</h2>
-                <p>Un calcul CFD dépend de ses hypothèses autant que du logiciel. Elles sont écrites dès le devis, chaque résultat est contrôlé avant de vous être remis, et vous êtes tenu au courant de l'avancement tout au long de l'étude.</p>
-            </div>
+            <div class="section-tete"><h2 id="titre-deroule">Comment se passe une étude</h2></div>
             <ol class="etapes">
                 <li>
                     <h3>Cadrage et devis</h3>
-                    <p>Vous décrivez le besoin en quelques lignes. Je reviens vers vous avec mes questions, puis un devis ferme : hypothèses, livrables, délai.</p>
-                    <span class="engagement">Réponse rapide</span>
+                    <p>Vous décrivez le besoin, je pose mes questions, vous recevez un devis ferme.</p>
                 </li>
                 <li>
                     <h3>Données et modèle</h3>
-                    <p>Géométrie, conditions de fonctionnement et mesures disponibles deviennent une maquette numérique, maillée puis vérifiée.</p>
-                    <span class="engagement">Test de sensibilité au maillage</span>
+                    <p>Vos plans ou votre CAO deviennent une maquette numérique.</p>
                 </li>
                 <li>
                     <h3>Calcul et contrôles</h3>
-                    <p>Calcul, puis vérification de la convergence, des bilans et, quand elles existent, des mesures.</p>
-                    <span class="engagement">Incertitude numérique chiffrée</span>
+                    <p>Je calcule, je contrôle, et je compare aux mesures quand il y en a.</p>
                 </li>
                 <li>
                     <h3>Rapport et restitution</h3>
-                    <p>Un rapport clair, en français ou en anglais, les fichiers de résultats et une réunion pour en parler.</p>
-                    <span class="engagement">Résultats dans des formats ouverts</span>
+                    <p>Un rapport clair, en français ou en anglais, et une réunion pour en parler.</p>
                 </li>
             </ol>
-        </div>
-        </div>
-
-        <div class="bande fond-brume" id="methode-formats">
-        <div class="conteneur">
-
-            <div class="formats">
-                <article class="format">
-                    <h3>À la journée</h3>
-                    <p>Vous gardez la maîtrise du dossier et la relation avec votre client ; j'apporte la capacité de calcul.</p>
-                    <p class="pour">Pour les pics de charge et les délais courts.</p>
-                </article>
-                <article class="format">
-                    <h3>Au forfait</h3>
-                    <p>Cadrage écrit, hypothèses et limites explicitées, devis ferme, puis un rapport exploitable. Acompte de 30&nbsp;% à la commande.</p>
-                    <p class="pour">Pour une étude au périmètre stable et bien défini.</p>
-                </article>
-                <article class="format">
-                    <h3>Pour une gamme de produits</h3>
-                    <p>Un protocole de calcul fixé sur un premier modèle, puis appliqué à l'identique aux suivants : vos références restent comparables. Tarif dégressif à partir du deuxième modèle.</p>
-                    <p class="pour">Pour les fabricants qui caractérisent plusieurs références.</p>
-                </article>
-            </div>
-
-            <dl class="cadre-pro">
-                <div>
-                    <dt>Immatriculation</dt>
-                    <dd>SIRET 105 448 096 00013</dd>
-                </div>
-                <div>
-                    <dt>Confidentialité</dt>
-                    <dd>Accord signé sans difficulté</dd>
-                </div>
-                <div>
-                    <dt>Logiciels</dt>
-                    <dd>Outils libres (OpenFOAM, ParaView, Python), sans licence à refacturer</dd>
-                </div>
-                <div>
-                    <dt>Facturation</dt>
-                    <dd>TVA non applicable, art. 293 B du CGI</dd>
-                </div>
-            </dl>
-        </div>
-        </div>
-    
-    </section>
-
-    <section class="section fond-ivoire" id="apropos" aria-labelledby="titre-apropos">
-        <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-apropos">L'ingénieur derrière Lumantis</h2>
-            </div>
-            <div class="apropos-grille">
-                <div class="apropos-texte">
-                    <p>Je suis ingénieur diplômé de l'<strong>ISAE-ENSMA</strong> (mécanique, aérotechnique et énergétique), avec un master spécialisé en combustion turbulente et diphasique.</p>
-                    <p>Mon expérience s'est construite à l'Université d'Ottawa, sur des simulations OpenFOAM d'écoulements hydrauliques menées en parallèle de mesures LIF et PIV, puis lors de mon stage de fin d'études, en recherche sur les méthodes numériques pour les écoulements compressibles.</p>
-                    <p>Lumantis est une activité individuelle : vous échangez avec la personne qui fait les calculs. Je vous dis ce que le calcul permet de conclure et ce qu'il ne permet pas, et quand un sujet sort de mon périmètre, plutôt que de vous vendre une compétence que je n'ai pas.</p>
-                </div>
-                <dl class="faits">
-                    <div>
-                        <dt>Formation</dt>
-                        <dd>Ingénieur ISAE-ENSMA, master en combustion turbulente et diphasique</dd>
-                    </div>
-                    <div>
-                        <dt>Expérience</dt>
-                        <dd>Méthodes numériques pour les écoulements compressibles (stage de recherche, 6 mois), écoulements hydrauliques (Université d'Ottawa)</dd>
-                    </div>
-                    <div>
-                        <dt>Outils</dt>
-                        <dd>OpenFOAM, ParaView, Python, C++, Cantera, Linux</dd>
-                    </div>
-                    <div>
-                        <dt>Langues</dt>
-                        <dd>Français, anglais courant (C1)</dd>
-                    </div>
-                </dl>
-            </div>
-        </div>
-    </section>
-
-    <section class="section fond-nuit" id="travaux" aria-labelledby="titre-travaux">
-        <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-travaux">Travaux de recherche</h2>
-                <p>Simulations menées en contexte académique et de recherche. Elles montrent une méthode de travail, pas des références commerciales.</p>
-            </div>
-            <div class="travaux-texte">
-                <div><h3>Propagation d'ondes de souffle</h3>
-                        <ul class="outils"><li>OpenFOAM</li><li>Compressible</li><li>Python</li></ul>
-                        <p>Simulation 3D instationnaire de la détonation d'une charge et de la propagation de l'onde associée : dynamique des gaz compressibles, champs de surpression et effets thermiques. Post-traitement automatisé en Python.</p>
-                        <p class="cadre-travail">Projet de bureau d'études, ISAE-ENSMA</p></div>
-                <div><h3>Hydrodynamique et écoulements à surface libre</h3>
-                        <ul class="outils"><li>Surface libre</li><li>Goutte</li><li>Sillage d'obstacle</li><li>Impact de vague</li><li>Interaction fluide-structure</li><li>Mesures LIF et PIV</li></ul>
-                        <p>Modélisation numérique d'écoulements hydrauliques : dynamique de gouttes, tourbillons dans le sillage d'obstacles, impact de vagues sur des structures.</p>
-                        <p>Une campagne de mesures LIF et PIV était menée en parallèle sur le même sujet, et j'y ai apporté un appui : une double exposition, numérique et expérimentale, qui change la façon de lire un résultat de calcul.</p>
-                        <p class="cadre-travail">Travaux de recherche, Université d'Ottawa</p></div>
-            </div>
-
-            <div class="galerie">
-                <figure class="projet-fig">
-                    <a class="planche-cadre projet-image libre" href="travaux/onde_souffle.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                        <img src="travaux/onde_souffle.webp" alt="Champ de pression d'une onde de souffle simulée en 3D" width="541" height="542" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Champ de pression d'une onde de souffle simulée en 3D.</figcaption>
-                </figure>
-                <figure class="projet-fig">
-                    <a class="planche-cadre projet-image " href="travaux/impact_vague.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                        <img src="travaux/impact_vague.webp" srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Modélisation d'une vague impactant une structure" width="1344" height="773" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Modélisation d'une vague impactant une structure.</figcaption>
-                </figure>
-                <figure class="projet-fig">
-                    <a class="planche-cadre projet-image " href="travaux/goutte.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                        <img src="travaux/goutte.webp" srcset="travaux/goutte-480.webp 480w, travaux/goutte-640.webp 640w, travaux/goutte-800.webp 800w, travaux/goutte.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Dynamique de propagation d'une goutte" width="1344" height="773" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Dynamique de propagation d'une goutte.</figcaption>
-                </figure>
-                <figure class="projet-fig">
-                    <a class="planche-cadre projet-image " href="travaux/sillage_obstacle.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
-                        <img src="travaux/sillage_obstacle.webp" srcset="travaux/sillage_obstacle-480.webp 480w, travaux/sillage_obstacle-640.webp 640w, travaux/sillage_obstacle-800.webp 800w, travaux/sillage_obstacle.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Formation de tourbillons dans le sillage d'un obstacle" width="1344" height="773" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>Formation de tourbillons dans le sillage d'un obstacle.</figcaption>
-                </figure>
-            </div>
-            <p class="avertissement">Ces travaux ont été réalisés dans un cadre académique ou de recherche. Les études menées pour des clients sous accord de confidentialité ne sont pas présentées ici.</p>
-        </div>
-    </section>
-
-    <section class="section fond-blanc" id="questions" aria-labelledby="titre-questions">
-        <div class="conteneur">
-            <div class="section-tete">
-                <h2 id="titre-questions">Questions fréquentes</h2>
-            </div>
-            <div class="questions">
-                <details>
-                    <summary>Quelles données faut-il fournir&nbsp;?</summary>
-                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite, jamais devinée. Le détail est dans la note <a href="/notes/devis-etude-cfd-informations/">Devis d'étude CFD : les informations à préparer</a>.</p>
-                </details>
-                <details>
-                    <summary>Combien de temps dure une étude&nbsp;?</summary>
-                    <p>Je réponds rapidement à chaque demande. Le délai de réalisation dépend du volume de calcul et de ma charge de travail du moment ; il est fixé avec vous dans le devis. Comme je travaille en indépendant, je peux m'organiser pour aller vite, et je vous tiens au courant de l'avancement tout au long de l'étude.</p>
-                </details>
-                <details>
-                    <summary>Quels logiciels utilisez-vous&nbsp;?</summary>
-                    <p>Pour le calcul, surtout OpenFOAM : un code de référence, utilisé dans l'industrie comme dans la recherche, et libre. Aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Autour du calcul, je développe mes propres outils en Python et en C++ (préparation, post-traitement, rapports), et j'utilise Cantera pour la chimie de la combustion. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView. Avantages et limites dans la note <a href="/notes/openfoam-etude-industrielle/">OpenFOAM pour une étude industrielle</a>.</p>
-                </details>
-                <details>
-                    <summary>Comment savoir si un résultat de calcul est fiable&nbsp;?</summary>
-                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : le cas de validation présenté plus haut en est un exemple. La méthode est expliquée dans la note <a href="/notes/incertitude-numerique-gci/">Incertitude numérique : la méthode GCI</a>.</p>
-                </details>
-                <details>
-                    <summary>Pouvez-vous vérifier un calcul réalisé par quelqu'un d'autre&nbsp;?</summary>
-                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a. Les questions que je pose sont dans la note <a href="/notes/relire-rapport-cfd-liste-controle/">Relire un rapport de calcul CFD</a>.</p>
-                </details>
-                <details>
-                    <summary>Je fabrique des produits aérauliques : pouvez-vous caractériser une gamme&nbsp;?</summary>
-                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables. Pourquoi la définition de K compte : <a href="/notes/coefficient-perte-de-charge-k/">la note sur le coefficient K</a>.</p>
-                </details>
-                <details>
-                    <summary>Mes données restent-elles confidentielles&nbsp;?</summary>
-                    <p>Oui. Je signe un accord de confidentialité si vous le souhaitez, vos données ne servent qu'à votre étude, et elles sont supprimées en fin de mission sur simple demande. Si votre politique de sécurité l'impose, nous choisissons ensemble où tournent les calculs.</p>
-                </details>
-                <details>
-                    <summary>En quelle langue sont les rapports&nbsp;?</summary>
-                    <p>En français ou en anglais, au choix.</p>
-                </details>
-                <details>
-                    <summary>Et si mon problème sort de votre périmètre&nbsp;?</summary>
-                    <p>Je vous le dis dès le cadrage. Mieux vaut un « ce n'est pas pour moi » rapide qu'une étude mal menée.</p>
-                </details>
-            </div>
+            <div class="actions"><a class="bouton bouton-clair" href="/methode/">Voir la méthode et les questions fréquentes</a></div>
         </div>
     </section>
 
     <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
         <div class="conteneur">
             <div class="contact-grille">
-            <div class="contact-texte">
-                <h2 id="titre-contact">Parlons de votre projet</h2>
-                <p>Un dossier en attente, un pic de charge, une compétence en simulation à ajouter à votre équipe ? Décrivez le besoin en quelques lignes : je vous réponds rapidement, y compris pour vous dire si le sujet sort de mon périmètre.</p>
-                <div class="actions">
-                    <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
+                <div class="contact-texte">
+                    <h2 id="titre-contact">Parlons de votre projet</h2>
+                    <p>Vous échangez directement avec l'ingénieur qui fait les calculs. Si le sujet sort de mon périmètre, je vous le dis.</p>
+                    <div class="actions"><a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a></div>
+                    <p class="contact-zone">Basé à Montesson (78), j'interviens en Île-de-France et à distance.</p>
                 </div>
-            </div>
-            <div class="contact-infos">
                 <dl class="contact-direct">
                     <div>
-                    <dt>E-mail</dt>
-                    <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copier</button></dd>
-                </div>
+                        <dt>E-mail</dt>
+                        <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copier</button></dd>
+                    </div>
                     <div>
-                    <dt>Téléphone</dt>
-                    <dd><a href="tel:+33770290822">07 70 29 08 22</a></dd>
-                </div>
+                        <dt>Téléphone</dt>
+                        <dd><a href="tel:+33770290822">07 70 29 08 22</a></dd>
+                    </div>
+                    <div>
+                        <dt>Présentation</dt>
+                        <dd><a class="contact-plaquette" href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette en PDF, une page</a></dd>
+                    </div>
                 </dl>
-                <dl class="contact-second">
-                    <div>
-                    <dt>Présentation</dt>
-                    <dd><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette en PDF, une page</a></dd>
-                </div>
-                    <div>
-                    <dt>Zone d'intervention</dt>
-                    <dd>Île-de-France et à distance</dd>
-                </div>
-                    <div>
-                    <dt>Réponse</dt>
-                    <dd>Rapide, à chaque demande</dd>
-                </div>
-                </dl>
-                </div>
-            <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
-        </div>
+                <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
+            </div>
         </div>
     </section>
 
@@ -1160,6 +304,10 @@
                 <li><a href="/refroidissement-data-center/">Data centers</a></li>
                 <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
                 <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
                 <li><a href="/notes/">Notes techniques</a></li>
                 <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
             </ul>
@@ -1174,7 +322,7 @@
                 <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
                 <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
-                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
                 <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>

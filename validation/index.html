@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation : deux calculs CFD comparés à des mesures | Lumantis</title>
+<meta name="description" content="Deux expériences publiées refaites avec OpenFOAM. Écart à la mesure : 14 % sur un transfert de chaleur, 3,7 % en moyenne sur une vitesse.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/validation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/validation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/validation/">
+<meta property="og:title" content="Validation : deux calculs CFD comparés à des mesures | Lumantis">
+<meta property="og:description" content="Deux expériences publiées refaites avec OpenFOAM. Écart à la mesure : 14 % sur un transfert de chaleur, 3,7 % en moyenne sur une vitesse.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-validation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Deux calculs comparés à des mesures publiées",
+    "description": "Deux expériences publiées refaites avec OpenFOAM. Écart à la mesure : 14 % sur un transfert de chaleur, 3,7 % en moyenne sur une vitesse.",
+    "url": "https://lumantis-sim.github.io/validation/",
+    "inLanguage": "fr",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Méthode",
+        "item": "https://lumantis-sim.github.io/methode/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Validation",
+        "item": "https://lumantis-sim.github.io/validation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/prestations/">Prestations</a>
+            <a href="/etude-de-cas/">Étude de cas</a>
+            <a href="/methode/" aria-current="true">Méthode</a>
+            <a href="/a-propos/">À propos</a>
+            <a href="/notes/">Notes</a>
+            <a href="/en/validation/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/validation/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/prestations/">Prestations</a>
+        <a href="/etude-de-cas/">Étude de cas</a>
+        <a href="/methode/" aria-current="true">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/validation/" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/methode/">Méthode</a> › <span aria-current="page">Validation</span></nav>
+            <h1>Deux calculs comparés à des mesures publiées</h1>
+            <p class="chapeau">Un calcul n'a de valeur que si l'on sait de combien il peut se tromper. J'ai refait deux expériences de référence pour séparer ce qui vient du maillage de ce qui vient du modèle physique. L'écart à la mesure est de 14&nbsp;% sur le transfert de chaleur de la cavité et de 3,7&nbsp;% en moyenne sur l'axe de la buse ; l'incertitude numérique est de 0,3&nbsp;% et de 0,11&nbsp;%.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/validation-buse/">Voir le cas de la buse</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="comparaison" aria-labelledby="titre-comparaison">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-comparaison">Les deux cas, côte à côte</h2>
+            </div>
+            <div class="tableau comparatif">
+                <table role="table">
+                    <caption class="invisible">Les deux cas de validation, côte à côte</caption>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <td role="cell"><span class="invisible">Critère</span></td>
+                            <th scope="col" role="columnheader">Cavité en convection naturelle</th>
+                            <th scope="col" role="columnheader">Buse de référence de la FDA</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Incertitude numérique</th>
+                            <td role="cell"><b>0,3 %</b> sur le transfert de chaleur</td>
+                            <td role="cell"><b>0,11 %</b> sur la vitesse maximale</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Écart à la mesure</th>
+                            <td role="cell"><b>14 %</b> sur le transfert de chaleur</td>
+                            <td role="cell"><b>3,7 %</b> en moyenne sur l'axe</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Écoulement</th>
+                            <td role="cell">Air entre une paroi à 50 °C et une autre à 10 °C, dans une cavité de 0,75 m. Turbulent, Ra = 1,58 × 10<sup>9</sup>.</td>
+                            <td role="cell">Jet à la sortie d'un col de 4 mm. Laminaire, Re = 500.</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Mesures</th>
+                            <td role="cell">Ampofo et Karayiannis (2003)</td>
+                            <td role="cell">Trois laboratoires indépendants, cinq essais</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Mis à l'épreuve</th>
+                            <td role="cell">Le modèle de turbulence et la convection naturelle</td>
+                            <td role="cell">La résolution de l'écoulement, le maillage et le post-traitement</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="detail" aria-labelledby="titre-detail">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-detail">Le détail de chaque cas</h2>
+            </div>
+            <div class="onglets" role="tablist" aria-label="Détail des cas de validation">
+                <button type="button" role="tab" id="onglet-cavite" aria-controls="panneau-cavite" aria-selected="true">Cavité</button>
+                <button type="button" role="tab" id="onglet-buse" aria-controls="panneau-buse" aria-selected="false" tabindex="-1">Buse de la FDA</button>
+            </div>
+            <p class="figures-aide">Touchez une figure pour l'agrandir.</p>
+
+            <div class="panneau" role="tabpanel" id="panneau-cavite" aria-labelledby="onglet-cavite" tabindex="0">
+                <div class="validation-figures">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                        </a>
+                        <figcaption>Vitesse et température à mi-hauteur, et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures.</figcaption>
+                    </figure>
+                </div>
+                <div class="validation-paire">
+                    <figure class="tableau">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Grandeur</th>
+                                        <th scope="col">Calcul</th>
+                                        <th scope="col">Mesure</th>
+                                        <th scope="col">Incertitude numérique</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Nusselt moyen, paroi chaude</th>
+                                        <td>54,3</td>
+                                        <td>62,9</td>
+                                        <td>0,3&nbsp;%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Pic de vitesse, côté chaud</th>
+                                        <td>0,257&nbsp;m/s</td>
+                                        <td>0,213&nbsp;m/s</td>
+                                        <td>1,3&nbsp;%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Température au centre (T*)</th>
+                                        <td>0,497</td>
+                                        <td>0,52</td>
+                                        <td>0,02&nbsp;%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Stratification du cœur</th>
+                                        <td>0,77</td>
+                                        <td>non publiée</td>
+                                        <td>16&nbsp;%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <figcaption>Maillage le plus fin. Incertitude numérique : indice de convergence en maillage (Celik et al., 2008). L'article ne publie pas de valeur de stratification du cœur ; la littérature donne environ 0,5 pour cette cavité, un écart connu que les études attribuent aux parois d'extrémité, donc au caractère tridimensionnel de l'essai.</figcaption>
+                        </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3 % et l'écart à la mesure de 14 %. Le maillage n'explique donc pas cet écart. Il peut venir du modèle de turbulence, du rayonnement entre parois que la mesure ne corrige pas, ou de la non-uniformité des parois de l'expérience. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calcul</dt>
+                                <dd>OpenFOAM, modèle k–ω SST, stationnaire et instationnaire, trois maillages de 6 400 à 32 400 mailles</dd>
+                            </div>
+                            <div>
+                                <dt>Contrôles</dt>
+                                <dd>Convergence, bilan d'énergie bouclé à 0,2 % près, sensibilité aux conditions aux limites</dd>
+                            </div>
+                            <div>
+                                <dt>Rapport</dt>
+                                <dd>13 pages, en français ou en anglais, et deux vidéos, sur demande.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/champ.webp" data-agrandi-v="/validation/champ_v.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 859px) 92vw, 530px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Température et lignes de courant, et norme de la vitesse en échelle logarithmique.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/maillages.webp" data-agrandi-v="/validation/maillages_v.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 859px) 92vw, 530px" alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille" width="1583" height="505" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Les trois maillages, resserrés vers les parois, et la taille de la première maille.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="panneau" role="tabpanel" id="panneau-buse" aria-labelledby="onglet-buse" tabindex="0" hidden>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/axe_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <img src="/validation-buse/axe_fr.webp" srcset="/validation-buse/axe_fr-480.webp 480w, /validation-buse/axe_fr-800.webp 800w, /validation-buse/axe_fr.webp 1135w" sizes="(max-width: 859px) 92vw, 530px" alt="Vitesse calculée sur l'axe de la buse comparée aux mesures PIV des cinq essais (trois laboratoires)" width="1135" height="639" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Vitesse sur l'axe : le calcul, et les mesures des cinq essais.</figcaption>
+                    </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>Lecture.</strong> Les cinq essais s'écartent eux-mêmes de 4,9 % de leur moyenne. Le calcul s'en écarte de 3,7 % en moyenne et de 6,2 % au maximum, et il sort de l'étendue des essais sur 4 des 12 points. Ce cas est laminaire : il ne dit rien des modèles de turbulence, que la cavité met à l'épreuve.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calcul</dt>
+                                <dd>OpenFOAM, axisymétrique, trois maillages de 6 295 à 31 473 mailles</dd>
+                            </div>
+                            <div>
+                                <dt>Contrôles</dt>
+                                <dd>Résidus inférieurs à 10<sup>−10</sup>, convergence en maillage d'ordre 1,77</dd>
+                            </div>
+                        </dl>
+                        <p class="validation-livrable"><a class="bouton bouton-clair" href="/validation-buse/">Voir le cas complet</a></p>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/champ_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <img src="/validation-buse/champ_fr.webp" srcset="/validation-buse/champ_fr-480.webp 480w, /validation-buse/champ_fr-800.webp 800w, /validation-buse/champ_fr-1200.webp 1200w, /validation-buse/champ_fr.webp 1421w" sizes="(max-width: 859px) 92vw, 530px" alt="Champ de vitesse calculé dans la buse, du convergent au jet" width="1421" height="517" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Le champ de vitesse, du convergent au jet.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/profils_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                            <img src="/validation-buse/profils_fr.webp" srcset="/validation-buse/profils_fr-480.webp 480w, /validation-buse/profils_fr-800.webp 800w, /validation-buse/profils_fr-1200.webp 1200w, /validation-buse/profils_fr.webp 1451w" sizes="(max-width: 859px) 92vw, 530px" alt="Profils de vitesse calculés et mesurés à quatre positions le long de la buse" width="1451" height="661" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Profils de vitesse à quatre positions le long de la buse.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour continuer</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/validation-buse/">La buse de la FDA, en détail<span>Les conditions de calcul, le résultat, ce que le cas ne montre pas et comment le reproduire.</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Le même contrôle, appliqué à un calcul que vous avez déjà.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

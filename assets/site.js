@@ -48,20 +48,6 @@
         window.addEventListener('resize', function () { if (window.innerWidth > 920) ouvrirMenu(false); });
     }
 
-    /* --- Lien de navigation de la section visible -------------------------- */
-    var liens = document.querySelectorAll('.navigation [data-section]');
-    if (liens.length && 'IntersectionObserver' in window) {
-        var observateur = new IntersectionObserver(function (entrees) {
-            entrees.forEach(function (entree) {
-                if (!entree.isIntersecting) return;
-                liens.forEach(function (lien) {
-                    lien.classList.toggle('actif', lien.getAttribute('href') === '#' + entree.target.id);
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        document.querySelectorAll('main section[id]').forEach(function (s) { observateur.observe(s); });
-    }
-
     /* --- Copier l'adresse e-mail ------------------------------------------- */
     var copier = document.getElementById('copier');
     var adresse = document.getElementById('adresse');

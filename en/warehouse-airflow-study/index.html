@@ -70,6 +70,12 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "Services",
+        "item": "https://lumantis-sim.github.io/en/services/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "Warehouse airflow",
         "item": "https://lumantis-sim.github.io/en/warehouse-airflow-study/"
       }
@@ -89,11 +95,11 @@
             <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
         </a>
         <nav class="navigation" aria-label="Main navigation">
-            <a href="/en/#prestations">Services</a>
-            <a href="/en/#demonstration">Case study</a>
-            <a href="/en/#validation">Validation</a>
+            <a href="/en/services/" aria-current="true">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/">Method</a>
+            <a href="/en/about/">About</a>
             <a href="/en/notes/">Notes</a>
-            <a href="/en/#apropos">About</a>
             <a href="/etude-aeraulique-entrepot/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
@@ -105,12 +111,12 @@
         </button>
     </div>
     <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
-        <a href="/en/#prestations">Services</a>
-        <a href="/en/#demonstration">Case study</a>
-        <a href="/en/#validation">Validation case</a>
-        <a href="/en/#methode">Method</a>
-        <a href="/en/notes/">Technical notes</a>
-        <a href="/en/#apropos">About</a>
+        <a href="/en/services/" aria-current="true">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/etude-aeraulique-entrepot/" lang="fr" hreflang="fr" title="Version française">FR</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -119,12 +125,12 @@
 
     <section class="service-intro">
         <div class="conteneur">
-            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Warehouse airflow</span></nav>
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/services/">Services</a> › <span aria-current="page">Warehouse airflow</span></nav>
             <h1>Airflow and thermal studies of warehouses and rooms</h1>
             <p class="chapeau">I simulate the temperature and air movement in your building, in summer and in winter. The simulation shows where the air drifts outside the set point, why, and what a change to the air supply would achieve, before you commit to any works.</p>
             <div class="actions">
                 <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20a%20room%20or%20warehouse&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
-                <a class="bouton bouton-clair" href="/en/#demonstration">See the case study</a>
+                <a class="bouton bouton-clair" href="/en/case-study/">See the case study</a>
             </div>
         </div>
     </section>
@@ -148,7 +154,7 @@
 <p>The case study published on this site covers a fictitious room of 12 × 8 × 4.5 m, with a set point of 22 ± 3 °C where the air meets the products.</p>
 <p>In summer, all the air around the racks stays within range. In winter, the warm air supplied at high level stays under the roof: a 7 °C difference between floor and ceiling, and 10% of the air around the racks out of range.</p>
 <p>Meanwhile, the air returning to the air handling unit is at 21.9 °C. A controller based on the return air sees nothing wrong.</p>
-<p><a href="/en/#demonstration">See the full case study</a></p>
+<p><a href="/en/case-study/">See the full case study</a></p>
             </div>
             <figure class="figure-service">
                 <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open the full-size image">
@@ -352,6 +358,10 @@
                 <li><a href="/en/data-centre-cooling/">Data centres</a></li>
                 <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
                 <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
                 <li><a href="/en/notes/">Technical notes</a></li>
                 <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
             </ul>
@@ -366,7 +376,7 @@
                 <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
                 <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
-                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
                 <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
