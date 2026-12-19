@@ -7,7 +7,7 @@
 <meta name="description" content="Independent CFD engineer near Paris: airflow, heat transfer and combustion studies, from meshing to report, with quantified numerical uncertainty.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Raoutsi Gueddoura">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/">
@@ -29,12 +29,13 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/hero/coupe_ete.webp" as="image" imagesrcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" imagesizes="(max-width: 1180px) 94vw, 1100px">
 
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 </head>
-<body>
+<body class="accueil-page">
 
 <a class="lien-evitement" href="#contenu">Skip to content</a>
 
@@ -686,13 +687,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -706,7 +709,7 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
@@ -827,258 +830,7 @@
 }
 </script>
 
-<script>
-(function () {
-    'use strict';
-
-    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* --- Menu mobile ------------------------------------------------------- */
-    var boutonMenu = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrirMenu(ouvert) {
-        menu.classList.toggle('ouvert', ouvert);
-        boutonMenu.setAttribute('aria-expanded', String(ouvert));
-        boutonMenu.setAttribute('aria-label', ouvert ? 'Close menu' : 'Open menu');
-    }
-    boutonMenu.addEventListener('click', function () {
-        ouvrirMenu(boutonMenu.getAttribute('aria-expanded') !== 'true');
-    });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrirMenu(false); });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && boutonMenu.getAttribute('aria-expanded') === 'true') { ouvrirMenu(false); boutonMenu.focus(); }
-    });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) ouvrirMenu(false); });
-
-    /* --- En-tête : filet dès que la page défile ----------------------------- */
-    var entete = document.getElementById('entete');
-    function surDefilement() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    surDefilement();
-    window.addEventListener('scroll', surDefilement, { passive: true });
-
-    /* --- Lien de navigation de la section visible -------------------------- */
-    var liens = document.querySelectorAll('.navigation [data-section]');
-    if ('IntersectionObserver' in window) {
-        var observateur = new IntersectionObserver(function (entrees) {
-            entrees.forEach(function (entree) {
-                if (!entree.isIntersecting) return;
-                liens.forEach(function (lien) {
-                    if (lien.getAttribute('href') === '#' + entree.target.id) lien.setAttribute('aria-current', 'true');
-                    else lien.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        document.querySelectorAll('main section[id]').forEach(function (s) { observateur.observe(s); });
-    }
-
-    /* --- Copier l'adresse e-mail ------------------------------------------- */
-    var copier = document.getElementById('copier');
-    var adresse = document.getElementById('adresse');
-    var statut = document.getElementById('copieStatut');
-    copier.addEventListener('click', function () {
-        var texte = adresse.textContent.trim();
-        function ok() {
-            copier.textContent = 'Copied';
-            copier.classList.add('fait');
-            statut.textContent = 'E-mail address copied.';
-            setTimeout(function () { copier.textContent = 'Copy'; copier.classList.remove('fait'); }, 1800);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(texte).then(ok, function () { window.prompt('E-mail address:', texte); });
-        } else {
-            window.prompt('E-mail address:', texte);
-        }
-    });
-
-    /* --- Onglets de l'étude de cas -------------------------------------------- */
-    document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
-        var onglets = Array.prototype.slice.call(liste.querySelectorAll('[role="tab"]'));
-        function choisir(onglet, donnerFocus) {
-            onglets.forEach(function (o) {
-                var actif = o === onglet;
-                o.setAttribute('aria-selected', String(actif));
-                o.tabIndex = actif ? 0 : -1;
-                var panneau = document.getElementById(o.getAttribute('aria-controls'));
-                panneau.hidden = !actif;
-                if (!actif) panneau.querySelectorAll('video').forEach(function (v) { v.pause(); });
-            });
-            if (donnerFocus) onglet.focus();
-        }
-        onglets.forEach(function (onglet, i) {
-            onglet.addEventListener('click', function () { choisir(onglet, false); });
-            onglet.addEventListener('keydown', function (e) {
-                var j = null;
-                if (e.key === 'ArrowRight') j = (i + 1) % onglets.length;
-                else if (e.key === 'ArrowLeft') j = (i - 1 + onglets.length) % onglets.length;
-                else if (e.key === 'Home') j = 0;
-                else if (e.key === 'End') j = onglets.length - 1;
-                if (j !== null) { e.preventDefault(); choisir(onglets[j], true); }
-            });
-        });
-    });
-
-    /* --- Images des projets ------------------------------------------------- */
-    document.querySelectorAll('[data-vues]').forEach(function (bloc) {
-        var image = bloc.querySelector('.projet-image img');
-        var source = bloc.querySelector('.projet-image source');
-        var boutons = bloc.querySelectorAll('.vues button');
-        boutons.forEach(function (b) {
-            b.addEventListener('click', function () {
-                if (source) {
-                    source.srcset = b.getAttribute('data-srcset-v') || b.getAttribute('data-srcset') || b.getAttribute('data-src');
-                    if (b.hasAttribute('data-wv')) { source.setAttribute('width', b.getAttribute('data-wv')); source.setAttribute('height', b.getAttribute('data-hv')); }
-                }
-                if (b.hasAttribute('data-srcset')) image.srcset = b.getAttribute('data-srcset');
-                else image.removeAttribute('srcset');
-                image.src = b.getAttribute('data-src');
-                image.alt = b.getAttribute('data-alt');
-                if (b.hasAttribute('data-w')) { image.width = +b.getAttribute('data-w'); image.height = +b.getAttribute('data-h'); }
-                image.parentNode.classList.toggle('entier', b.hasAttribute('data-entier'));
-                boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-            });
-        });
-    });
-
-    /* --- Sonde virtuelle ------------------------------------------------------
-       Grilles de 0,1 m (120 x 45 cellules, ligne 0 au sol), températures en
-       dixièmes de degré à partir de 10 °C, encodées en base64. */
-    var champ = document.getElementById('champ');
-    if (!champ) return;
-    var d = JSON.parse(document.getElementById('donnees-coupe').textContent);
-    function decoder(b64) {
-        var s = atob(b64), t = new Float32Array(s.length);
-        for (var i = 0; i < s.length; i++) t[i] = d.t0 + s.charCodeAt(i) * d.pas;
-        return t;
-    }
-    var grilles = { ete: decoder(d.grilles.ete), hiver: decoder(d.grilles.hiver) };
-    var descriptions = {
-        ete: "Vertical section of the room in summer: the cold air jet supplied at high level drops towards the floor, warm air stays under the roof.",
-        hiver: "Vertical section of the room in winter: the warm air supplied at high level stays under the roof, the air is cooler near the floor."
-    };
-    var noms = { ete: 'Summer', hiver: 'Winter' };
-    var viseur = document.getElementById('viseur');
-    var lecture = document.getElementById('lecture');
-    var lectureT = document.getElementById('lectureT');
-    var lecturePos = document.getElementById('lecturePos');
-    var lectureEtat = document.getElementById('lectureEtat');
-    var annonce = document.getElementById('sondeAnnonce');
-    var boutonsSaison = document.querySelectorAll('.saisons button');
-    var saison = 'ete';
-    var px = 3.0, pz = 3.05;        // position de la sonde, en mètres
-    var anim = null;
-
-    function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function fr(v, n) { return v.toFixed(n); }
-
-    function temperature(x, z) {
-        var fx = x / (d.lx / d.nx) - 0.5, fz = z / (d.lz / d.nz) - 0.5;
-        var i0 = borne(Math.floor(fx), 0, d.nx - 1), k0 = borne(Math.floor(fz), 0, d.nz - 1);
-        var i1 = Math.min(d.nx - 1, i0 + 1), k1 = Math.min(d.nz - 1, k0 + 1);
-        var ax = borne(fx - i0, 0, 1), az = borne(fz - k0, 0, 1);
-        var g = grilles[saison];
-        function v(i, k) { return g[k * d.nx + i]; }
-        return (1 - az) * ((1 - ax) * v(i0, k0) + ax * v(i1, k0)) + az * ((1 - ax) * v(i0, k1) + ax * v(i1, k1));
-    }
-    function texteTemperature(t) {
-        if (t >= 29) return '> 29 °C';
-        if (t < 15) return '< 15 °C';
-        var r = Math.round(t * 2) / 2;
-        return (r % 1 === 0 ? r.toFixed(0) : fr(r, 1)) + ' °C';
-    }
-    function etat(t) {
-        if (t < 19) return ['etat-froid', 'too cold'];
-        if (t > 25) return ['etat-chaud', 'too warm'];
-        return ['etat-ok', 'within the 19–25 °C range'];
-    }
-
-    function placer(x, z, annoncer) {
-        px = borne(x, 0.05, d.lx - 0.05);
-        pz = borne(z, 0.05, d.lz - 0.05);
-        var w = champ.clientWidth, h = champ.clientHeight;
-        var gauche = px / d.lx * w, haut = (1 - pz / d.lz) * h;
-        viseur.style.left = gauche + 'px';
-        viseur.style.top = haut + 'px';
-        var t = temperature(px, pz), e = etat(t);
-        lectureT.textContent = texteTemperature(t);
-        lecturePos.textContent = fr(px, 1) + ' m from the supply, ' + fr(pz, 1) + ' m above the floor';
-        lectureEtat.className = 'lecture-etat ' + e[0];
-        lectureEtat.textContent = e[1];
-        if (getComputedStyle(lecture).position === 'absolute') {
-            var lw = lecture.offsetWidth, lh = lecture.offsetHeight;
-            var lx = gauche + 18;
-            if (lx + lw > w - 4) lx = gauche - 18 - lw;
-            var ly = borne(haut - lh / 2, 6, h - lh - 6);
-            lecture.style.left = lx + 'px';
-            lecture.style.top = ly + 'px';
-        } else {
-            lecture.style.left = '';
-            lecture.style.top = '';
-        }
-        if (annoncer) {
-            annonce.textContent = noms[saison] + ', ' + lecturePos.textContent + ': ' +
-                texteTemperature(t).replace('>', 'above').replace('<', 'below') + ', ' + e[1] + '.';
-        }
-    }
-
-    var interagi = false;
-    function arreterAnimation() {
-        interagi = true;
-        if (anim) { cancelAnimationFrame(anim); anim = null; }
-    }
-
-    function depuisPointeur(e) {
-        var r = champ.getBoundingClientRect();
-        placer((e.clientX - r.left) / r.width * d.lx, (1 - (e.clientY - r.top) / r.height) * d.lz, false);
-    }
-    champ.addEventListener('pointerdown', function (e) { arreterAnimation(); depuisPointeur(e); });
-    champ.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'mouse' || e.buttons) { arreterAnimation(); depuisPointeur(e); }
-    });
-    champ.addEventListener('keydown', function (e) {
-        var pas = e.shiftKey ? 0.5 : 0.1, x = px, z = pz;
-        if (e.key === 'ArrowLeft') x -= pas;
-        else if (e.key === 'ArrowRight') x += pas;
-        else if (e.key === 'ArrowUp') z += pas;
-        else if (e.key === 'ArrowDown') z -= pas;
-        else return;
-        e.preventDefault();
-        arreterAnimation();
-        placer(x, z, true);
-    });
-
-    boutonsSaison.forEach(function (b) {
-        b.addEventListener('click', function () {
-            saison = b.getAttribute('data-saison');
-            boutonsSaison.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-            champ.querySelectorAll('img[data-saison]').forEach(function (img) {
-                img.hidden = img.getAttribute('data-saison') !== saison;
-            });
-            champ.setAttribute('aria-label', descriptions[saison]);
-            placer(px, pz, document.activeElement === champ);
-        });
-    });
-    window.addEventListener('resize', function () { placer(px, pz, false); });
-
-    /* Un seul mouvement au chargement : la sonde monte du sol jusque dans le
-       jet d'air froid, pour montrer que la lecture change avec la position. */
-    if (reduit) {
-        placer(3.0, 3.05, false);
-    } else {
-        placer(3.0, 0.3, false);
-        var debut = null, duree = 2400, z0 = 0.3, z1 = 3.05;
-        var lancer = function () {
-            anim = requestAnimationFrame(function etapeAnim(t) {
-                if (debut === null) debut = t;
-                var u = Math.min(1, (t - debut) / duree);
-                var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-                placer(3.0, z0 + (z1 - z0) * e, false);
-                anim = u < 1 ? requestAnimationFrame(etapeAnim) : null;
-            });
-        };
-        setTimeout(function () { if (!interagi) lancer(); }, 700);
-    }
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
