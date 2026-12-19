@@ -857,11 +857,12 @@ figcaption a { color: inherit; }
    ========================================================================== */
 .cas-bandeau { padding-block: clamp(42px, 5.5vw, 72px); }
 .cas-mention {
-    display: inline-block;
-    margin: 0 0 18px;
-    padding: 5px 12px;
-    border: 1px solid var(--filet-sombre);
-    color: var(--papier);
+    display: block;
+    max-width: var(--mesure);
+    margin: 18px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--filet-sombre);
+    color: var(--brume);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -1052,15 +1053,15 @@ figcaption a { color: inherit; }
 .outils {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 14px;
-    margin: 0 0 10px;
+    gap: 4px 14px;
+    margin: 0 0 12px;
     padding: 0;
     list-style: none;
     color: var(--brume);
     font-size: 0.8rem;
     letter-spacing: 0.02em;
 }
-.outils li + li { padding-left: 14px; border-left: 1px solid var(--filet-sombre); }
+.outils li:not(:last-child) { padding-right: 14px; border-right: 1px solid var(--filet-sombre); }
 
 .validation-chapeau {
     margin: clamp(26px, 3.4vw, 40px) 0 0;
@@ -1070,14 +1071,17 @@ figcaption a { color: inherit; }
 .validation-chapeau + .validation-figures { margin-top: clamp(16px, 2vw, 22px); }
 .fig-libelle { color: var(--nuit); font-weight: 600; }
 
-.galerie { display: grid; gap: clamp(22px, 3vw, 36px); margin-top: clamp(30px, 4vw, 46px); }
+.galerie { margin-top: clamp(30px, 4vw, 46px); }
+.galerie .projet-fig + .projet-fig { margin-top: clamp(22px, 3vw, 36px); }
 .projet-fig { margin: 0; }
 .projet-image { display: block; background: var(--plaque); padding: clamp(10px, 1.4vw, 16px); }
 .projet-image img { width: 100%; height: auto; margin: 0 auto; }
 .projet-image.libre img { width: auto; max-width: min(100%, 541px); }
 @media (min-width: 760px) {
     .travaux-texte { grid-template-columns: 1fr 1fr; }
-    .galerie { grid-template-columns: repeat(2, 1fr); align-items: start; }
+    .galerie { columns: 2; column-gap: clamp(22px, 3vw, 36px); }
+    .galerie .projet-fig { break-inside: avoid; margin-bottom: clamp(22px, 3vw, 36px); }
+    .galerie .projet-fig + .projet-fig { margin-top: 0; }
 }
 
 /* ==========================================================================
