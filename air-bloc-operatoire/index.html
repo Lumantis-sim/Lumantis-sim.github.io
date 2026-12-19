@@ -70,6 +70,12 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "Prestations",
+        "item": "https://lumantis-sim.github.io/prestations/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "Air en milieu de santé",
         "item": "https://lumantis-sim.github.io/air-bloc-operatoire/"
       }
@@ -89,11 +95,11 @@
             <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
         </a>
         <nav class="navigation" aria-label="Navigation principale">
-            <a href="/#prestations">Prestations</a>
-            <a href="/#demonstration">Étude de cas</a>
-            <a href="/#validation">Validation</a>
+            <a href="/prestations/" aria-current="true">Prestations</a>
+            <a href="/etude-de-cas/">Étude de cas</a>
+            <a href="/methode/">Méthode</a>
+            <a href="/a-propos/">À propos</a>
             <a href="/notes/">Notes</a>
-            <a href="/#apropos">À propos</a>
             <a href="/en/operating-room-airflow/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
         </nav>
@@ -105,12 +111,12 @@
         </button>
     </div>
     <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
-        <a href="/#prestations">Prestations</a>
-        <a href="/#demonstration">Étude de cas</a>
-        <a href="/#validation">Cas de validation</a>
-        <a href="/#methode">Méthode</a>
-        <a href="/notes/">Notes techniques</a>
-        <a href="/#apropos">À propos</a>
+        <a href="/prestations/" aria-current="true">Prestations</a>
+        <a href="/etude-de-cas/">Étude de cas</a>
+        <a href="/methode/">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/operating-room-airflow/" lang="en" hreflang="en" title="English version">EN</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
@@ -119,7 +125,7 @@
 
     <section class="service-intro">
         <div class="conteneur">
-            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Air en milieu de santé</span></nav>
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a> › <span aria-current="page">Air en milieu de santé</span></nav>
             <h1>Simulation de l'air des blocs opératoires et des chambres</h1>
             <p class="chapeau">Un plafond soufflant est dimensionné pour une salle d'essai vide. Dans une vraie salle, les lampes, les bras, l'équipe et la chaleur des équipements déforment l'écoulement. Je calcule l'air de la salle telle qu'elle sera construite, pour voir ce qui reste de la zone protégée.</p>
             <div class="actions">
@@ -246,7 +252,7 @@
                 <a class="planche-cadre" href="/validation/champ.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                     <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Champ de température et lignes de courant dans une cavité en convection naturelle turbulente" width="1555" height="660" loading="lazy" decoding="async"></picture>
                 </a>
-                <figcaption>Un second cas de validation, en convection naturelle, comparé aux mesures d'Ampofo et Karayiannis (2003). <a href="/#validation">Voir le cas complet</a>.</figcaption>
+                <figcaption>Un second cas de validation, en convection naturelle, comparé aux mesures d'Ampofo et Karayiannis (2003). <a href="/validation/">Voir le cas complet</a>.</figcaption>
             </figure>
             </div>
         </div>
@@ -334,6 +340,10 @@
                 <li><a href="/refroidissement-data-center/">Data centers</a></li>
                 <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
                 <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
                 <li><a href="/notes/">Notes techniques</a></li>
                 <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
             </ul>
@@ -348,7 +358,7 @@
                 <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
                 <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
-                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
                 <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>

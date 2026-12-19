@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode, formules et questions fréquentes | Lumantis</title>
+<meta name="description" content="Comment se déroule une étude CFD, du cadrage au rapport. Les trois formules, les informations pratiques et les réponses aux questions fréquentes.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/methode/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/methode/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/method/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/methode/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/methode/">
+<meta property="og:title" content="Méthode, formules et questions fréquentes | Lumantis">
+<meta property="og:description" content="Comment se déroule une étude CFD, du cadrage au rapport. Les trois formules, les informations pratiques et les réponses aux questions fréquentes.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-methode.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Comment se déroule une étude",
+    "description": "Comment se déroule une étude CFD, du cadrage au rapport. Les trois formules, les informations pratiques et les réponses aux questions fréquentes.",
+    "url": "https://lumantis-sim.github.io/methode/",
+    "inLanguage": "fr",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Méthode",
+        "item": "https://lumantis-sim.github.io/methode/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/prestations/">Prestations</a>
+            <a href="/etude-de-cas/">Étude de cas</a>
+            <a href="/methode/" aria-current="page">Méthode</a>
+            <a href="/a-propos/">À propos</a>
+            <a href="/notes/">Notes</a>
+            <a href="/en/method/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/method/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/prestations/">Prestations</a>
+        <a href="/etude-de-cas/">Étude de cas</a>
+        <a href="/methode/" aria-current="page">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/method/" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Méthode</span></nav>
+            <h1>Comment se déroule une étude</h1>
+            <p class="chapeau">Un calcul CFD dépend de ses hypothèses autant que du logiciel. Elles sont écrites dès le devis, chaque résultat est contrôlé avant de vous être remis, et vous êtes tenu au courant de l'avancement tout au long de l'étude.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/etude-de-cas/">Voir un exemple d'étude</a>
+            </div>
+            <ul class="preuves">
+                <li>Incertitude numérique chiffrée dans chaque rapport</li>
+                <li>Rapports en français ou en anglais</li>
+                <li>Logiciels libres : aucune licence refacturée</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="etapes" aria-labelledby="titre-etapes">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-etapes">Les quatre étapes</h2>
+            </div>
+            <ol class="etapes">
+                <li>
+                    <h3>Cadrage et devis</h3>
+                    <p>Vous décrivez le besoin en quelques lignes. Je reviens vers vous avec mes questions, puis un devis ferme : hypothèses, livrables, délai.</p>
+                    <span class="engagement">Réponse rapide</span>
+                </li>
+                <li>
+                    <h3>Données et modèle</h3>
+                    <p>Géométrie, conditions de fonctionnement et mesures disponibles deviennent une maquette numérique, maillée puis vérifiée.</p>
+                    <span class="engagement">Test de sensibilité au maillage</span>
+                </li>
+                <li>
+                    <h3>Calcul et contrôles</h3>
+                    <p>Calcul, puis vérification de la convergence, des bilans et, quand elles existent, des mesures.</p>
+                    <span class="engagement">Incertitude numérique chiffrée</span>
+                </li>
+                <li>
+                    <h3>Rapport et restitution</h3>
+                    <p>Un rapport clair, en français ou en anglais, les fichiers de résultats et une réunion pour en parler.</p>
+                    <span class="engagement">Résultats dans des formats ouverts</span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="formules" aria-labelledby="titre-formules">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-formules">Trois formules</h2>
+            </div>
+            <div class="formats">
+                <article class="format">
+                    <h3>À la journée</h3>
+                    <p>Vous gardez la maîtrise du dossier et la relation avec votre client ; j'apporte la capacité de calcul.</p>
+                    <p class="pour">Pour les pics de charge et les délais courts.</p>
+                </article>
+                <article class="format">
+                    <h3>Au forfait</h3>
+                    <p>Cadrage écrit, hypothèses et limites explicitées, devis ferme, puis un rapport exploitable. Acompte de 30&nbsp;% à la commande.</p>
+                    <p class="pour">Pour une étude au périmètre stable et bien défini.</p>
+                </article>
+                <article class="format">
+                    <h3>Pour une gamme de produits</h3>
+                    <p>Un protocole de calcul fixé sur un premier modèle, puis appliqué à l'identique aux suivants : vos références restent comparables. Tarif dégressif à partir du deuxième modèle.</p>
+                    <p class="pour">Pour les fabricants qui caractérisent plusieurs références.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pratique" aria-labelledby="titre-pratique">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-pratique">Informations pratiques</h2>
+            </div>
+            <dl class="cadre-pro">
+                <div>
+                    <dt>Immatriculation</dt>
+                    <dd>SIRET 105 448 096 00013</dd>
+                </div>
+                <div>
+                    <dt>Confidentialité</dt>
+                    <dd>Accord signé sans difficulté</dd>
+                </div>
+                <div>
+                    <dt>Logiciels</dt>
+                    <dd>Outils libres (OpenFOAM, ParaView, Python), sans licence à refacturer</dd>
+                </div>
+                <div>
+                    <dt>Facturation</dt>
+                    <dd>TVA non applicable, art. 293 B du CGI</dd>
+                </div>
+                <div>
+                    <dt>Zone d'intervention</dt>
+                    <dd>Île-de-France et à distance</dd>
+                </div>
+                <div>
+                    <dt>Réponse</dt>
+                    <dd>Rapide, à chaque demande</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="titre-questions">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-questions">Questions fréquentes</h2>
+            </div>
+            <div class="questions">
+                <details>
+                    <summary>Quelles données faut-il fournir&nbsp;?</summary>
+                    <p>La géométrie (CAO, plans ou maquette 3D), les conditions de fonctionnement (débits, pressions, températures, propriétés des fluides) et, si vous en avez, des mesures pour comparer. Le cadrage sert à faire la liste ensemble ; une donnée manquante devient une hypothèse écrite, jamais devinée. Le détail est dans la note <a href="/notes/devis-etude-cfd-informations/">Devis d'étude CFD : les informations à préparer</a>.</p>
+                </details>
+                <details>
+                    <summary>Combien de temps dure une étude&nbsp;?</summary>
+                    <p>Je réponds rapidement à chaque demande. Le délai de réalisation dépend du volume de calcul et de ma charge de travail du moment ; il est fixé avec vous dans le devis. Comme je travaille en indépendant, je peux m'organiser pour aller vite, et je vous tiens au courant de l'avancement tout au long de l'étude.</p>
+                </details>
+                <details>
+                    <summary>Quels logiciels utilisez-vous&nbsp;?</summary>
+                    <p>Pour le calcul, surtout OpenFOAM : un code de référence, utilisé dans l'industrie comme dans la recherche, et libre. Aucune licence n'est refacturée, les calculs sont reproductibles et les fichiers de calcul peuvent vous être remis. Autour du calcul, je développe mes propres outils en Python et en C++ (préparation, post-traitement, rapports), et j'utilise Cantera pour la chimie de la combustion. Les résultats sont livrés dans des formats ouverts, lisibles avec ParaView. Avantages et limites dans la note <a href="/notes/openfoam-etude-industrielle/">OpenFOAM pour une étude industrielle</a>.</p>
+                </details>
+                <details>
+                    <summary>Comment savoir si un résultat de calcul est fiable&nbsp;?</summary>
+                    <p>Chaque étude vérifie la convergence du calcul, boucle les bilans de masse et d'énergie et mesure l'effet du maillage sur les résultats. Le rapport donne une incertitude numérique pour les grandeurs clés et, quand des mesures existent, les compare au calcul. Vous savez ainsi ce qui vient du modèle et ce qui vient du calcul : les <a href="/validation/">cas de validation</a> en sont deux exemples. La méthode est expliquée dans la note <a href="/notes/incertitude-numerique-gci/">Incertitude numérique : la méthode GCI</a>.</p>
+                </details>
+                <details>
+                    <summary>Pouvez-vous vérifier un calcul réalisé par quelqu'un d'autre&nbsp;?</summary>
+                    <p>Oui. Je reprends la mise en données, la convergence, les bilans et la sensibilité au maillage, puis je vous remets un avis écrit : ce que le calcul permet de conclure, ses limites, et les points à reprendre s'il y en a. Les questions que je pose sont dans la note <a href="/notes/relire-rapport-cfd-liste-controle/">Relire un rapport de calcul CFD</a>.</p>
+                </details>
+                <details>
+                    <summary>Je fabrique des produits aérauliques : pouvez-vous caractériser une gamme&nbsp;?</summary>
+                    <p>Oui : pertes de charge en fonction du débit, coefficient K, vitesses, répartition des débits et directions de soufflage, à partir de vos fichiers CAO (STEP). Le protocole est défini et validé sur un premier modèle, puis appliqué à l'identique aux suivants pour que vos références restent comparables. Pourquoi la définition de K compte : <a href="/notes/coefficient-perte-de-charge-k/">la note sur le coefficient K</a>.</p>
+                </details>
+                <details>
+                    <summary>Mes données restent-elles confidentielles&nbsp;?</summary>
+                    <p>Oui. Je signe un accord de confidentialité si vous le souhaitez, vos données ne servent qu'à votre étude, et elles sont supprimées en fin de mission sur simple demande. Si votre politique de sécurité l'impose, nous choisissons ensemble où tournent les calculs.</p>
+                </details>
+                <details>
+                    <summary>En quelle langue sont les rapports&nbsp;?</summary>
+                    <p>En français ou en anglais, au choix.</p>
+                </details>
+                <details>
+                    <summary>Et si mon problème sort de votre périmètre&nbsp;?</summary>
+                    <p>Je vous le dis dès le cadrage. Mieux vaut un « ce n'est pas pour moi » rapide qu'une étude mal menée.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour continuer</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/validation/">Validation<span>Deux calculs comparés à des mesures publiées, avec leurs écarts.</span></a></li>
+                <li><a href="/prestations/">Prestations<span>Dix sujets : la question posée, ce que vous recevez, le cas publié le plus proche.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

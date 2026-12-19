@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation: two CFD calculations against measurements | Lumantis</title>
+<meta name="description" content="Two published experiments reproduced with OpenFOAM. Difference from measurement: 14% on a heat transfer, 3.7% on average on a velocity.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/validation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/validation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/validation/">
+<meta property="og:title" content="Validation: two CFD calculations against measurements | Lumantis">
+<meta property="og:description" content="Two published experiments reproduced with OpenFOAM. Difference from measurement: 14% on a heat transfer, 3.7% on average on a velocity.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-validation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Two calculations compared with published measurements",
+    "description": "Two published experiments reproduced with OpenFOAM. Difference from measurement: 14% on a heat transfer, 3.7% on average on a velocity.",
+    "url": "https://lumantis-sim.github.io/en/validation/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Method",
+        "item": "https://lumantis-sim.github.io/en/method/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Validation",
+        "item": "https://lumantis-sim.github.io/en/validation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/services/">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/" aria-current="true">Method</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/validation/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/validation/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/services/">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/" aria-current="true">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/validation/" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/method/">Method</a> › <span aria-current="page">Validation</span></nav>
+            <h1>Two calculations compared with published measurements</h1>
+            <p class="chapeau">A calculation is only worth something if you know how wrong it might be. I reproduced two reference experiments to separate what comes from the mesh from what comes from the physical model. The difference from measurement is 14% on the heat transfer in the cavity and 3.7% on average along the nozzle axis; the numerical uncertainty is 0.3% and 0.11%.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/nozzle-validation/">See the nozzle case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="comparaison" aria-labelledby="titre-comparaison">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-comparaison">The two cases, side by side</h2>
+            </div>
+            <div class="tableau comparatif">
+                <table role="table">
+                    <caption class="invisible">The two validation cases, side by side</caption>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <td role="cell"><span class="invisible">Criterion</span></td>
+                            <th scope="col" role="columnheader">Natural convection in a cavity</th>
+                            <th scope="col" role="columnheader">FDA benchmark nozzle</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Numerical uncertainty</th>
+                            <td role="cell"><b>0.3%</b> on heat transfer</td>
+                            <td role="cell"><b>0.11%</b> on peak velocity</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Difference from measurement</th>
+                            <td role="cell"><b>14%</b> on heat transfer</td>
+                            <td role="cell"><b>3.7%</b> on average along the axis</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Flow</th>
+                            <td role="cell">Air between a wall at 50 °C and one at 10 °C, in a 0.75 m cavity. Turbulent, Ra = 1.58 × 10<sup>9</sup>.</td>
+                            <td role="cell">Jet leaving a 4 mm throat. Laminar, Re = 500.</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Measurements</th>
+                            <td role="cell">Ampofo and Karayiannis (2003)</td>
+                            <td role="cell">Three independent laboratories, five runs</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Put to the test</th>
+                            <td role="cell">The turbulence model and natural convection</td>
+                            <td role="cell">The flow solution, the mesh and the post-processing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="detail" aria-labelledby="titre-detail">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-detail">Each case in detail</h2>
+            </div>
+            <div class="onglets" role="tablist" aria-label="Validation cases in detail">
+                <button type="button" role="tab" id="onglet-cavite" aria-controls="panneau-cavite" aria-selected="true">Cavity</button>
+                <button type="button" role="tab" id="onglet-buse" aria-controls="panneau-buse" aria-selected="false" tabindex="-1">FDA nozzle</button>
+            </div>
+            <p class="figures-aide">Tap a figure to enlarge it.</p>
+
+            <div class="panneau" role="tabpanel" id="panneau-cavite" aria-labelledby="onglet-cavite" tabindex="0">
+                <div class="validation-figures">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                        </a>
+                        <figcaption>Velocity and temperature at mid-height, and local Nusselt number on the hot wall: three meshes compared with measurements. Figures labelled in French.</figcaption>
+                    </figure>
+                </div>
+                <div class="validation-paire">
+                    <figure class="tableau">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Quantity</th>
+                                        <th scope="col">CFD</th>
+                                        <th scope="col">Measured</th>
+                                        <th scope="col">Numerical uncertainty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Mean Nusselt number, hot wall</th>
+                                        <td>54.3</td>
+                                        <td>62.9</td>
+                                        <td>0.3%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Peak velocity, hot side</th>
+                                        <td>0.257&nbsp;m/s</td>
+                                        <td>0.213&nbsp;m/s</td>
+                                        <td>1.3%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Centre temperature (T*)</th>
+                                        <td>0.497</td>
+                                        <td>0.52</td>
+                                        <td>0.02%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Core stratification</th>
+                                        <td>0.77</td>
+                                        <td>not published</td>
+                                        <td>16%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <figcaption>Finest mesh. Numerical uncertainty: grid convergence index (Celik et al., 2008). The paper publishes no core stratification value; the literature gives about 0.5 for this cavity, a known gap that studies attribute to the end walls, that is to the three-dimensional nature of the experiment.</figcaption>
+                        </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>How to read it.</strong> On heat transfer, the numerical uncertainty is 0.3% and the difference from the measurement is 14%. The mesh therefore does not explain the gap. It may come from the turbulence model, from wall-to-wall radiation that the measurement does not correct for, or from the non-uniformity of the experimental walls. Only the core stratification still depends noticeably on the mesh, and the report says so.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calculation</dt>
+                                <dd>OpenFOAM, k–ω SST model, steady and transient, three meshes from 6,400 to 32,400 cells</dd>
+                            </div>
+                            <div>
+                                <dt>Checks</dt>
+                                <dd>Convergence, energy balance closed to within 0.2%, sensitivity to boundary conditions</dd>
+                            </div>
+                            <div>
+                                <dt>Report</dt>
+                                <dd>13 pages, in English or French, and two videos, on request.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/champ.webp" data-agrandi-v="/validation/champ_v.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 859px) 92vw, 530px" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Temperature and streamlines, and velocity magnitude on a log scale.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/maillages.webp" data-agrandi-v="/validation/maillages_v.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 859px) 92vw, 530px" alt="The three meshes, refined towards the walls, and the first cell size" width="1583" height="505" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>The three meshes, refined towards the walls, and the first cell size.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="panneau" role="tabpanel" id="panneau-buse" aria-labelledby="onglet-buse" tabindex="0" hidden>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/axe_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/axe_en.webp" srcset="/validation-buse/axe_en-480.webp 480w, /validation-buse/axe_en-800.webp 800w, /validation-buse/axe_en.webp 1135w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed velocity along the nozzle axis compared with PIV measurements from the five runs (three laboratories)" width="1135" height="639" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Velocity along the axis: the simulation, and the measurements from the five runs.</figcaption>
+                    </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>How to read it.</strong> The five runs themselves depart from their mean by 4.9%. The simulation departs from it by 3.7% on average and 6.2% at most, and it falls outside the range of the runs at 4 of the 12 points. This case is laminar: it says nothing about turbulence models, which the cavity puts to the test.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calculation</dt>
+                                <dd>OpenFOAM, axisymmetric, three meshes from 6,295 to 31,473 cells</dd>
+                            </div>
+                            <div>
+                                <dt>Checks</dt>
+                                <dd>Residuals below 10<sup>−10</sup>, observed mesh convergence of order 1.77</dd>
+                            </div>
+                        </dl>
+                        <p class="validation-livrable"><a class="bouton bouton-clair" href="/en/nozzle-validation/">See the full case</a></p>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/champ_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/champ_en.webp" srcset="/validation-buse/champ_en-480.webp 480w, /validation-buse/champ_en-800.webp 800w, /validation-buse/champ_en-1200.webp 1200w, /validation-buse/champ_en.webp 1421w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed velocity field in the nozzle, from the contraction to the jet" width="1421" height="517" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>The velocity field, from the contraction to the jet.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/profils_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/profils_en.webp" srcset="/validation-buse/profils_en-480.webp 480w, /validation-buse/profils_en-800.webp 800w, /validation-buse/profils_en-1200.webp 1200w, /validation-buse/profils_en.webp 1445w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed and measured velocity profiles at four positions along the nozzle" width="1445" height="661" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Velocity profiles at four positions along the nozzle.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Where to go next</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/en/nozzle-validation/">The FDA nozzle, in detail<span>The calculation conditions, the result, what the case does not show and how to reproduce it.</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>The same check, applied to a calculation you already have.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

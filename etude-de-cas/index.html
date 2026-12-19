@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude de cas CFD : température d'un local de stockage | Lumantis</title>
+<meta name="description" content="Un local de stockage simulé en été et en hiver (cas fictif) : cartes de température, zones hors plage, redémarrage du traitement d'air, méthode et résultats.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/etude-de-cas/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-de-cas/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/case-study/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-de-cas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/etude-de-cas/">
+<meta property="og:title" content="Étude de cas CFD : température d'un local de stockage | Lumantis">
+<meta property="og:description" content="Un local de stockage simulé en été et en hiver (cas fictif) : cartes de température, zones hors plage, redémarrage du traitement d'air, méthode et résultats.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-etude-de-cas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Étude de cas : un local de stockage, été comme hiver",
+    "description": "Un local de stockage simulé en été et en hiver (cas fictif) : cartes de température, zones hors plage, redémarrage du traitement d'air, méthode et résultats.",
+    "url": "https://lumantis-sim.github.io/etude-de-cas/",
+    "inLanguage": "fr",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Étude de cas",
+        "item": "https://lumantis-sim.github.io/etude-de-cas/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/prestations/">Prestations</a>
+            <a href="/etude-de-cas/" aria-current="page">Étude de cas</a>
+            <a href="/methode/">Méthode</a>
+            <a href="/a-propos/">À propos</a>
+            <a href="/notes/">Notes</a>
+            <a href="/en/case-study/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/case-study/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/prestations/">Prestations</a>
+        <a href="/etude-de-cas/" aria-current="page">Étude de cas</a>
+        <a href="/methode/">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/case-study/" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Étude de cas</span></nav>
+            <h1>Étude de cas : un local de stockage, été comme hiver</h1>
+            <p class="chapeau">Pour montrer ce qu'apporte une étude, j'ai traité un cas de bout en bout, comme pour un client : un local de stockage dont l'air doit rester entre 19 et 25&nbsp;°C. Les dimensions et les conditions sont illustratives ; la démarche, les contrôles et le rapport sont ceux d'une vraie étude. En hiver, 10&nbsp;% de l'air au contact des racks sort de la plage, et une régulation sur la reprise ne le voit pas.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/etude-aeraulique-entrepot/">Voir la prestation</a>
+            </div>
+            <p class="cas-mention">Cas fictif, données illustratives</p>
+            <dl class="cas-chiffres">
+                <div>
+                    <dt>63&nbsp;360</dt>
+                    <dd>mailles</dd>
+                </div>
+                <div>
+                    <dt>0,8&nbsp;%</dt>
+                    <dd>bilan d'énergie bouclé à cette précision près</dd>
+                </div>
+                <div>
+                    <dt>7&nbsp;°C</dt>
+                    <dd>d'écart entre le sol et le plafond, en hiver</dd>
+                </div>
+                <div>
+                    <dt>90 à 100&nbsp;%</dt>
+                    <dd>de l'air au contact des racks dans la plage, 15&nbsp;min après un redémarrage</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="resultats" aria-labelledby="titre-resultats">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-resultats">Les résultats en images</h2>
+            </div>
+            <div class="onglets" role="tablist" aria-label="Résultats de l'étude de cas">
+                <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Hiver</button>
+                <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Été</button>
+                <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Zones hors plage</button>
+                <button type="button" role="tab" id="onglet-redemarrage" aria-controls="panneau-redemarrage" aria-selected="false" tabindex="-1">Redémarrage</button>
+                <button type="button" role="tab" id="onglet-local" aria-controls="panneau-local" aria-selected="false" tabindex="-1">Le local</button>
+                <button type="button" role="tab" id="onglet-videos" aria-controls="panneau-videos" aria-selected="false" tabindex="-1">Vidéos</button>
+            </div>
+
+            <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Cartographie des températures en hiver : trois plans horizontaux et une coupe verticale, l'air chaud reste sous la toiture" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Température de l'air à 0,5&nbsp;m, 1,8&nbsp;m et 3,4&nbsp;m, et coupe dans l'allée centrale. L'air chaud soufflé en hauteur reste sous la toiture : le bas des racks est frais, le haut trop chaud.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/cartes_ete.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/cartes_ete_v-480.webp 480w, /demo/cartes_ete_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_ete.webp" srcset="/demo/cartes_ete-480.webp 480w, /demo/cartes_ete-640.webp 640w, /demo/cartes_ete-800.webp 800w, /demo/cartes_ete.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Cartographie des températures en été : trois plans horizontaux et une coupe verticale avec le jet d'air froid" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Le jet d'air refroidi plonge vers la reprise ; la chaleur de la toiture reste au-dessus des racks, qui restent dans la plage.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Zones trop froides et trop chaudes aux trois hauteurs de rack, en été et en hiver" width="1400" height="779" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Zones hors de la plage 19–25&nbsp;°C aux trois hauteurs de rack. Elles indiquent où placer les sondes lors de la cartographie thermique.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/redemarrage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/redemarrage_v-480.webp 480w, /demo/redemarrage_v.webp 730w" sizes="100vw" width="730" height="1934"><img src="/demo/redemarrage.webp" srcset="/demo/redemarrage-480.webp 480w, /demo/redemarrage-640.webp 640w, /demo/redemarrage-800.webp 800w, /demo/redemarrage.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Après un arrêt du traitement d'air : part de l'air au contact des racks dans la plage au cours du temps, et coupes du local à 2, 5, 15 et 60 minutes en été et en hiver" width="1400" height="1181" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Redémarrage après un arrêt du traitement d'air : en haut, la part de l'air au contact des racks dans la plage ; en bas, la coupe du local à 2, 5, 15 et 60&nbsp;min. Le régime établi est atteint en 23&nbsp;min au plus.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/local.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <img src="/demo/local.webp" srcset="/demo/local-480.webp 480w, /demo/local-640.webp 640w, /demo/local-800.webp 800w, /demo/local.webp 1133w" sizes="(max-width: 999px) 92vw, 800px" alt="Le local étudié : 12 m sur 8 m et 4,5 m de haut, soufflage en hauteur sur un mur, reprise en partie basse sur le mur opposé, deux rangées de racks" width="1133" height="459" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Soufflage en hauteur d'un côté, reprise en partie basse de l'autre, deux rangées de racks de part et d'autre de l'allée centrale.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-videos" aria-labelledby="onglet-videos" tabindex="0" hidden>
+                <div class="videos">
+                    <figure>
+                        <video controls preload="none" playsinline poster="/demo/video_temperature_demo.webp">
+                            <source src="/demo/video_temperature_demo.mp4" type="video/mp4">
+                            Votre navigateur ne lit pas cette vidéo.
+                        </video>
+                        <figcaption>Régime établi : un plan monte du sol au plafond, puis une coupe balaie le local.</figcaption>
+                    </figure>
+                    <figure>
+                        <video controls preload="none" playsinline poster="/demo/video_redemarrage.webp">
+                            <source src="/demo/video_redemarrage.mp4" type="video/mp4">
+                            Votre navigateur ne lit pas cette vidéo.
+                        </video>
+                        <figcaption>Redémarrage du traitement d'air : la première heure, condensée en quelques dizaines de secondes.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="etude" aria-labelledby="titre-etude">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-etude">L'étude point par point</h2>
+            </div>
+            <dl class="fiche">
+                <div>
+                    <dt>Contexte</dt>
+                    <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
+                </div>
+                <div>
+                    <dt>Questions</dt>
+                    <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
+                </div>
+                <div>
+                    <dt>Méthode</dt>
+                    <dd>OpenFOAM, écoulement instationnaire avec flottabilité, 63&nbsp;360 mailles, parois et soufflage propres à chaque saison. Stabilité de 18 sondes virtuelles vérifiée, bilan d'énergie bouclé à 0,8&nbsp;% près.</dd>
+                </div>
+                <div>
+                    <dt>Résultats</dt>
+                    <dd>
+                        <ul class="resultats">
+                            <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
+                            <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
+                            <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
+                            <li>Après un redémarrage, <strong>90 à 100&nbsp;%</strong> de l'air au contact des racks est dans la plage en 15&nbsp;min.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Ce que l'étude apporte</dt>
+                    <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
+                </div>
+                <div>
+                    <dt>Livrable</dt>
+                    <dd>Un rapport de 9 pages, deux vidéos et une réunion de restitution.</dd>
+                </div>
+            </dl>
+            <div class="cas-suite">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Rapport%20de%20l%27%C3%A9tude%20de%20cas&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20rapport%20complet%20de%20l%27%C3%A9tude%20de%20cas%20(local%20de%20stockage).%0D%0A%0D%0ASoci%C3%A9t%C3%A9%20%3A%0D%0AFonction%20%3A%0D%0A">Recevoir le rapport complet</a>
+                <p>Hypothèses, résultats par saison, redémarrage et contrôles de qualité du calcul : le rapport vous est envoyé par e-mail.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour continuer</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/validation/">Validation<span>Deux calculs comparés à des mesures publiées : ce qui permet de juger la méthode.</span></a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Entrepôts et locaux de stockage<span>La prestation : dans quels cas elle sert, ce que vous recevez et les données à fournir.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

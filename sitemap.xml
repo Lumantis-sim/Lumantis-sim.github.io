@@ -15,6 +15,76 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/"/>
   </url>
   <url>
+    <loc>https://lumantis-sim.github.io/prestations/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/prestations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/prestations/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/services/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/prestations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/prestations/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/etude-de-cas/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-de-cas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/case-study/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-de-cas/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/case-study/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-de-cas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/case-study/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-de-cas/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/validation/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/validation/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/methode/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/methode/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/method/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/methode/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/method/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/methode/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/method/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/methode/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/a-propos/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/a-propos/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/about/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/a-propos/"/>
+  </url>
+  <url>
     <loc>https://lumantis-sim.github.io/etude-aeraulique-entrepot/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/"/>

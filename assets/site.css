@@ -183,8 +183,6 @@ a:hover { color: var(--nuit); }
    2. Sections et fonds
    ========================================================================== */
 .section { padding-block: clamp(48px, 6.5vw, 92px); }
-.section-bandes { padding-block: 0; }
-.bande { padding-block: clamp(44px, 6vw, 84px); }
 .section-tete { margin-bottom: clamp(22px, 3.2vw, 38px); }
 .section-tete h2 { max-width: 26ch; }
 .section-tete p {
@@ -196,7 +194,6 @@ a:hover { color: var(--nuit); }
 
 .fond-ivoire { background: var(--papier); }
 .fond-blanc { background: var(--plaque); }
-.fond-brume { background: var(--brume); }
 .fond-nuit { background: var(--nuit); }
 .fond-nuit-2 { background: var(--nuit-2); }
 
@@ -210,34 +207,6 @@ a:hover { color: var(--nuit); }
 .fond-nuit a, .fond-nuit-2 a { color: var(--brume); }
 .fond-nuit a:hover, .fond-nuit-2 a:hover { color: var(--plaque); }
 .fond-nuit .section-tete p, .fond-nuit-2 .section-tete p { color: var(--brume); }
-
-/* Numérotation des sections de l'accueil, 1 à 8, en petit, à gauche du titre. */
-.accueil-page main { counter-reset: section; }
-.accueil-page main .section { counter-increment: section; }
-.accueil-page main .section h2::before {
-    content: counter(section) " ";
-    display: block;
-    margin-bottom: 0.45em;
-    color: var(--petrole);
-    font-family: var(--police);
-    font-size: 1.5rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    line-height: 1;
-}
-@media (min-width: 860px) {
-    .accueil-page main .section h2 {
-        position: relative;
-        padding-left: 3.4rem;
-    }
-    .accueil-page main .section h2::before {
-        position: absolute;
-        left: 0;
-        top: 0.18em;
-        margin: 0;
-    }
-}
 
 /* ==========================================================================
    3. En-tête et navigation
@@ -279,11 +248,9 @@ a:hover { color: var(--nuit); }
     text-decoration: none;
 }
 .navigation a:hover { color: var(--nuit); }
-.navigation a.actif,
 .navigation a[aria-current] {
     color: var(--nuit);
 }
-.navigation a.actif::after,
 .navigation a[aria-current]::after {
     content: "";
     position: absolute;
@@ -317,6 +284,7 @@ a:hover { color: var(--nuit); }
     text-decoration: none;
 }
 .menu-mobile a:last-child { border-bottom: 0; }
+.menu-mobile a[aria-current] { border-left: 3px solid var(--petrole); padding-left: calc(var(--marge) - 3px); font-weight: 600; }
 
 @media (max-width: 920px) {
     .navigation { display: none; }
@@ -591,7 +559,7 @@ figcaption a { color: inherit; }
 .tableau figcaption { margin-top: 10px; }
 
 /* ==========================================================================
-   8. Accueil — hero
+   8. Accueil : haut de page
    ========================================================================== */
 .accueil {
     background: var(--nuit);
@@ -601,7 +569,7 @@ figcaption a { color: inherit; }
     padding-block: clamp(40px, 5.5vw, 76px);
     overflow: hidden;
 }
-.accueil h1 { color: var(--papier); max-width: 15ch; }
+.accueil h1 { color: var(--papier); max-width: 24ch; font-size: clamp(2.1rem, 3.5vw, 2.95rem); }
 .accueil .chapeau { color: var(--brume); max-width: 46ch; margin-top: 20px; }
 .accueil .bouton { border-color: var(--papier); background: var(--papier); color: var(--nuit); }
 .accueil .bouton:hover { background: var(--plaque); }
@@ -625,13 +593,6 @@ figcaption a { color: inherit; }
 }
 .preuves li { padding: 9px 0; border-bottom: 1px solid var(--filet-sombre); }
 
-.precision {
-    max-width: 52ch;
-    margin: 20px 0 0;
-    color: var(--brume);
-    font-size: 0.92rem;
-}
-
 @media (min-width: 1024px) {
     .accueil-grille { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .accueil > .conteneur { padding-right: 0; }
@@ -653,7 +614,6 @@ figcaption a { color: inherit; }
     margin-bottom: 12px;
 }
 .sonde-titre { margin: 0; color: var(--papier); font-weight: 600; font-size: 1rem; }
-.sonde-titre span { display: block; margin-top: 3px; color: var(--brume); font-weight: 400; font-size: 0.86rem; }
 
 .saisons { display: inline-flex; border: 1px solid var(--filet-sombre); }
 .saisons button {
@@ -760,6 +720,21 @@ figcaption a { color: inherit; }
 .etat-chaud { color: var(--chaud); }
 .etat-ok { color: var(--conforme); }
 
+@media (max-width: 699px) {
+    /* Téléphone : la lecture passe sous la coupe, qui reste entièrement visible. */
+    .lecture {
+        position: static;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 14px;
+        align-items: center;
+        margin-top: 8px;
+        box-shadow: none;
+    }
+    .lecture-t { grid-row: 1 / 3; min-width: 4.6ch; }
+    .lecture-pos, .lecture-etat { margin-top: 0; }
+}
+
 .sonde-pied {
     padding-right: var(--marge);
     display: flex;
@@ -784,18 +759,63 @@ figcaption a { color: inherit; }
     border: 1px solid var(--papier);
 }
 .echelle-graduations { position: relative; height: 1.2em; margin-top: 5px; font-size: 0.78rem; }
-.echelle-graduations span { position: absolute; transform: translateX(-50%); color: var(--brume); font-variant-numeric: tabular-nums; }
+.echelle-graduations span { position: absolute; white-space: nowrap; transform: translateX(-50%); color: var(--brume); font-variant-numeric: tabular-nums; }
 .echelle-graduations span:first-child { transform: none; }
 .echelle-graduations span:last-child { transform: translateX(-100%); }
-.echelle-legende { margin: 6px 0 0; color: var(--brume); font-size: 0.78rem; }
-.sonde-aide { flex: 1 1 15rem; margin: 0; color: var(--brume); }
 
 @media (max-width: 1023px) {
     .sonde { margin-top: clamp(30px, 5vw, 44px); }
 }
 
+/* --- Accueil : situations, exemple d'étude, fiabilité ---------------------- */
+.accueil-page .section { padding-block: clamp(44px, 5.6vw, 80px); }
+.accueil-page .section-tete h2 { max-width: none; }
+.duo h2 { max-width: 22ch; }
+.situations { display: grid; gap: 34px; }
+.situation-bloc h3 { margin: 0 0 8px; font-size: clamp(1.2rem, 1.8vw, 1.4rem); }
+.situation-bloc p { margin: 0 0 14px; color: var(--acier); font-size: 0.99rem; }
+.situation-bloc ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filet-fort); }
+.situation-bloc li { border-bottom: 1px solid var(--filet); }
+.situation-bloc li a {
+    display: block;
+    padding: 10px 0;
+    color: var(--nuit);
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+}
+.situation-bloc li a:hover { color: var(--petrole-texte); text-decoration: underline; }
+@media (min-width: 900px) {
+    /* Les listes de liens commencent à la même hauteur dans les trois colonnes. */
+    .situations { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(32px, 4vw, 56px); }
+    .situation-bloc { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+    .situation-bloc ul { align-self: start; }
+}
+
+.exemple { display: grid; gap: 26px; }
+.exemple .section-tete { margin: 0; }
+.exemple .cas-chiffres { grid-template-columns: 1fr; margin: 0; }
+.exemple .cas-chiffres div { padding: 13px 0; }
+.exemple .cas-mention { margin: 12px 0 0; padding: 0; border: 0; }
+.exemple .actions { margin-top: 20px; }
+@media (min-width: 900px) {
+    .exemple {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-rows: auto 1fr;
+        gap: 22px clamp(36px, 4.6vw, 68px);
+        align-items: start;
+    }
+    .exemple > .planche-cadre { grid-column: 1; grid-row: 1 / 3; }
+    .exemple > .section-tete, .exemple-resultats { grid-column: 2; }
+}
+
+.duo { display: grid; gap: 18px; }
+@media (min-width: 900px) {
+    .duo { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: clamp(30px, 4vw, 70px); align-items: start; }
+}
+
 /* ==========================================================================
-   9. Accueil — 1. Prestations
+   9. Index des prestations
    Un seul index des dix sujets, rangés par situation du client. Sur grand
    écran, la fiche du sujet choisi s'affiche à droite de l'index ; sur
    téléphone, elle s'ouvre sous le sujet.
@@ -905,9 +925,8 @@ figcaption a { color: inherit; }
 }
 
 /* ==========================================================================
-   10. Accueil — 2. Étude de cas
+   10. Étude de cas
    ========================================================================== */
-.cas-bandeau { padding-block: clamp(42px, 5.5vw, 72px); }
 .cas-mention {
     display: block;
     max-width: var(--mesure);
@@ -946,7 +965,6 @@ figcaption a { color: inherit; }
     .cas-chiffres { grid-template-columns: repeat(4, 1fr); }
 }
 
-.cas-visuel { padding-block: clamp(36px, 4.6vw, 60px); }
 .onglets {
     display: flex;
     flex-wrap: wrap;
@@ -973,7 +991,6 @@ figcaption a { color: inherit; }
 }
 .panneau[hidden] { display: none; }
 
-.cas-rubriques { padding-block: clamp(36px, 4.6vw, 60px); }
 .resultats { margin: 0; padding-left: 1.25em; }
 .resultats li { margin-bottom: 9px; }
 .resultats li::marker { color: var(--petrole-texte); }
@@ -984,7 +1001,7 @@ figcaption a { color: inherit; }
 .fond-nuit .cas-suite p, .fond-nuit-2 .cas-suite p { color: var(--brume); }
 
 /* ==========================================================================
-   11. Accueil — 3. Validation
+   11. Validation
    Les deux cas dans un même tableau, puis un onglet par cas.
    ========================================================================== */
 .comparatif { margin-top: 0; overflow-x: visible; }
@@ -1013,7 +1030,7 @@ figcaption a { color: inherit; }
 }
 
 .comparatif sup, .validation-points sup { line-height: 0; }
-#validation .onglets { margin: clamp(30px, 4vw, 46px) 0 0; }
+#detail .onglets { margin-bottom: 0; }
 .figures-aide { margin: 12px 0 18px; color: var(--acier); font-size: 0.875rem; }
 .validation-figures { display: grid; gap: clamp(26px, 3.4vw, 40px); }
 .validation-paire { display: grid; gap: clamp(22px, 3vw, 40px); margin-top: clamp(24px, 3vw, 36px); align-items: start; }
@@ -1042,7 +1059,7 @@ figcaption a { color: inherit; }
 .validation-livrable { max-width: var(--mesure); margin: 18px 0 0; color: var(--acier); font-size: 0.96rem; }
 
 /* ==========================================================================
-   12. Accueil — 4. Méthode
+   12. Méthode
    ========================================================================== */
 .etapes {
     display: grid;
@@ -1097,7 +1114,7 @@ figcaption a { color: inherit; }
 }
 .format h3 { margin: 0 0 8px; font-size: 1.08rem; }
 .format p { margin: 0; color: var(--acier); font-size: 0.95rem; }
-.format.pour { margin-top: 10px; color: var(--nuit); font-size: 0.92rem; }
+.format .pour { margin-top: 10px; color: var(--nuit); font-size: 0.92rem; }
 @media (min-width: 820px) {
     .formats { grid-template-columns: repeat(3, 1fr); }
     .formats .format + .format { padding-left: clamp(22px, 3vw, 34px); border-left: 1px solid var(--filet); }
@@ -1117,7 +1134,7 @@ figcaption a { color: inherit; }
 }
 
 /* ==========================================================================
-   13. Accueil — 5. À propos
+   13. À propos
    ========================================================================== */
 .apropos-grille { display: grid; gap: clamp(30px, 4vw, 56px); align-items: start; }
 .apropos-texte { max-width: 54ch; font-size: clamp(1.05rem, 1.35vw, 1.15rem); color: var(--encre); }
@@ -1139,7 +1156,7 @@ figcaption a { color: inherit; }
 }
 
 /* ==========================================================================
-   14. Accueil — 6. Travaux
+   14. Travaux de recherche
    ========================================================================== */
 .travaux-texte { display: grid; gap: clamp(24px, 3.2vw, 44px); margin-top: clamp(22px, 3vw, 32px); }
 .travaux-texte h3 { margin: 0 0 6px; font-size: 1.12rem; }
@@ -1175,7 +1192,7 @@ figcaption a { color: inherit; }
 }
 
 /* ==========================================================================
-   15. Accueil — 7. Questions
+   15. Questions
    ========================================================================== */
 .questions { max-width: 80ch; margin-top: clamp(10px, 1.6vw, 18px); border-top: 1px solid var(--filet); }
 .questions details { border-bottom: 1px solid var(--filet); }
@@ -1206,7 +1223,7 @@ figcaption a { color: inherit; }
 }
 
 /* ==========================================================================
-   16. Accueil — 8. Contact
+   16. Accueil : contact
    ========================================================================== */
 .contact-grille { display: grid; gap: clamp(28px, 4vw, 54px); align-items: start; }
 .contact-texte p { max-width: var(--mesure); color: var(--brume); }
@@ -1249,19 +1266,13 @@ figcaption a { color: inherit; }
 }
 .copier:hover { border-color: var(--papier); }
 .copier.fait { border-color: var(--papier); }
-.contact-second {
-    margin: 0;
-    border-top: 1px solid var(--filet-sombre);
-    color: var(--brume);
-    font-size: 0.96rem;
-}
-.contact-second div { padding: 13px 0; border-bottom: 1px solid var(--filet-sombre); }
-.contact-second dt { margin: 0 0 3px; color: var(--papier); font-weight: 600; font-size: 0.9rem; }
-.contact-second dd { margin: 0; }
+.contact-texte h2 { margin-bottom: 14px; }
+.contact-zone { margin-top: clamp(22px, 3vw, 30px); font-size: 0.96rem; }
+.contact-direct dd a.contact-plaquette { font-family: var(--police); font-size: 1.05rem; text-decoration: underline; }
+@media (min-width: 820px) { .contact-grille .contact-direct { margin-top: 8px; } }
 @media (min-width: 820px) {
     .contact-grille { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 }
-.contact-infos { display: grid; gap: clamp(22px, 3vw, 30px); }
 
 /* ==========================================================================
    17. Pied de page
@@ -1339,6 +1350,7 @@ figcaption a { color: inherit; }
 .page-service .section { padding-block: clamp(42px, 5.6vw, 76px); }
 .page-service main > section.section:nth-of-type(odd) { background: var(--plaque); }
 .page-service main > section.section:nth-of-type(even) { background: var(--papier); }
+.page-service main > section.section.fond-nuit { background: var(--nuit); }
 .page-service main > section.section.fond-nuit-2 { background: var(--nuit-2); }
 .page-service .section-tete { margin-bottom: clamp(18px, 2.6vw, 30px); }
 
@@ -1422,6 +1434,16 @@ figcaption a { color: inherit; }
     border-top: 1px solid var(--filet);
     color: var(--acier);
     font-size: 0.95rem;
+}
+
+/* --- Pages dédiées --------------------------------------------------------- */
+.service-intro .cas-mention { margin-top: 30px; }
+.service-intro .cas-chiffres { margin-top: 18px; }
+#suite .index-liens a span { flex-basis: 100%; }
+@media (min-width: 1000px) {
+    /* Carte et légende côte à côte : la figure tient dans un écran. */
+    #resultats .planche { display: grid; grid-template-columns: minmax(0, 800px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    #resultats .planche figcaption { margin-top: 0; }
 }
 
 /* ==========================================================================
@@ -1698,21 +1720,20 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
     :root { --papier: #fff; --brume: #fff; }
     body { background: #fff; color: #000; font-size: 10.5pt; }
     .entete, .menu-mobile, .lien-evitement, .actions, .bouton, .copier,
-    .saisons, .onglets, .figures-aide, .sonde-aide, .note-nav, .sommaire, .sommaire-repli,
+    .saisons, .onglets, .figures-aide, .note-nav, .sommaire, .sommaire-repli,
     .visionneuse, .appel-mobile, .bouton-menu, .langue-mobile { display: none !important; }
-    .accueil, .fond-nuit, .fond-nuit-2, .service-intro, .note-tete, .pied,
-    .cas-bandeau {
+    .accueil, .fond-nuit, .fond-nuit-2, .service-intro, .note-tete, .pied {
         background: #fff !important;
         color: #000 !important;
     }
     .accueil h1, .fond-nuit h1, .fond-nuit h2, .fond-nuit h3,
     .fond-nuit-2 h1, .fond-nuit-2 h2, .fond-nuit-2 h3,
     .service-intro h1, .note-tete h1, .pied a, .pied,
-    .sonde-titre, .sonde-titre span, .cas-chiffres dt, .cas-chiffres dd,
-    .contact-direct a.contact-ligne, .contact-second, .preuves, .precision,
+    .sonde-titre, .cas-chiffres dt, .cas-chiffres dd,
+    .accueil *, .fond-nuit *, .fond-nuit-2 *, .preuves,
     .projet p, .fil, .fil a, .note-tete .chapeau, .note-meta, .mentions-corps,
     .pied-titre, .accueil .chapeau, .service-intro .chapeau, .sonde-pied,
-    .echelle-graduations span, .echelle-legende {
+    .echelle-graduations span {
         color: #000 !important;
     }
     .cas-chiffres div, .cas-chiffres, .preuves li, .pied-haut, .pied-bas,

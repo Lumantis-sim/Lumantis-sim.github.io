@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD case study: temperature in a storage room | Lumantis</title>
+<meta name="description" content="A storage room simulated in summer and winter (fictitious case): temperature maps, out-of-range zones, restart of the air handling unit, method and results.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/case-study/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-de-cas/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/case-study/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-de-cas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/case-study/">
+<meta property="og:title" content="CFD case study: temperature in a storage room | Lumantis">
+<meta property="og:description" content="A storage room simulated in summer and winter (fictitious case): temperature maps, out-of-range zones, restart of the air handling unit, method and results.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-case-study.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Case study: a storage room, summer and winter",
+    "description": "A storage room simulated in summer and winter (fictitious case): temperature maps, out-of-range zones, restart of the air handling unit, method and results.",
+    "url": "https://lumantis-sim.github.io/en/case-study/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Case study",
+        "item": "https://lumantis-sim.github.io/en/case-study/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/services/">Services</a>
+            <a href="/en/case-study/" aria-current="page">Case study</a>
+            <a href="/en/method/">Method</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/etude-de-cas/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/etude-de-cas/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/services/">Services</a>
+        <a href="/en/case-study/" aria-current="page">Case study</a>
+        <a href="/en/method/">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/etude-de-cas/" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Case study</span></nav>
+            <h1>Case study: a storage room, summer and winter</h1>
+            <p class="chapeau">To show what a study delivers, I carried out a case from start to finish, as I would for a client: a storage room where the air must stay between 19 and 25&nbsp;°C. The dimensions and conditions are illustrative; the approach, the checks and the report are those of a real study. In winter, 10% of the air around the racks is out of range, and a controller based on the return air cannot see it.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/warehouse-airflow-study/">See the service</a>
+            </div>
+            <p class="cas-mention">Fictitious case, illustrative data</p>
+            <dl class="cas-chiffres">
+                <div>
+                    <dt>63,360</dt>
+                    <dd>cells</dd>
+                </div>
+                <div>
+                    <dt>0.8%</dt>
+                    <dd>energy balance closed to within this margin</dd>
+                </div>
+                <div>
+                    <dt>7&nbsp;°C</dt>
+                    <dd>difference between floor and ceiling, in winter</dd>
+                </div>
+                <div>
+                    <dt>90 to 100%</dt>
+                    <dd>of the air around the racks back within range 15&nbsp;min after a restart</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" id="resultats" aria-labelledby="titre-resultats">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-resultats">The results in pictures</h2>
+                <p>Figures and videos are labelled in French.</p>
+            </div>
+            <div class="onglets" role="tablist" aria-label="Case study results">
+                <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Winter</button>
+                <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Summer</button>
+                <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Out-of-range zones</button>
+                <button type="button" role="tab" id="onglet-redemarrage" aria-controls="panneau-redemarrage" aria-selected="false" tabindex="-1">Restart</button>
+                <button type="button" role="tab" id="onglet-local" aria-controls="panneau-local" aria-selected="false" tabindex="-1">The room</button>
+                <button type="button" role="tab" id="onglet-videos" aria-controls="panneau-videos" aria-selected="false" tabindex="-1">Videos</button>
+            </div>
+
+            <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Winter temperature maps: three horizontal planes and a vertical section, warm air stays under the roof" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Air temperature at 0.5&nbsp;m, 1.8&nbsp;m and 3.4&nbsp;m, and a section through the central aisle. The warm air supplied at high level stays under the roof: the bottom of the racks is cool, the top too warm.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/cartes_ete.webp" target="_blank" rel="noopener" title="Open full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/cartes_ete_v-480.webp 480w, /demo/cartes_ete_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_ete.webp" srcset="/demo/cartes_ete-480.webp 480w, /demo/cartes_ete-640.webp 640w, /demo/cartes_ete-800.webp 800w, /demo/cartes_ete.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Summer temperature maps: three horizontal planes and a vertical section with the cold air jet" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>The cooled air jet drops towards the return; the heat from the roof stays above the racks, which remain within range.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="Zones too cold and too warm at the three rack heights, in summer and winter" width="1400" height="779" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Zones outside the 19–25&nbsp;°C range at the three rack heights. They show where to put probes during temperature mapping.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/redemarrage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/demo/redemarrage_v-480.webp 480w, /demo/redemarrage_v.webp 730w" sizes="100vw" width="730" height="1934"><img src="/demo/redemarrage.webp" srcset="/demo/redemarrage-480.webp 480w, /demo/redemarrage-640.webp 640w, /demo/redemarrage-800.webp 800w, /demo/redemarrage.webp 1400w" sizes="(max-width: 999px) 92vw, 800px" alt="After the air handling unit stops: share of air around the racks within range over time, and room sections at 2, 5, 15 and 60 minutes in summer and winter" width="1400" height="1181" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Restart after the air handling unit stops: top, the share of air around the racks within range; bottom, the room section at 2, 5, 15 and 60&nbsp;min. Steady state is reached within 23&nbsp;min at most.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
+                <figure class="planche">
+                    <a class="planche-cadre" href="/demo/local.webp" target="_blank" rel="noopener" title="Open full-size image">
+                        <img src="/demo/local.webp" srcset="/demo/local-480.webp 480w, /demo/local-640.webp 640w, /demo/local-800.webp 800w, /demo/local.webp 1133w" sizes="(max-width: 999px) 92vw, 800px" alt="The room studied: 12 m by 8 m and 4.5 m high, high-level supply on one wall, low-level return on the opposite wall, two rows of racks" width="1133" height="459" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>High-level supply on one side, low-level return on the other, two rows of racks either side of the central aisle.</figcaption>
+                </figure>
+            </div>
+            <div class="panneau" role="tabpanel" id="panneau-videos" aria-labelledby="onglet-videos" tabindex="0" hidden>
+                <div class="videos">
+                    <figure>
+                        <video controls preload="none" playsinline poster="/demo/video_temperature_demo.webp">
+                            <source src="/demo/video_temperature_demo.mp4" type="video/mp4">
+                            Your browser cannot play this video.
+                        </video>
+                        <figcaption>Steady state: a plane rises from floor to ceiling, then a section sweeps through the room.</figcaption>
+                    </figure>
+                    <figure>
+                        <video controls preload="none" playsinline poster="/demo/video_redemarrage.webp">
+                            <source src="/demo/video_redemarrage.mp4" type="video/mp4">
+                            Your browser cannot play this video.
+                        </video>
+                        <figcaption>Air handling restart: the first hour, condensed into a few tens of seconds.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="etude" aria-labelledby="titre-etude">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-etude">The study, point by point</h2>
+            </div>
+            <dl class="fiche">
+                <div>
+                    <dt>Context</dt>
+                    <dd>Room of 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4.5&nbsp;m, two rows of racks on three levels, high-level supply, low-level return, 5&nbsp;air changes per hour. Set point: 22&nbsp;±&nbsp;3&nbsp;°C where the air meets the products.</dd>
+                </div>
+                <div>
+                    <dt>Questions</dt>
+                    <dd>Does the air around the racks stay within range, in summer and in winter? Where should the temperature mapping probes go? How long does it take to get back within range after the air handling unit stops?</dd>
+                </div>
+                <div>
+                    <dt>Method</dt>
+                    <dd>OpenFOAM, transient buoyant flow, 63,360 cells, wall and supply conditions specific to each season. Stability of 18 virtual probes checked, energy balance closed to within 0.8%.</dd>
+                </div>
+                <div>
+                    <dt>Results</dt>
+                    <dd>
+                        <ul class="resultats">
+                            <li>Summer: <strong>all the air</strong> around the racks stays within range; heat builds up under the roof.</li>
+                            <li>Winter: <strong>10%</strong> of the air around the racks is out of range, with a <strong>7&nbsp;°C</strong> difference between floor and ceiling.</li>
+                            <li>The return air stays at <strong>21.9&nbsp;°C</strong>, so a controller based on the return air cannot see this gap.</li>
+                            <li>After a restart, <strong>90 to 100%</strong> of the air around the racks is back within range in 15&nbsp;min.</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>What the study delivers</dt>
+                    <dd>The two probe locations to watch first during temperature mapping, and options to test before any works: blowing the warm winter air downwards, limiting heat gain through the roof in summer.</dd>
+                </div>
+                <div>
+                    <dt>Deliverable</dt>
+                    <dd>A 9-page report, two videos and a debrief meeting.</dd>
+                </div>
+            </dl>
+            <div class="cas-suite">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Case%20study%20report&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20receive%20the%20full%20report%20of%20the%20case%20study%20%28storage%20room%29.%0D%0A%0D%0ACompany%3A%0D%0APosition%3A%0D%0A">Request the full report</a>
+                <p>Assumptions, results per season, restart and quality checks: the report (in French) is sent to you by e-mail.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="suite" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Where to go next</h2>
+            </div>
+            <ul class="index-liens">
+                <li><a href="/en/validation/">Validation<span>Two calculations compared with published measurements: what lets you judge the method.</span></a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouses and storage rooms<span>The service: when it helps, what you receive and the data to provide.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
