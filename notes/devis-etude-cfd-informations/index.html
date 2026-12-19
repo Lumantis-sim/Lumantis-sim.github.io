@@ -133,13 +133,26 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#la-question-a-trancher">La question à trancher</a></li>
+                    <li><a href="#la-geometrie">La géométrie</a></li>
+                    <li><a href="#les-conditions-de-fonctionnement">Les conditions de fonctionnement</a></li>
+                    <li><a href="#les-mesures-existantes">Les mesures existantes</a></li>
+                    <li><a href="#le-livrable-et-l-echeance">Le livrable et l'échéance</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>La question à trancher</h2>
+<h2 id="la-question-a-trancher">La question à trancher</h2>
 <p>C'est le point le plus important, et le plus souvent oublié. « Simuler l'écoulement dans le local » ne suffit pas pour chiffrer. « Savoir si la température reste entre 15 et 25 °C au contact des produits, été comme hiver, avec le soufflage actuel » permet de définir le modèle, les cas à calculer et le livrable.</p>
 <p>Une bonne question débouche sur une décision : valider une conception, choisir entre deux solutions, expliquer un défaut constaté, fournir une valeur à un client.</p>
 
-<h2>La géométrie</h2>
+<h2 id="la-geometrie">La géométrie</h2>
 <ul>
 <li>Pour un produit : le modèle 3D, en STEP de préférence, et un plan coté.</li>
 <li>Pour un local : des plans cotés avec l'implantation des équipements, ou un relevé 3D.</li>
@@ -147,7 +160,7 @@
 </ul>
 <p>Une géométrie très détaillée n'est pas forcément utile : les vis, les congés et les petits perçages sont retirés avant le maillage. Ce nettoyage fait partie du devis, et son coût dépend de l'état du fichier.</p>
 
-<h2>Les conditions de fonctionnement</h2>
+<h2 id="les-conditions-de-fonctionnement">Les conditions de fonctionnement</h2>
 <ul>
 <li>les débits, les pressions, les températures d'entrée et de sortie ;</li>
 <li>les puissances dissipées et leur répartition ;</li>
@@ -162,10 +175,10 @@
                 <figcaption>Qui fait quoi pendant une étude, et les formats de fichiers échangés.</figcaption>
             </figure>
 
-<h2>Les mesures existantes</h2>
+<h2 id="les-mesures-existantes">Les mesures existantes</h2>
 <p>Des relevés de température, une perte de charge mesurée sur un banc, une vitesse relevée à l'anémomètre : même partielles, les mesures servent à vérifier que le modèle reproduit la situation réelle avant de comparer des variantes. Elles renforcent beaucoup la confiance dans les conclusions.</p>
 
-<h2>Le livrable et l'échéance</h2>
+<h2 id="le-livrable-et-l-echeance">Le livrable et l'échéance</h2>
 <ul>
 <li>le format attendu : rapport, tableau de résultats, figures à montrer à un client, fichiers de calcul ;</li>
 <li>la langue du rapport ;</li>
@@ -177,13 +190,26 @@
 <h3>À retenir</h3>
 <p>Un e-mail de quelques lignes suffit pour démarrer : la question, les données dont vous disposez et l'échéance. Le reste se précise pendant le cadrage, et les hypothèses retenues sont écrites dans le devis.</p>
 </div>
-
-
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#la-question-a-trancher">La question à trancher</a></li>
+                    <li><a href="#la-geometrie">La géométrie</a></li>
+                    <li><a href="#les-conditions-de-fonctionnement">Les conditions de fonctionnement</a></li>
+                    <li><a href="#les-mesures-existantes">Les mesures existantes</a></li>
+                    <li><a href="#le-livrable-et-l-echeance">Le livrable et l'échéance</a></li>
+                </ol>
+            </nav>
+            </div>
         </div>
     </div>
+    <nav class="note-nav conteneur" aria-label="Autres notes">
+        <a class="precedente" href="/notes/stratification-thermique-entrepot/"><span class="sens">Note précédente</span>Stratification en hiver : pourquoi l'air chaud reste sous la toiture</a>
+        <a class="suivante" href="/notes/openfoam-etude-industrielle/"><span class="sens">Note suivante</span>OpenFOAM pour une étude industrielle : ce que ça change pour vous</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Pour aller plus loin</h2>

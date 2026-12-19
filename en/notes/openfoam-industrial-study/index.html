@@ -133,12 +133,25 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-openfoam-is">What OpenFOAM is</a></li>
+                    <li><a href="#what-it-changes-for-you">What it changes for you</a></li>
+                    <li><a href="#the-limits">The limits</a></li>
+                    <li><a href="#if-your-team-uses-other-software">If your team uses other software</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>What OpenFOAM is</h2>
+<h2 id="what-openfoam-is">What OpenFOAM is</h2>
 <p>OpenFOAM is a computational fluid dynamics library written in C++ and released under the GNU GPL open-source licence. There are two main distributions: the OpenFOAM Foundation's (openfoam.org) and OpenCFD's (openfoam.com). The code is used in industry and research alike, for airflow, heat transfer, combustion, multiphase and compressible flows.</p>
 
-<h2>What it changes for you</h2>
+<h2 id="what-it-changes-for-you">What it changes for you</h2>
 <ul>
 <li><strong>No licence cost to pass on.</strong> The price of a study reflects the time spent, not a share of a software licence spread over projects.</li>
 <li><strong>Files you can keep.</strong> The complete case, mesh, conditions and settings, is a set of readable text files. You can archive it and have it rerun later, by me or by someone else, without buying software. The OpenFOAM version used is stated in the report, so the case can be rerun exactly.</li>
@@ -153,14 +166,14 @@
                 <figcaption>Validation case run in OpenFOAM: natural convection in a cavity, compared with measurements by Ampofo and Karayiannis (2003), labels in French. <a href="/en/#validation">See the case</a>.</figcaption>
             </figure>
 
-<h2>The limits</h2>
+<h2 id="the-limits">The limits</h2>
 <ul>
 <li>No built-in graphical interface: the case is set up through files and scripts. That is my job, but a team that wants to take over a case itself needs to know the tool.</li>
 <li>No vendor support included: the quality of the result rests on the engineer running it. That is why every study includes convergence and mesh checks and, where possible, a comparison with measurements.</li>
 <li>Some very specialised physical models exist in commercial codes and not in OpenFOAM. When that is the case, I tell you at the scoping stage.</li>
 </ul>
 
-<h2>If your team uses other software</h2>
+<h2 id="if-your-team-uses-other-software">If your team uses other software</h2>
 <p>An existing mesh can often be imported into OpenFOAM (Fluent, Gmsh or UNV formats, among others), and results exported as EnSight or VTK. For a review, a calculation done with another code is checked from the report, the convergence histories and the exported results, and if needed by an independent OpenFOAM simulation.</p>
 
 <div class="encadre">
@@ -168,17 +181,32 @@
 <p>OpenFOAM lowers the cost of a study and leaves you files you can use without a licence. The flip side is that quality depends entirely on the rigour of whoever runs it: always ask for the checks and the numerical uncertainty.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li><a href="https://openfoam.org">OpenFOAM Foundation, openfoam.org distribution.</a></li>
 <li><a href="https://www.openfoam.com">OpenCFD, openfoam.com distribution.</a></li>
 <li><a href="https://www.paraview.org">ParaView, open-source visualisation software.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-openfoam-is">What OpenFOAM is</a></li>
+                    <li><a href="#what-it-changes-for-you">What it changes for you</a></li>
+                    <li><a href="#the-limits">The limits</a></li>
+                    <li><a href="#if-your-team-uses-other-software">If your team uses other software</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Other notes">
+        <a class="precedente" href="/en/notes/cfd-quote-what-to-send/"><span class="sens">Previous note</span>Quoting a CFD study: what to prepare</a>
+        <a class="suivante" href="/en/notes/cfd-report-review-checklist/"><span class="sens">Next note</span>Reviewing a CFD report: the checklist</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>

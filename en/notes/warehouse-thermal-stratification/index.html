@@ -133,13 +133,25 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-mechanism">The mechanism</a></li>
+                    <li><a href="#what-it-does-in-a-room">What it does in a room</a></li>
+                    <li><a href="#the-options">The options</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>The mechanism</h2>
+<h2 id="the-mechanism">The mechanism</h2>
 <p>Warm air is lighter than the surrounding air: at 30 °C its density is about 3% lower than that of air at 20 °C. A warm jet supplied horizontally at high level therefore tends to rise and stay under the roof. It only reaches the occupied zone if its momentum is enough to overcome buoyancy, which depends on its velocity but also on the temperature difference, the supply height and obstructions. The balance between the two is expressed by the jet's Archimedes number: the larger it is, meaning a slow jet and a large temperature difference, the more the jet stays at the top.</p>
 <p>In summer it is the other way round. Cold air supplied at high level is heavier, falls towards the floor and mixes the room well. The same installation can therefore work well in summer and poorly in winter.</p>
 
-<h2>What it does in a room</h2>
+<h2 id="what-it-does-in-a-room">What it does in a room</h2>
             <figure class="figure-service">
                 <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open the full-size image">
                     <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Winter temperatures at three rack heights and a vertical section of the room" width="1400" height="1183" loading="lazy" decoding="async"></picture>
@@ -148,7 +160,7 @@
             </figure>
 <p>In the case study published on this site, a fictitious 12 × 8 × 4.5 m room with a set point of 22 ± 3 °C where the air meets the products, winter gives a 7 °C difference between floor and ceiling. The bottom of the racks is cool, the top too warm, and 10% of the air around the racks falls out of range. The air returning to the air handling unit is at 21.9 °C. A controller based on return air sees a correct temperature and corrects nothing.</p>
 
-<h2>The options</h2>
+<h2 id="the-options">The options</h2>
 <ul>
 <li>Supply lower, or point the terminals downwards in winter, with adjustable blades or variable-throw diffusers.</li>
 <li>Supply faster at the same flow rate, with smaller terminals: the jet travels further before buoyancy slows it. Noise and air velocity in the occupied zone limit this option.</li>
@@ -163,15 +175,29 @@
 <p>Warm high-level supply stratifies easily, and the return air probe does not see it. Before changing the installation, you need to know where the out-of-range air is, and which option fixes it without creating a problem elsewhere.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li>ASHRAE Handbook, Fundamentals, chapter Space Air Diffusion: jets, buoyancy and room air distribution.</li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-mechanism">The mechanism</a></li>
+                    <li><a href="#what-it-does-in-a-room">What it does in a room</a></li>
+                    <li><a href="#the-options">The options</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Other notes">
+        <a class="precedente" href="/en/notes/numerical-uncertainty-gci/"><span class="sens">Previous note</span>Numerical uncertainty: the GCI method in practice</a>
+        <a class="suivante" href="/en/notes/cfd-quote-what-to-send/"><span class="sens">Next note</span>Quoting a CFD study: what to prepare</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>

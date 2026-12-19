@@ -129,9 +129,23 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#pourquoi-ce-cas">Pourquoi ce cas</a></li>
+                    <li><a href="#les-conditions-de-calcul">Les conditions de calcul</a></li>
+                    <li><a href="#le-resultat">Le résultat</a></li>
+                    <li><a href="#l-incertitude-du-maillage">L'incertitude du maillage</a></li>
+                    <li><a href="#ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</a></li>
+                    <li><a href="#reproduire-ce-calcul">Reproduire ce calcul</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>Pourquoi ce cas</h2>
+<h2 id="pourquoi-ce-cas">Pourquoi ce cas</h2>
 <p>Quand un industriel confie une étude à un prestataire, il doit pouvoir juger si le calcul mérite confiance. La difficulté est que chaque étude est différente, et que la comparer à la réalité suppose des mesures que le client n'a pas toujours.</p>
 <p>La FDA, l'autorité de santé américaine, a créé deux cas de référence pour répondre à ce besoin dans le domaine des dispositifs médicaux : une buse et une pompe centrifuge, mesurées par plusieurs laboratoires indépendants. La géométrie, les conditions et les mesures sont publiques, et ces cas servent de base à la norme ASME V&amp;V 40. Les refaire est le moyen le plus direct de montrer ce que vaut une chaîne de calcul.</p>
 <p>J'ai refait la buse, en configuration élargissement brusque, au nombre de Reynolds de 500 dans le col. Le calcul est fait avec OpenFOAM, en axisymétrique et en régime laminaire, ce qui correspond à ce nombre de Reynolds.</p>
@@ -160,7 +174,7 @@
                 <figcaption>La géométrie de la buse, à l'échelle. L'écoulement arrive par la gauche, passe le col, puis débouche brusquement dans la conduite large où il forme un jet.</figcaption>
             </figure>
 
-<h2>Les conditions de calcul</h2>
+<h2 id="les-conditions-de-calcul">Les conditions de calcul</h2>
 <ul>
 <li>Fluide : analogue de sang newtonien, masse volumique 1056 kg/m³, viscosité 3,5 mPa·s, comme dans les essais.</li>
 <li>Débit : 5,206 mL/s, soit une vitesse moyenne de 0,414 m/s dans le col et un Reynolds de 500.</li>
@@ -169,7 +183,7 @@
 <li>Convergence poussée jusqu'à des résidus inférieurs à 10⁻¹⁰ sur la pression et la vitesse.</li>
 </ul>
 
-<h2>Le résultat</h2>
+<h2 id="le-resultat">Le résultat</h2>
 <figure class="figure-service">
 <a class="planche-cadre" href="/validation-buse/axe_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
 <img src="/validation-buse/axe_fr.webp" srcset="/validation-buse/axe_fr-480.webp 480w, /validation-buse/axe_fr-800.webp 800w, /validation-buse/axe_fr.webp 1135w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Vitesse calculée sur l'axe de la buse comparée aux mesures PIV des cinq laboratoires" width="1135" height="639" loading="lazy" decoding="async">
@@ -194,7 +208,7 @@
 <figcaption>Le champ de vitesse calculé. Le jet sort du col et s'élargit lentement, entouré d'une zone de recirculation le long de la paroi.</figcaption>
 </figure>
 
-<h2>L'incertitude du maillage</h2>
+<h2 id="l-incertitude-du-maillage">L'incertitude du maillage</h2>
 <figure class="figure-service">
 <a class="planche-cadre" href="/validation-buse/maillage_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
 <img src="/validation-buse/maillage_fr.webp" srcset="/validation-buse/maillage_fr-480.webp 480w, /validation-buse/maillage_fr-800.webp 800w, /validation-buse/maillage_fr.webp 941w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Vitesse maximale sur l'axe pour trois maillages de finesse croissante" width="941" height="632" loading="lazy" decoding="async">
@@ -204,18 +218,30 @@
 <p>Les trois maillages donnent 0,7475, 0,7490 et 0,7497 m/s pour la vitesse maximale sur l'axe. La convergence observée est d'ordre 1,77, proche de l'ordre théorique du schéma, et l'incertitude de maillage calculée par la méthode GCI vaut 0,11 %.</p>
 <p>Cette valeur est faible parce que le cas est simple et le maillage structuré. Sur une géométrie industrielle réelle, elle est plus grande, et c'est précisément pour cela qu'elle est chiffrée dans chaque rapport. La méthode est détaillée dans la note <a href="/notes/incertitude-numerique-gci/">Incertitude numérique : la méthode GCI</a>.</p>
 
-<h2>Ce que le cas ne montre pas</h2>
+<h2 id="ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</h2>
 <p>La perte de charge calculée entre −88 et +80 mm vaut 301 Pa, contre une moyenne de 349 Pa pour les laboratoires. L'écart paraît grand, mais les laboratoires eux-mêmes donnent entre 230 et 413 Pa pour la même expérience : la mesure de pression est ici beaucoup moins reproductible que celle de la vitesse, et elle ne permet pas de trancher.</p>
 <p>Ce cas est laminaire et axisymétrique. Il valide la résolution de l'écoulement, le maillage et la chaîne de post-traitement, pas les modèles de turbulence, qui se valident sur d'autres cas comme <a href="/#validation">la cavité en convection naturelle</a> présentée sur la page d'accueil.</p>
 
-<h2>Reproduire ce calcul</h2>
+<h2 id="reproduire-ce-calcul">Reproduire ce calcul</h2>
 <p>La géométrie et les mesures viennent du dépôt public de la FDA, <a href="https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks" target="_blank" rel="noopener">CFD and Blood Damage Benchmarks</a>. Les publications de référence sont Hariharan et coll. (2011) pour les mesures PIV et Stewart et coll. (2012) pour l'étude inter-laboratoires. Les fichiers de calcul peuvent vous être remis si vous souhaitez refaire le cas.</p>
 
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#pourquoi-ce-cas">Pourquoi ce cas</a></li>
+                    <li><a href="#les-conditions-de-calcul">Les conditions de calcul</a></li>
+                    <li><a href="#le-resultat">Le résultat</a></li>
+                    <li><a href="#l-incertitude-du-maillage">L'incertitude du maillage</a></li>
+                    <li><a href="#ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</a></li>
+                    <li><a href="#reproduire-ce-calcul">Reproduire ce calcul</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Pour aller plus loin</h2>

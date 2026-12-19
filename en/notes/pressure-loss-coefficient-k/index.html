@@ -133,14 +133,28 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-definition">The definition</a></li>
+                    <li><a href="#the-reference-area-trap">The reference area trap</a></li>
+                    <li><a href="#total-or-static-pressure">Total or static pressure</a></li>
+                    <li><a href="#is-k-constant">Is K constant?</a></li>
+                    <li><a href="#what-to-state">What to state</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>The definition</h2>
+<h2 id="the-definition">The definition</h2>
 <p>The pressure loss coefficient relates the total pressure loss to the dynamic pressure in a chosen cross-section:</p>
 <p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sub>ref</sub><sup>2</sup>)</span> <span>with <var>v</var><sub>ref</sub> = <var>Q</var> / <var>A</var><sub>ref</sub></span></p>
 <p>Δ<var>p</var><sub>t</sub> is the total pressure loss between upstream and downstream, in pascals, <var>ρ</var> the air density (about 1.2 kg/m³ at 20 °C), <var>Q</var> the flow rate and <var>A</var><sub>ref</sub> the reference area. Everything depends on that last term.</p>
 
-<h2>The reference area trap</h2>
+<h2 id="the-reference-area-trap">The reference area trap</h2>
 <p>For the same terminal, the reference can be the duct connection, the face area of the grille, or its free area, which is smaller because of the blades. At a given flow rate, the reference velocity varies as the inverse of the area, so K varies as the square of the area:</p>
 <p class="formule"><var>K</var><sub>2</sub> = <var>K</var><sub>1</sub> × (<var>A</var><sub>2</sub> / <var>A</var><sub>1</sub>)<sup>2</sup></p>
 <p>Take a grille whose free area is 60% of its face area. A K of 3 based on the free area becomes 3 × (1 / 0.6)², about 8.3, based on the face area. Same grille, same pressure loss, and a factor of 2.8 between the two figures. A K value given without its reference area cannot be compared with anything.</p>
@@ -176,13 +190,13 @@
                 <figcaption>The simulation set-up follows the standard test arrangement: straight upstream duct, terminal, large downstream volume.</figcaption>
             </figure>
 
-<h2>Total or static pressure</h2>
+<h2 id="total-or-static-pressure">Total or static pressure</h2>
 <p>Some documents give a static pressure loss, others a total pressure loss. Between a duct and a room, the difference is the dynamic pressure in the duct, which is far from negligible at usual velocities. When sizing a duct system, it is the total pressure loss that adds up with the other losses. So you need to know which of the two you are reading.</p>
 
-<h2>Is K constant?</h2>
+<h2 id="is-k-constant">Is K constant?</h2>
 <p>For a grille in turbulent flow, K changes little with flow rate: the pressure loss rises roughly as the square of the flow rate. At low velocity, or with very narrow slots, viscosity matters more and the exponent drops slightly. That is why several flow rates are simulated, or measured, and a law Δ<var>p</var> = <var>C</var> · <var>Q</var><sup><var>n</var></sup> is fitted rather than assuming <var>n</var> = 2.</p>
 
-<h2>What to state</h2>
+<h2 id="what-to-state">What to state</h2>
 <ul>
 <li>the definition of K, and the reference area with its value in m²;</li>
 <li>whether it is a total or a static pressure loss;</li>
@@ -199,16 +213,32 @@
 <p>A K coefficient only means something together with its reference area and the type of pressure used. For a product range, it is best to fix these definitions once and write them on every data sheet.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-12238/ventilation-for-buildings-air-terminal-devices-aerodynamic-testing-and-rati/fa042097/19171">EN 12238, Ventilation for buildings, air terminal devices: aerodynamic testing and rating for mixed flow application, CEN, 2001.</a></li>
 <li>I. E. Idelchik, Handbook of Hydraulic Resistance, the standard reference for pressure loss coefficients.</li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-definition">The definition</a></li>
+                    <li><a href="#the-reference-area-trap">The reference area trap</a></li>
+                    <li><a href="#total-or-static-pressure">Total or static pressure</a></li>
+                    <li><a href="#is-k-constant">Is K constant?</a></li>
+                    <li><a href="#what-to-state">What to state</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Other notes">
+        <a class="precedente" href="/en/notes/temperature-mapping-probe-placement/"><span class="sens">Previous note</span>Warehouse temperature mapping: where to put the probes</a>
+        <a class="suivante" href="/en/notes/numerical-uncertainty-gci/"><span class="sens">Next note</span>Numerical uncertainty: the GCI method in practice</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>

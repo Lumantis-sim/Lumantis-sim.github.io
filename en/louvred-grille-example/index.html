@@ -129,9 +129,22 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-velocity-field">The velocity field</a></li>
+                    <li><a href="#the-pressure-loss">The pressure loss</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-tell-you">What this calculation does not tell you</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>The case</h2>
+<h2 id="the-case">The case</h2>
 <ul>
 <li>A 200 mm high duct, with a 600 mm straight length upstream of the grille.</li>
 <li>Four 30 × 8 mm blades at a 40 mm pitch, at the duct outlet, straight (0°) or set at 30°.</li>
@@ -141,14 +154,14 @@
 </ul>
 <p>The calculation is done on a slice: the blades are assumed to be very long, with no frame and no end effects. A real grille is computed in 3D, from its CAD file.</p>
 
-<h2>The velocity field</h2>
+<h2 id="the-velocity-field">The velocity field</h2>
 <figure class="figure-service">
 <div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-grille/champ_en_v-480.webp 480w, /exemple-grille/champ_en_v-800.webp 800w, /exemple-grille/champ_en_v.webp 810w" sizes="92vw" width="810" height="1500"><img src="/exemple-grille/champ_en.webp" srcset="/exemple-grille/champ_en-480.webp 480w, /exemple-grille/champ_en-800.webp 800w, /exemple-grille/champ_en.webp 1600w" sizes="(max-width: 900px) 92vw, 760px" alt="Velocity field around the grille, straight blades and blades at 30°" width="1600" height="736" loading="lazy" decoding="async"></picture></div>
 <figcaption>Air velocity divided by the duct velocity, for 2 m/s in the duct. The duct comes in from the left; the vertical line is the wall the grille opens into.</figcaption>
 </figure>
 <p>With straight blades, the four jets leaving the gaps merge within about twenty centimetres into a single jet along the duct axis. With the blades at 30°, the air is deflected upwards: 15 cm from the grille, the jet is at about 14° to the axis, roughly half the blade angle. The blades are short compared with their spacing and only partly guide the air.</p>
 
-<h2>The pressure loss</h2>
+<h2 id="the-pressure-loss">The pressure loss</h2>
 <p>The pressure loss is the difference in total pressure between the duct, upstream, and the volume the air is blown into. It includes the energy of the jet, lost in the room, as on a test rig where the terminal discharges into free air. The K coefficient divides it by the dynamic pressure in the duct:</p>
 <p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sup>2</sup>)</span> <span>with <var>v</var> the duct velocity</span></p>
 <figure class="figure-service">
@@ -169,11 +182,11 @@
 </figure>
 <p>Setting the blades at 30° multiplies the pressure loss by about 1.8: the air is deflected and the passage between the blades is narrower. The exponent n is close to 2, so K changes little with velocity over this range, as expected for turbulent flow.</p>
 
-<h2>Mesh uncertainty</h2>
+<h2 id="mesh-uncertainty">Mesh uncertainty</h2>
 <p>Each variant was computed on three meshes of about 15,000, 34,000 and 76,000 cells. With straight blades, K goes from 1.43 to 1.56 then 1.61: the change shrinks as the mesh gets finer, which makes it possible to estimate the limit value with the GCI method, around 1.66, with an uncertainty of 3.5% on the fine mesh. The <a href="/en/notes/numerical-uncertainty-gci/">note on the GCI method</a> explains the calculation.</p>
 <p>With the blades at 30°, the steady calculation does not settle completely: K oscillates by about ±2.5% from one iteration to the next, a sign of slightly unsteady flow behind the blades. The value used is the average over the last 1,000 iterations. The three meshes then give K between 2.81 and 2.84, a spread of the same order as this oscillation: the GCI method does not apply as such, and I state an uncertainty of ±2.5% that covers both. For a real product, a transient calculation would settle the question.</p>
 
-<h2>What this calculation does not tell you</h2>
+<h2 id="what-this-calculation-does-not-tell-you">What this calculation does not tell you</h2>
 <ul>
 <li>It is 2D: no frame, no blade ends, no plenum. These K values do not apply to any real grille.</li>
 <li>It has not been compared with a measurement. For a real product, a test rig measurement, even at a single flow rate, is the best way to validate the protocol.</li>
@@ -184,12 +197,22 @@
 <h3>Key points</h3>
 <p>The same set-up, the same definition of K and the same three-mesh check apply to a real terminal, in 3D, from its CAD file. For a product range, the first model is the pilot and the others go through the same protocol.</p>
 </div>
-
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-velocity-field">The velocity field</a></li>
+                    <li><a href="#the-pressure-loss">The pressure loss</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-tell-you">What this calculation does not tell you</a></li>
+                </ol>
+            </nav>
+            </div>
         </div>
     </div>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>

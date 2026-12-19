@@ -133,13 +133,26 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-question-to-answer">The question to answer</a></li>
+                    <li><a href="#the-geometry">The geometry</a></li>
+                    <li><a href="#the-operating-conditions">The operating conditions</a></li>
+                    <li><a href="#existing-measurements">Existing measurements</a></li>
+                    <li><a href="#the-deliverable-and-the-deadline">The deliverable and the deadline</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>The question to answer</h2>
+<h2 id="the-question-to-answer">The question to answer</h2>
 <p>This is the most important point, and the one most often left out. “Simulate the airflow in the room” is not enough to quote. “Find out whether the temperature stays between 15 and 25 °C where the products are, in summer and winter, with the current air supply” defines the model, the cases to run and the deliverable.</p>
 <p>A good question leads to a decision: approve a design, choose between two solutions, explain a fault, give a value to a client.</p>
 
-<h2>The geometry</h2>
+<h2 id="the-geometry">The geometry</h2>
 <ul>
 <li>For a product: the 3D model, preferably as STEP, and a dimensioned drawing.</li>
 <li>For a room: dimensioned drawings showing the equipment, or a 3D survey.</li>
@@ -147,7 +160,7 @@
 </ul>
 <p>A very detailed geometry is not necessarily useful: screws, fillets and small holes are removed before meshing. This clean-up is part of the quote, and its cost depends on the state of the file.</p>
 
-<h2>The operating conditions</h2>
+<h2 id="the-operating-conditions">The operating conditions</h2>
 <ul>
 <li>flow rates, pressures, inlet and outlet temperatures;</li>
 <li>heat dissipated and where;</li>
@@ -162,10 +175,10 @@
                 <figcaption>Who does what during a study, and the file formats exchanged.</figcaption>
             </figure>
 
-<h2>Existing measurements</h2>
+<h2 id="existing-measurements">Existing measurements</h2>
 <p>Temperature readings, a pressure loss measured on a test rig, a velocity taken with an anemometer: even partial measurements are used to check that the model reproduces the real situation before comparing options. They greatly increase confidence in the conclusions.</p>
 
-<h2>The deliverable and the deadline</h2>
+<h2 id="the-deliverable-and-the-deadline">The deliverable and the deadline</h2>
 <ul>
 <li>the expected format: report, result tables, figures to show a client, case files;</li>
 <li>the language of the report;</li>
@@ -177,13 +190,26 @@
 <h3>Key points</h3>
 <p>A few lines by e-mail are enough to start: the question, the data you have and the deadline. The rest is clarified during scoping, and the assumptions are written into the quote.</p>
 </div>
-
-
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-question-to-answer">The question to answer</a></li>
+                    <li><a href="#the-geometry">The geometry</a></li>
+                    <li><a href="#the-operating-conditions">The operating conditions</a></li>
+                    <li><a href="#existing-measurements">Existing measurements</a></li>
+                    <li><a href="#the-deliverable-and-the-deadline">The deliverable and the deadline</a></li>
+                </ol>
+            </nav>
+            </div>
         </div>
     </div>
+    <nav class="note-nav conteneur" aria-label="Other notes">
+        <a class="precedente" href="/en/notes/warehouse-thermal-stratification/"><span class="sens">Previous note</span>Winter stratification: why warm air stays under the roof</a>
+        <a class="suivante" href="/en/notes/openfoam-industrial-study/"><span class="sens">Next note</span>OpenFOAM for an industrial study: what it changes for you</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>

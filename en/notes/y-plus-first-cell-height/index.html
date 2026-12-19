@@ -133,14 +133,28 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-y-measures">What y+ measures</a></li>
+                    <li><a href="#three-regions-near-the-wall">Three regions near the wall</a></li>
+                    <li><a href="#two-ways-of-handling-the-wall">Two ways of handling the wall</a></li>
+                    <li><a href="#estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</a></li>
+                    <li><a href="#checking-after-the-run">Checking after the run</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>What y+ measures</h2>
+<h2 id="what-y-measures">What y+ measures</h2>
 <p>Near a wall, the air velocity goes from zero to its free-stream value over a very thin layer, the boundary layer. y+ measures the distance to the wall in the unit that suits this layer:</p>
 <p class="formule"><span><var>y</var><sup>+</sup> = <var>u</var><sub>τ</sub> <var>y</var> / <var>ν</var></span> <span>with <var>u</var><sub>τ</sub> = √(<var>τ</var><sub>w</sub> / <var>ρ</var>)</span></p>
 <p><var>y</var> is the distance between the wall and the centre of the first cell, <var>ν</var> the kinematic viscosity of the fluid, <var>τ</var><sub>w</sub> the wall shear stress and <var>u</var><sub>τ</sub> the friction velocity derived from it. In OpenFOAM, as in most finite-volume codes, <var>y</var> is measured at the cell centre: the cell height is roughly twice that.</p>
 
-<h2>Three regions near the wall</h2>
+<h2 id="three-regions-near-the-wall">Three regions near the wall</h2>
 <ul>
 <li>The viscous sublayer, up to y+ ≈ 5: viscosity dominates and velocity grows linearly, u+ = y+.</li>
 <li>The buffer layer, between about 5 and 30: neither law describes the profile well.</li>
@@ -178,12 +192,12 @@
                 <figcaption>Dimensionless velocity profile near a smooth wall. The shaded bands are the two usual positions of the first cell.</figcaption>
             </figure>
 
-<h2>Two ways of handling the wall</h2>
+<h2 id="two-ways-of-handling-the-wall">Two ways of handling the wall</h2>
 <p><strong>Resolve the boundary layer.</strong> The first cell is placed near y+ ≈ 1, and at least ten or so cells describe the boundary layer, in layers parallel to the wall. This is needed when wall friction or wall heat transfer is precisely what you are after: a heat transfer coefficient, separation on a curved surface, natural convection along a heated wall. The mesh has many more cells.</p>
 <p><strong>Use wall functions.</strong> The first cell is placed in the log-law region, between y+ ≈ 30 and 300, and an empirical law bridges the gap to the wall. The mesh is much lighter. This is often enough for air distribution in a large volume, where wall friction matters little. These laws are less reliable with separation, recirculation or wall heat transfer.</p>
 <p>With standard wall functions, a first cell in the buffer layer should be avoided. Some formulations, such as Spalding's law (<code>nutUSpaldingWallFunction</code> in OpenFOAM), describe the whole profile and are more forgiving.</p>
 
-<h2>Estimating the first cell before meshing</h2>
+<h2 id="estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</h2>
 <p>The wall friction is not known before the run, but a flat-plate correlation gives its order of magnitude, which is enough:</p>
 <ol>
 <li>Reynolds number over a characteristic length <var>L</var>: <var>Re</var> = <var>U</var> <var>L</var> / <var>ν</var>;</li>
@@ -194,7 +208,7 @@
 <p>Example: air at 3 m/s along a 2 m wall, <var>ν</var> = 1.5 × 10<sup>−5</sup> m²/s. This gives <var>Re</var> = 4 × 10<sup>5</sup>, <var>C</var><sub>f</sub> ≈ 0.0043 and <var>u</var><sub>τ</sub> ≈ 0.14 m/s. For y+ = 1, <var>y</var> ≈ 0.11 mm, so a first cell of about 0.2 mm. With wall functions, y+ between 30 and 100 gives <var>y</var> between 3.2 and 11 mm, so a first cell of 6 to 22 mm. The example aims at the low end of the range: the upper limit depends on the Reynolds number, and staying around 30 to 100 keeps the first cell well inside the boundary layer.</p>
 <p>The two approaches differ by a factor of 30 to 100 on the first cell. In a warehouse with thousands of square metres of walls, that is what takes a calculation from a few million cells to many more.</p>
 
-<h2>Checking after the run</h2>
+<h2 id="checking-after-the-run">Checking after the run</h2>
 <p>The estimate is only approximate: the actual friction varies along the walls. After the run, OpenFOAM gives y+ on each wall with the command <code>simpleFoam -postProcess -func yPlus</code>, or the <code>yPlus</code> function during the run. Look at its distribution on the walls that matter, not just the average. At stagnation and separation points the friction drops to zero and y+ falls locally: this is normal and does not point to a mesh problem.</p>
 <p>A report should state the wall treatment chosen and why, the number of cell layers near the walls, and the y+ values (minimum, mean, maximum) on the important surfaces. A bare statement that "y+ is acceptable" is not enough to judge.</p>
 
@@ -203,7 +217,7 @@
 <p>y+ is chosen before meshing, according to what you want to compute: around 1 if wall friction or wall heat transfer is involved, between 30 and 300 with wall functions for air distribution in a large volume. It is then checked, wall by wall.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li>F. M. White, Fluid Mechanics, McGraw-Hill, boundary layer chapter (flat-plate skin friction correlation).</li>
 <li>S. B. Pope, Turbulent Flows, Cambridge University Press, 2000, chapter 7 (wall-bounded flows).</li>
@@ -211,10 +225,25 @@
 <li><a href="https://doc.openfoam.com/2606/tools/post-processing/function-objects/field/yPlus">OpenFOAM documentation, yPlus function object.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-y-measures">What y+ measures</a></li>
+                    <li><a href="#three-regions-near-the-wall">Three regions near the wall</a></li>
+                    <li><a href="#two-ways-of-handling-the-wall">Two ways of handling the wall</a></li>
+                    <li><a href="#estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</a></li>
+                    <li><a href="#checking-after-the-run">Checking after the run</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Other notes">
+        <a class="precedente" href="/en/notes/cfd-glossary/"><span class="sens">Previous note</span>CFD simulation glossary</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
