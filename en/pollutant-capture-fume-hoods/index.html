@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pollutant capture CFD: fume hoods and canopies | Lumantis</title>
+<meta name="description" content="CFD simulation of pollutant capture: fume hoods, kitchen canopies, extraction arms. Real containment, operator exposure, the flow rate actually needed.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/">
+<meta property="og:title" content="Pollutant capture CFD: fume hoods and canopies | Lumantis">
+<meta property="og:description" content="CFD simulation of pollutant capture: fume hoods, kitchen canopies, extraction arms. Real containment, operator exposure, the flow rate actually needed.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-pollutant-capture-fume-hoods.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Pollutant capture: fume hoods, canopies and extraction arms",
+    "serviceType": "Simulation of pollutant capture and operator exposure",
+    "description": "CFD simulation of pollutant capture: fume hoods, kitchen canopies, extraction arms. Real containment, operator exposure, the flow rate actually needed.",
+    "url": "https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pollutant capture",
+        "item": "https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/captage-polluants-sorbonnes/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/captage-polluants-sorbonnes/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Pollutant capture</span></nav>
+            <h1>Pollutant capture: fume hoods, canopies and extraction arms</h1>
+            <p class="chapeau">A capture device is judged on one thing: what does not reach the operator. I compute the flow around the real workstation, with the room's air currents and the operator's movements, to show where capture holds and where it fails.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Pollutant%20capture%20study&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#validation">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">The situations I handle</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Laboratory fume hoods: containment efficiency, effect of sash height, disturbance when someone walks past.</li>
+<li>Commercial kitchen canopies: capture of fumes and steam above cooking appliances.</li>
+<li>Extraction arms and capture at source: welding, powder weighing, bonding, surgical smoke.</li>
+<li>Microbiological safety cabinets and isolators: internal flow, protection of both product and operator.</li>
+<li>Whole rooms, when local capture is not enough and general ventilation has to take over.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 400 256" role="img" aria-labelledby="sc-cap-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-cap-titre">Fume hood cross-section: air is drawn in through the opening and exhausted at the top, the pollutant rises from the source to the exhaust; a vortex can carry part of it back towards the operator's breathing zone</title><defs><marker id="sc-cap-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-cap-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-cap-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Laboratory fume hood, cross-section</text>
+<rect x="220" y="40" width="140" height="160" fill="var(--plaque)"/>
+<path class="trait" d="M220 118 V40 H270 M310 40 H360 V200"/>
+<rect class="gaine" x="270" y="12" width="40" height="28"/>
+<path class="fl-chaud" d="M290 34 V6" marker-end="url(#sc-cap-chaud)"/>
+<text class="chaud fort" x="318" y="26">exhaust</text>
+<line x1="220" y1="40" x2="220" y2="118" stroke="var(--encre)" stroke-width="3.4"/>
+<text x="228" y="58">sash</text>
+<rect x="220" y="200" width="140" height="46" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<line x1="220" y1="200" x2="360" y2="200" stroke="var(--encre)" stroke-width="2"/>
+<path class="fl-neutre" d="M176 140 H232" marker-end="url(#sc-cap-neutre)"/>
+<path class="fl-neutre" d="M176 164 H232" marker-end="url(#sc-cap-neutre)"/>
+<path class="fl-neutre" d="M176 188 H232" marker-end="url(#sc-cap-neutre)"/>
+<text x="170" y="222" text-anchor="middle">air drawn in</text>
+<rect x="320" y="178" width="16" height="22" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<path class="zone-chaude" d="M316 176 C 300 140, 304 96, 286 50 L 300 46 C 318 96, 336 140, 340 176 Z"/>
+<path class="fl-chaud" d="M328 174 C 326 136, 306 92, 292 50" marker-end="url(#sc-cap-chaud)"/>
+<text class="fort" x="316" y="194" text-anchor="end">source</text>
+<path class="fl-chaud" d="M226 124 C 196 116, 156 108, 124 104" marker-end="url(#sc-cap-chaud)"/>
+<text class="chaud fort" x="126" y="90">possible leak</text>
+<circle class="pointille" cx="96" cy="104" r="25"/>
+<circle cx="92" cy="104" r="12" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<rect x="72" y="120" width="40" height="126" rx="10" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<path class="guide" d="M82 60 L 90 78"/><text x="20" y="54">breathing zone</text>
+<line x1="20" y1="246" x2="380" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                </div>
+                <figcaption>The pollutant rises from the source towards the exhaust, but a vortex in front of the sash can bring part of it back to the breathing zone.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">The question of flow rate</h2></div>
+            <div class="texte">
+<p>When capture fails, the reflex is to increase the flow rate. That costs energy and does not always work: beyond a certain point, a stronger flow mainly creates turbulence that degrades containment.</p>
+<p>Simulation shows what is really happening: whether the problem comes from the flow rate, the shape of the hood, its position relative to the source, or a draught in the room. Moving a supply diffuser is often cheaper than increasing extraction.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What you receive</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Concentration in the breathing zone</dt>
+                    <dd>At the operator's face, for each configuration studied.</dd>
+                </div>
+                <div>
+                    <dt>Visualisation of the capture</dt>
+                    <dd>The paths of the pollutant, the leaks, the vortices in front of the opening.</dd>
+                </div>
+                <div>
+                    <dt>Effect of flow rate</dt>
+                    <dd>Several flow rates computed, to choose the one actually needed.</dd>
+                </div>
+                <div>
+                    <dt>Sensitivity to disturbances</dt>
+                    <dd>Room draughts, someone walking past, an open door.</dd>
+                </div>
+                <div>
+                    <dt>Simulation checks</dt>
+                    <dd>Convergence, balances, mesh effect, and what the study does not cover.</dd>
+                </div>
+                <div>
+                    <dt>Report and meeting</dt>
+                    <dd>A report in English or French, videos of the pollutant cloud, and a meeting to go through it.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">What the simulation does not replace</h2></div>
+            <div class="texte">
+<p>It does not replace a standard tracer gas containment test, nor an exposure measurement at a workstation in service. Those record a real state; the simulation is for designing, comparing and explaining.</p>
+<p>I do not rule on compliance with an occupational exposure limit: that calls for a measurement and an occupational hygienist.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>The geometry of the capture device and the workstation, as CAD or dimensioned drawings.</li>
+<li>The extraction flow rate and, where it exists, the room supply.</li>
+<li>The nature of the pollutant: gas, vapour, dust, aerosol, with an order of magnitude for emission rate and temperature.</li>
+<li>Where the operator stands and what they are doing.</li>
+<li>Your measurements if there are any.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Can two hoods be compared with each other?</summary>
+                    <p>Yes, and that is the most common case. Both are computed in the same room, with the same source and the same conditions, so the difference between them is meaningful even if the absolute value keeps some uncertainty.</p>
+                </details>
+                <details>
+                    <summary>Can the operator's movement be included?</summary>
+                    <p>Yes, as a transient simulation. It takes longer to compute and the quote reflects that, but it is often the decisive point for a fume hood.</p>
+                </details>
+                <details>
+                    <summary>Do you need to know the pollutant emission rate?</summary>
+                    <p>An order of magnitude is enough. If the study compares solutions, the result depends little on that value; if it estimates an absolute concentration, the uncertainty is written in the report.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Pollutant%20capture%20study&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

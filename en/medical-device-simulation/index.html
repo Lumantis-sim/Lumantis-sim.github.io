@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD simulation for medical devices | Lumantis</title>
+<meta name="description" content="CFD for medical devices: inhalers, breathing circuits, blood-contacting flows, medical cold chain. Validated against an FDA benchmark you can check yourself.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/medical-device-simulation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/medical-device-simulation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-dispositifs-medicaux/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/medical-device-simulation/">
+<meta property="og:title" content="CFD simulation for medical devices | Lumantis">
+<meta property="og:description" content="CFD for medical devices: inhalers, breathing circuits, blood-contacting flows, medical cold chain. Validated against an FDA benchmark you can check yourself.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-medical-device-simulation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Flow simulation for medical devices",
+    "serviceType": "CFD simulation of medical devices",
+    "description": "CFD for medical devices: inhalers, breathing circuits, blood-contacting flows, medical cold chain. Validated against an FDA benchmark you can check yourself.",
+    "url": "https://lumantis-sim.github.io/en/medical-device-simulation/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Medical devices",
+        "item": "https://lumantis-sim.github.io/en/medical-device-simulation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/simulation-dispositifs-medicaux/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/simulation-dispositifs-medicaux/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Medical devices</span></nav>
+            <h1>Flow simulation for medical devices</h1>
+            <p class="chapeau">In an inhaler, a breathing circuit or a pump, the flow decides how the product performs. I compute it from your CAD, before prototypes are made, with a validation you can check for yourself.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20of%20a%20medical%20device&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/nozzle-validation/">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">The cases I handle</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li><strong>Inhalers and nasal sprays</strong>: airflow resistance of the device, flow through the dose cavity and the mouthpiece, particle trajectories and where they deposit.</li>
+<li><strong>Breathing circuits and ventilators</strong>: pressure losses, gas mixing, dead volumes, flow through a blower or a valve.</li>
+<li><strong>Blood-contacting devices</strong>: velocity field, shear stress, recirculation zones and residence times, which serve as indicators for haemolysis and thrombosis.</li>
+<li><strong>Medical cold chain</strong>: temperature uniformity inside a cabinet, door opening, power cut, infant incubators.</li>
+<li><strong>Capture and extraction</strong>: anaesthetic gases, surgical smoke, aerosols released by a patient.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 480 182" role="img" aria-labelledby="sc-bus-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-bus-titre">FDA benchmark nozzle to scale: 12 mm pipe, 20 degree converging cone, 4 mm diameter and 40 mm long throat, sudden expansion back to 12 mm where a jet forms; positions of the measured profiles</title><defs><marker id="sc-bus-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-bus-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-bus-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">FDA benchmark nozzle (to scale)</text>
+<polygon class="zone-froide" points="14,86 74,86 165,102 325,102 325,86 465,86 465,134 325,134 325,118 165,118 74,134 14,134"/>
+<polygon points="325,102 460,97 460,123 325,118" fill="var(--froid)" fill-opacity="0.28"/>
+<line class="pointille" x1="10" y1="110" x2="470" y2="110"/>
+<path class="trait" d="M14 86 H74 L165 102 H325 V86 H465" style="stroke-width:2.4"/>
+<path class="trait" d="M14 134 H74 L165 118 H325 V134 H465" style="stroke-width:2.4"/>
+<path class="fl-neutre" d="M20 110 H60" marker-end="url(#sc-bus-neutre)"/>
+<path class="fl-froid" d="M330 110 H452" marker-end="url(#sc-bus-froid)"/>
+<path class="fl-neutre" d="M440 92 C 400 88, 350 89, 334 95" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<path class="fl-neutre" d="M440 128 C 400 132, 350 131, 334 125" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<text class="fort" x="44" y="78" text-anchor="middle">Ø 12 mm</text>
+<text x="112" y="80" >20° cone</text>
+<text class="fort" x="240" y="164" text-anchor="middle">throat: Ø 4 mm, 40 mm long</text>
+<path class="guide" d="M325 84 L 325 62"/><text x="325" y="56" text-anchor="middle">sudden expansion</text>
+<text class="froid fort" x="400" y="80" text-anchor="middle">jet</text>
+<line class="guide" x1="69" y1="140" x2="69" y2="148"/><line class="guide" x1="133" y1="140" x2="133" y2="148"/><line class="guide" x1="245" y1="140" x2="245" y2="148"/><line class="guide" x1="293" y1="140" x2="293" y2="148"/><line class="guide" x1="325" y1="140" x2="325" y2="148"/><line class="guide" x1="357" y1="140" x2="357" y2="148"/><line class="guide" x1="389" y1="140" x2="389" y2="148"/><line class="guide" x1="421" y1="140" x2="421" y2="148"/><line class="guide" x1="453" y1="140" x2="453" y2="148"/>
+<text x="470" y="164" text-anchor="end">measured profiles (PIV)</text></svg>
+                </div>
+                <figcaption>The FDA benchmark nozzle: a public case used to check that a simulation deserves trust before applying it to your product.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">A validation you can check</h2></div>
+            <div class="texte">
+<p>In medical work, a simulation is only worth something if its reliability is demonstrated. For this, the FDA, the US health authority, publishes two benchmark models: a nozzle and a centrifugal blood pump, measured in several independent laboratories. These cases are used as validation references for studies submitted under the ASME V&amp;V 40 standard, and they have been used by many software vendors and manufacturers.</p>
+<p>I reproduced the nozzle with OpenFOAM, under the same conditions. The simulation stays within 3.7% of the measurements along the axis on average, and within 1 to 4% on the profiles, while the runs depart from their own mean by 4.9%. The mesh uncertainty is 0.11%. All of it is reproducible: the geometry and the measurements are public.</p>
+<p><a href="/en/nozzle-validation/">See the full validation case</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What simulation brings to development</h2></div>
+            <div class="texte">
+<ul>
+<li>Compare several geometry variants before machining a prototype, under identical conditions.</li>
+<li>Understand <em>why</em> one variant works better, which a bench test does not always tell you.</li>
+<li>Explore conditions that are hard to reproduce on a bench: low inspiratory flow, a failed component, extreme ambient conditions.</li>
+<li>Support a technical file with a numerical verification and, where you have them, a comparison with your own measurements.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">What I do not do</h2></div>
+            <div class="texte">
+<p>I do not run physical tests, I do not produce regulatory files and I do not rule on whether a device is compliant. I deliver a simulation and its report, which your regulatory team can use if it sees fit.</p>
+<p>A haemolysis model gives a comparative indicator between two geometries, not a clinical prediction. I present it as such in the report, and I would rather say so before the study than after.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>The CAD of the device, in STEP preferably, or of the fluid volume alone.</li>
+<li>The operating conditions: flow rates, pressures, temperatures, fluid properties.</li>
+<li>The criterion that will decide: target pressure drop, delivered dose, temperature limit, maximum stress.</li>
+<li>Your bench measurements if you have any, even partial ones. They are worth a lot for calibrating the model.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Do you work under a non-disclosure agreement?</summary>
+                    <p>Yes, always if you want one, and before receiving any CAD at all. Your files are used only for your study and are never reused elsewhere.</p>
+                </details>
+                <details>
+                    <summary>Can you compute particle deposition in the airways?</summary>
+                    <p>I compute the device and, if you provide an airway geometry, transport and deposition inside it. The limits of such models are written in the report: these are comparative results, not a prediction for an individual patient.</p>
+                </details>
+                <details>
+                    <summary>Can your simulations be used in a technical file?</summary>
+                    <p>The report contains the numerical verification, the assumptions and the limits, which is the expected basis. Regulatory use stays your team's decision, and qualification in the sense of ASME V&amp;V 40 depends on your context of use.</p>
+                </details>
+                <details>
+                    <summary>Do you work in English?</summary>
+                    <p>Yes, reports and meetings can be entirely in English.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20of%20a%20medical%20device&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Technical notes, Lumantis</title>
+  <link href="https://lumantis-sim.github.io/en/notes/"/>
+  <link rel="self" href="https://lumantis-sim.github.io/en/notes/feed.xml"/>
+  <id>https://lumantis-sim.github.io/en/notes/feed.xml</id>
+  <updated>2026-12-16T09:00:00+01:00</updated>
+  <author><name>Raoutsi Gueddoura</name></author>
+  <entry>
+    <title>Warehouse temperature mapping: where to put the probes</title>
+    <link href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/"/>
+    <id>https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.</summary>
+  </entry>
+  <entry>
+    <title>Pressure loss coefficient K: define it before you compare it</title>
+    <link href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/"/>
+    <id>https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Why the K of one grille can almost triple depending on its definition: reference area, total or static pressure, pressure loss law, and what to state.</summary>
+  </entry>
+  <entry>
+    <title>Numerical uncertainty: the GCI method in practice</title>
+    <link href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/"/>
+    <id>https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.</summary>
+  </entry>
+  <entry>
+    <title>Winter stratification: why warm air stays under the roof</title>
+    <link href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"/>
+    <id>https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Why warm air supplied at high level stays under a warehouse roof in winter, why the controls miss it, and which options to compare before any works.</summary>
+  </entry>
+  <entry>
+    <title>Quoting a CFD study: what to prepare</title>
+    <link href="https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/"/>
+    <id>https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>The question to answer, the geometry, the operating conditions, the measurements, the deliverable: what makes a CFD study quick and accurate to quote.</summary>
+  </entry>
+  <entry>
+    <title>OpenFOAM for an industrial study: what it changes for you</title>
+    <link href="https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/"/>
+    <id>https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>OpenFOAM is an open-source CFD code: no licence cost to pass on, case files you can rerun, but also limits worth knowing before commissioning a study.</summary>
+  </entry>
+  <entry>
+    <title>Reviewing a CFD report: the checklist</title>
+    <link href="https://lumantis-sim.github.io/en/notes/cfd-report-review-checklist/"/>
+    <id>https://lumantis-sim.github.io/en/notes/cfd-report-review-checklist/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>The questions to ask a simulation report before using it: geometry, boundary conditions, mesh, convergence, uncertainty, validation, conclusions.</summary>
+  </entry>
+  <entry>
+    <title>CFD simulation glossary</title>
+    <link href="https://lumantis-sim.github.io/en/notes/cfd-glossary/"/>
+    <id>https://lumantis-sim.github.io/en/notes/cfd-glossary/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>The terms found in a CFD simulation report, explained simply: mesh, residuals, turbulence model, y+, GCI, pressure loss, Nusselt number.</summary>
+  </entry>
+  <entry>
+    <title>y+: how high should the first cell be near a wall</title>
+    <link href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/"/>
+    <id>https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>What y+ measures, wall functions or a resolved boundary layer, and how to estimate the first cell height before meshing, with a worked example.</summary>
+  </entry>
+</feed>

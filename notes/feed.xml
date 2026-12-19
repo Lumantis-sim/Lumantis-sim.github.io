@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Notes techniques, Lumantis</title>
+  <link href="https://lumantis-sim.github.io/notes/"/>
+  <link rel="self" href="https://lumantis-sim.github.io/notes/feed.xml"/>
+  <id>https://lumantis-sim.github.io/notes/feed.xml</id>
+  <updated>2026-12-16T09:00:00+01:00</updated>
+  <author><name>Raoutsi Gueddoura</name></author>
+  <entry>
+    <title>Cartographie thermique d'un entrepôt : où placer les sondes</title>
+    <link href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/"/>
+    <id>https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Ce que disent les BPD et le guide de l'OMS sur la cartographie thermique d'un entrepôt, et ce qu'une simulation apporte pour placer les sondes.</summary>
+  </entry>
+  <entry>
+    <title>Coefficient de perte de charge K : le définir avant de le comparer</title>
+    <link href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/"/>
+    <id>https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.</summary>
+  </entry>
+  <entry>
+    <title>Incertitude numérique : la méthode GCI en pratique</title>
+    <link href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/"/>
+    <id>https://lumantis-sim.github.io/notes/incertitude-numerique-gci/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Estimer la part de l'erreur due au maillage dans un calcul CFD avec la méthode GCI : trois maillages, ordre apparent, valeur extrapolée, exemple chiffré.</summary>
+  </entry>
+  <entry>
+    <title>Stratification en hiver : pourquoi l'air chaud reste sous la toiture</title>
+    <link href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/"/>
+    <id>https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.</summary>
+  </entry>
+  <entry>
+    <title>Devis d'étude CFD : les informations à préparer</title>
+    <link href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/"/>
+    <id>https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>La question à trancher, la géométrie, les conditions de fonctionnement, les mesures, le livrable : ce qui permet de chiffrer une étude CFD vite et juste.</summary>
+  </entry>
+  <entry>
+    <title>OpenFOAM pour une étude industrielle : ce que ça change pour vous</title>
+    <link href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/"/>
+    <id>https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>OpenFOAM est un code CFD libre : pas de licence à refacturer, des fichiers que vous pouvez relancer, et des limites à connaître avant de commander une étude.</summary>
+  </entry>
+  <entry>
+    <title>Relire un rapport de calcul CFD : la liste de contrôle</title>
+    <link href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/"/>
+    <id>https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Les questions à poser à un rapport de simulation avant de s'en servir : géométrie, conditions aux limites, maillage, convergence, incertitude, conclusions.</summary>
+  </entry>
+  <entry>
+    <title>Lexique de la simulation CFD</title>
+    <link href="https://lumantis-sim.github.io/notes/lexique-simulation-cfd/"/>
+    <id>https://lumantis-sim.github.io/notes/lexique-simulation-cfd/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Les termes d'un rapport de simulation CFD expliqués simplement : maillage, résidus, modèle de turbulence, y+, GCI, perte de charge, nombre de Nusselt.</summary>
+  </entry>
+  <entry>
+    <title>y+ : quelle hauteur pour la première maille près d'une paroi</title>
+    <link href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/"/>
+    <id>https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/</id>
+    <published>2026-12-16T09:00:00+01:00</published>
+    <updated>2026-12-16T09:00:00+01:00</updated>
+    <summary>Ce que mesure y+, lois de paroi ou couche limite résolue, et comment estimer la hauteur de la première maille avant de mailler, avec un exemple chiffré.</summary>
+  </entry>
+</feed>

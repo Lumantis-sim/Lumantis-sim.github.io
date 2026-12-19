@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude aéraulique et thermique d'entrepôt par CFD | Lumantis</title>
+<meta name="description" content="Simulation CFD des températures et des flux d'air d'un entrepôt ou d'un local : zones hors consigne, emplacement des sondes, variantes testées avant travaux.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/warehouse-airflow-study/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<meta property="og:title" content="Étude aéraulique et thermique d'entrepôt par CFD | Lumantis">
+<meta property="og:description" content="Simulation CFD des températures et des flux d'air d'un entrepôt ou d'un local : zones hors consigne, emplacement des sondes, variantes testées avant travaux.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-etude-aeraulique-entrepot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Étude aéraulique et thermique d'entrepôts et de locaux",
+    "serviceType": "Simulation aéraulique et thermique de locaux et d'entrepôts",
+    "description": "Simulation CFD des températures et des flux d'air d'un entrepôt ou d'un local : zones hors consigne, emplacement des sondes, variantes testées avant travaux.",
+    "url": "https://lumantis-sim.github.io/etude-aeraulique-entrepot/",
+    "inLanguage": "fr",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Aéraulique d'entrepôts",
+        "item": "https://lumantis-sim.github.io/etude-aeraulique-entrepot/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/warehouse-airflow-study/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/warehouse-airflow-study/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Aéraulique d'entrepôts</span></nav>
+            <h1>Étude aéraulique et thermique d'entrepôts et de locaux</h1>
+            <p class="chapeau">Je simule la température et les mouvements d'air dans votre local, en été comme en hiver. Le calcul montre où l'air sort de la consigne, pourquoi, et ce que changerait une modification du soufflage avant que vous lanciez des travaux.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20a%C3%A9raulique%20d%27un%20local%20ou%20d%27un%20entrep%C3%B4t&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Dans quels cas c'est utile</h2></div>
+            <div class="texte">
+<p>Le cas le plus courant : des relevés ou une cartographie thermique montrent un problème sans l'expliquer. Les sondes du haut des racks dépassent en été, le fond du local est trop froid en hiver, l'alarme se déclenche toujours au même endroit. Le calcul donne la température et la vitesse de l'air dans tout le volume, et permet de remonter à la cause.</p>
+<p>L'étude sert aussi avant des travaux ou un changement d'usage : déplacer des bouches, modifier le débit ou la température de soufflage, ajouter une rangée de racks. Chaque variante est calculée dans les mêmes conditions, on peut donc les comparer avant d'engager la dépense.</p>
+<p>Pour un entrepôt soumis aux bonnes pratiques de distribution, elle aide à choisir où placer les sondes de la cartographie. Elle ne remplace pas la cartographie.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Un exemple chiffré</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>L'étude de cas publiée sur ce site porte sur un local fictif de 12 × 8 × 4,5 m, avec une consigne de 22 ± 3 °C au contact des produits.</p>
+<p>En été, tout l'air autour des racks reste dans la plage. En hiver, l'air chaud soufflé en hauteur reste sous la toiture : 7 °C d'écart entre le sol et le plafond, et 10 % de l'air autour des racks hors plage.</p>
+<p>Pendant ce temps, l'air repris par la centrale est à 21,9 °C. Une régulation sur la reprise ne voit donc rien du problème.</p>
+<p><a href="/#demonstration">Voir l'étude de cas complète</a></p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                    <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Températures en hiver à trois hauteurs de rack et coupe verticale du local" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Températures en hiver à 0,5, 1,8 et 3,4 m de hauteur, et coupe dans l'allée centrale (cas fictif).</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Ce que vous recevez</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Cartes de température et de vitesse</dt>
+                    <dd>À plusieurs hauteurs de rack et en coupe verticale, pour chaque saison étudiée.</dd>
+                </div>
+                <div>
+                    <dt>Part de l'air hors consigne</dt>
+                    <dd>Autour des produits et dans tout le volume, niveau par niveau.</dd>
+                </div>
+                <div>
+                    <dt>Emplacements de sondes</dt>
+                    <dd>Les points à surveiller en priorité lors de la cartographie.</dd>
+                </div>
+                <div>
+                    <dt>Comparaison des variantes</dt>
+                    <dd>Les solutions étudiées, calculées dans les mêmes conditions et présentées côte à côte.</dd>
+                </div>
+                <div>
+                    <dt>Contrôles du calcul</dt>
+                    <dd>Convergence, bilan d'énergie, effet du maillage, et ce que l'étude ne couvre pas.</dd>
+                </div>
+                <div>
+                    <dt>Rapport et réunion</dt>
+                    <dd>Un rapport en français ou en anglais, des vidéos quand elles aident à comprendre, une réunion de restitution.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Les données dont j'ai besoin</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Les plans du local avec l'implantation des racks et des bouches. Des plans cotés suffisent, un relevé 3D aide si l'aménagement est dense.</li>
+<li>Les débits et températures de soufflage, et la façon dont la centrale est régulée.</li>
+<li>La composition des parois et de la toiture, ou à défaut leurs températures mesurées.</li>
+<li>Vos relevés de température s'il y en a. Ils servent à vérifier que le modèle reproduit la situation actuelle.</li>
+</ul>
+<p>S'il manque une donnée, on fixe une hypothèse ensemble et elle est écrite dans le rapport.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-ent-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-ent-titre">Schéma du modèle : soufflage en hauteur, reprise en partie basse, deux rangées de racks et sondes à surveiller</title><defs><marker id="sc-ent-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-ent-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-ent-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Coupe verticale du local</text>
+<rect class="contour" x="20" y="36" width="400" height="204"/>
+<rect class="zone-chaude" x="21" y="37" width="398" height="38"/>
+<text class="chaud" x="220" y="61" text-anchor="middle">air chaud sous la toiture</text>
+<rect x="20" y="88" width="7" height="20" fill="var(--soufflage)"/>
+<text class="vert fort" x="34" y="96">soufflage</text>
+<path class="fl-froid" d="M30 104 C 110 102, 196 112, 220 196" marker-end="url(#sc-ent-froid)"/>
+<rect class="rack" x="118" y="124" width="50" height="116"/>
+<line class="guide" x1="118" y1="163" x2="168" y2="163"/><line class="guide" x1="118" y1="201" x2="168" y2="201"/>
+<rect class="rack" x="272" y="124" width="50" height="116"/>
+<line class="guide" x1="272" y1="163" x2="322" y2="163"/><line class="guide" x1="272" y1="201" x2="322" y2="201"/>
+<rect x="413" y="206" width="7" height="26" fill="#4a5462"/>
+<text class="fort" x="405" y="200" text-anchor="end">reprise</text>
+<circle cx="112" cy="134" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="112" cy="228" r="4.5" fill="var(--froid)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="264" cy="134" r="4.5" fill="var(--chaud)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="264" cy="228" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<path class="guide" d="M268 130 L 292 104"/>
+<text x="414" y="100" text-anchor="end">sondes à surveiller</text>
+<line x1="20" y1="240" x2="420" y2="240" stroke="var(--encre)" stroke-width="2.6"/>
+<text x="143" y="258" text-anchor="middle">racks</text>
+<text x="297" y="258" text-anchor="middle">racks</text></svg>
+                </div>
+                <figcaption>Ce que représente le modèle : soufflage, reprise, racks et parois. Les sondes servent à comparer le calcul à vos relevés.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">Les étapes</h2></div>
+            <ol class="etapes">
+                <li>
+                    <h3>Cadrage</h3>
+                    <p>On fixe les saisons, les scénarios et les questions. Je vous envoie un devis au forfait.</p>
+                </li>
+                <li>
+                    <h3>Modèle</h3>
+                    <p>Je construis la maquette du local à partir des plans, je la maille et je pose les conditions aux limites.</p>
+                </li>
+                <li>
+                    <h3>Calcul</h3>
+                    <p>Calculs avec flottabilité sous OpenFOAM, contrôles, puis comparaison à vos relevés.</p>
+                </li>
+                <li>
+                    <h3>Restitution</h3>
+                    <p>Rapport, vidéos et réunion pour discuter des résultats et des variantes.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Les hypothèses du calcul</h2></div>
+            <div class="texte">
+<ul>
+<li>Écoulement de l'air avec flottabilité, calculé sous OpenFOAM, en régime permanent ou instationnaire selon la question posée.</li>
+<li>Turbulence représentée par un modèle RANS, en général k–ω SST. Le choix est justifié dans le rapport.</li>
+<li>Conditions aux limites tirées de vos données : débits et températures de soufflage, reprise, parois et toiture avec leur composition ou leurs températures mesurées, apports de chaleur internes.</li>
+<li>Maillage resserré près des bouches, des parois et des racks, avec un contrôle de l'effet du maillage sur les résultats.</li>
+<li>Convergence jugée sur la stabilité des températures aux sondes virtuelles et sur les bilans de masse et d'énergie.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Est-ce que ça remplace une cartographie thermique ?</summary>
+                    <p>Non. La cartographie mesure ce qui se passe, le calcul aide à l'expliquer et à placer les sondes là où elles serviront. Les deux se complètent.</p>
+                </details>
+                <details>
+                    <summary>Faut-il venir sur place ?</summary>
+                    <p>Dans la plupart des cas, non. Des plans, quelques photos et vos relevés suffisent pour construire le modèle.</p>
+                </details>
+                <details>
+                    <summary>Combien de temps faut-il ?</summary>
+                    <p>Comptez quelques semaines après réception des données. Le délai dépend de la taille du local et du nombre de variantes, il est écrit dans le devis.</p>
+                </details>
+                <details>
+                    <summary>Mes plans restent-ils confidentiels ?</summary>
+                    <p>Oui. Je signe un accord de confidentialité si vous le souhaitez, et vos fichiers ne servent qu'à votre étude.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Pour aller plus loin</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/notes/cartographie-thermique-entrepot-sondes/"><span class="titre-note">Cartographie thermique d'un entrepôt : où placer les sondes</span><span class="resume">Ce que demandent les BPD et le guide de l'OMS, ce qu'une grille de sondes peut manquer, et ce qu'une simulation ajoute.</span></a></li>
+                <li><a href="/notes/stratification-thermique-entrepot/"><span class="titre-note">Stratification en hiver : pourquoi l'air chaud reste sous la toiture</span><span class="resume">Le mécanisme, ce qu'il donne dans un local, et les leviers à comparer avant de modifier une installation.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20a%C3%A9raulique%20d%27un%20local%20ou%20d%27un%20entrep%C3%B4t&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, ventilation, échangeurs</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé<span>Blocs opératoires, chambres, salles propres</span></a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux<span>Inhalateurs, pompes, chaîne du froid</span></a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants<span>Sorbonnes, hottes, bras aspirants</span></a></li>
+                <li><a href="/refroidissement-data-center/">Refroidissement de data centers<span>Allées chaudes, points chauds, secours</span></a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

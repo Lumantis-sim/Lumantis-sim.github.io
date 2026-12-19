@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature mapping: where to put the probes | Lumantis</title>
+<meta name="description" content="What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/">
+<meta property="og:title" content="Temperature mapping: where to put the probes | Lumantis">
+<meta property="og:description" content="What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-note-sondes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Warehouse temperature mapping: where to put the probes",
+    "description": "What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/",
+    "url": "https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-note-sondes.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Technical notes",
+        "item": "https://lumantis-sim.github.io/en/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Temperature mapping",
+        "item": "https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/notes/cartographie-thermique-entrepot-sondes/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/notes/cartographie-thermique-entrepot-sondes/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/notes/">Technical notes</a> › <span aria-current="page">Temperature mapping</span></nav>
+            <h1>Warehouse temperature mapping: where to put the probes</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time>, read 3 min</p>
+            <p class="chapeau">Good Distribution Practice requires a storage area to be temperature-mapped before use, but says little about where the probes should go. The WHO guidance is much more specific. Here is what it recommends, and what a simulation of the airflow can add.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-the-guidelines-require">What the guidelines require</a></li>
+                    <li><a href="#what-the-who-guidance-recommends">What the WHO guidance recommends</a></li>
+                    <li><a href="#what-a-grid-can-miss">What a grid can miss</a></li>
+                    <li><a href="#what-a-simulation-adds">What a simulation adds</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="what-the-guidelines-require">What the guidelines require</h2>
+<p>The EU guidelines on Good Distribution Practice of medicinal products (2013/C 343/01, section 3.2.1) require an initial temperature mapping of the storage area before use, under representative conditions. It must be repeated according to a risk assessment, or after significant changes to the building or the temperature control system. Permanent monitoring probes are then placed according to its results.</p>
+<p>The guidelines do not say how to carry out the mapping. The most detailed reference is the WHO technical supplement on temperature mapping of storage areas (supplement 8 to Technical Report Series No. 961, 2015 version).</p>
+
+<h2 id="what-the-who-guidance-recommends">What the WHO guidance recommends</h2>
+<p>The references in brackets point to the sections of supplement 8 (May 2015 version).</p>
+<ul>
+<li>Loggers laid out in a grid, every 5 to 10 m. In very large buildings the spacing can go up to 20 or 30 m (section 2.2.6, step 5).</li>
+<li>Several heights. Up to 3.6 m ceiling height, three levels, for example at floor level, 1.2 m and 3 m. Above that, a low level, several intermediate levels and a top level: for 6 m, the guidance gives 0.3, 1.8, 3.6 and 5.4 m (same step).</li>
+<li>Probes where products are, or will be, stored, especially on shelving (same step).</li>
+<li>At least seven consecutive days of recording for a warehouse, including a weekend, with the same logging interval (between 1 and 15 minutes) for every logger (steps 7 and 9).</li>
+<li>Two studies, one in the warm season and one in the cold season, if seasons affect the area (section 2.2.4).</li>
+<li>One mapping when empty and one under normal load (section 1.1).</li>
+</ul>
+<p>The guidance also asks for the air outlets, fans and heat or cold sources to be recorded, and for zones unsuitable for storage to be identified, for example close to a cold air stream.</p>
+
+<h2 id="what-a-grid-can-miss">What a grid can miss</h2>
+<p>A regular grid gives the temperature where the probes are. Between two probes 8 m apart, a cold air jet or a pocket of warm air can go unnoticed. The largest deviations are often where the grid is sparsest: at the top of the racks, against a sun-exposed wall, at the end of an aisle the air barely reaches.</p>
+<p>A mapping study is expensive to repeat: a week per season, installing and removing the loggers, then the report. It pays to have the probes in the right place the first time.</p>
+
+<h2 id="what-a-simulation-adds">What a simulation adds</h2>
+<p>A simulation of the airflow (CFD) gives the temperature throughout the volume, for each season and each setting of the air handling system. It does not replace measurement, which remains the evidence the guidelines ask for. It helps prepare it:</p>
+<ul>
+<li>locate the warmest and coldest zones, and add probes there;</li>
+<li>check that a 5 to 10 m grid does not miss a local effect;</li>
+<li>explain a deviation found during mapping, and test a fix before repeating a study;</li>
+<li>choose where the permanent monitoring probes go.</li>
+</ul>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Zones too cold and too warm at the three rack heights, in summer and winter" width="1400" height="779" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Zones outside the 19 to 25 °C range at the three rack heights, summer and winter, in the <a href="/en/#demonstration">case study</a> (fictitious case, labels in French): they show where to add probes.</figcaption>
+            </figure>
+<p>In the case study published on this site, a fictitious 4.5 m high room heated by high-level supply air, the warm air stays under the roof in winter. There is a 7 °C difference between floor and ceiling, and 10% of the air around the racks falls outside the 19 to 25 °C range. Yet the air returning to the air handling unit is at 21.9 °C: a probe near the return sees nothing. Two well-placed probes, at the bottom and top of the racks, show the problem.</p>
+
+<div class="encadre">
+<h3>Key points</h3>
+<p>The WHO guidance gives a starting method: a 5 to 10 m grid, several heights, seven days, two seasons. A prior simulation lets you add probes where the airflow justifies it, and put the permanent probes where they matter.</p>
+</div>
+
+            <h2 id="references" class="references-titre">References</h2>
+            <ol class="references">
+<li><a href="https://op.europa.eu/en/publication-detail/-/publication/b9c5c838-5415-11e3-8945-01aa75ed71a1">European Commission, Guidelines of 5 November 2013 on Good Distribution Practice of medicinal products for human use (2013/C 343/01).</a></li>
+<li><a href="https://www.who.int/publications/m/item/Annex-9-g-trs-961">WHO, Temperature mapping of storage areas, technical supplement 8 to Technical Report Series No. 961, 2015.</a></li>
+            </ol>
+        </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-the-guidelines-require">What the guidelines require</a></li>
+                    <li><a href="#what-the-who-guidance-recommends">What the WHO guidance recommends</a></li>
+                    <li><a href="#what-a-grid-can-miss">What a grid can miss</a></li>
+                    <li><a href="#what-a-simulation-adds">What a simulation adds</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="suivante" href="/en/notes/pressure-loss-coefficient-k/"><span class="sens">Next note</span>Pressure loss coefficient K: define it before you compare it</a>
+    </nav>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Preparing a temperature mapping, or did a mapping show a deviation you cannot explain?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/warehouse-airflow-study/">See the service: Warehouse and room airflow</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20about%20the%20note%20%E2%80%9CTemperature%20mapping%E2%80%9D&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+            <h3 class="services-titre">Other notes</h3>
+            <ul class="autres-services">
+                <li><a href="/en/notes/pressure-loss-coefficient-k/">Loss coefficient K<span>Reference area, total or static pressure, pressure loss law: what must be stated for a K value to be usable.</span></a></li>
+                <li><a href="/en/notes/numerical-uncertainty-gci/">GCI method<span>Three meshes, five formulas and a worked example to find out how much of a result depends on the mesh.</span></a></li>
+                <li><a href="/en/notes/warehouse-thermal-stratification/">Winter stratification<span>The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+                <li><a href="/en/notes/cfd-quote-what-to-send/">Preparing a quote<span>What lets a study be quoted quickly and without surprises: the question, the geometry, the conditions, the measurements, the deliverable.</span></a></li>
+                <li><a href="/en/notes/openfoam-industrial-study/">Why OpenFOAM<span>Licence, reproducibility, file formats, limits: what using an open-source code changes for the client of a study.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report<span>The questions to ask a simulation report before using it to make a decision.</span></a></li>
+                <li><a href="/en/notes/cfd-glossary/">CFD glossary<span>The terms of a simulation report, explained in one or two sentences.</span></a></li>
+                <li><a href="/en/notes/y-plus-first-cell-height/">y+ and first cell height<span>What y+ measures, the two ways of handling the wall, and how to estimate the first cell before meshing.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

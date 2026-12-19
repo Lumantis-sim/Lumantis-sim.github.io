@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical uncertainty in CFD: the GCI method | Lumantis</title>
+<meta name="description" content="How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/">
+<meta property="og:title" content="Numerical uncertainty in CFD: the GCI method | Lumantis">
+<meta property="og:description" content="How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-note-gci.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Numerical uncertainty: the GCI method in practice",
+    "description": "How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/",
+    "url": "https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-note-gci.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Technical notes",
+        "item": "https://lumantis-sim.github.io/en/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "GCI method",
+        "item": "https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/notes/incertitude-numerique-gci/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/notes/incertitude-numerique-gci/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/notes/">Technical notes</a> › <span aria-current="page">GCI method</span></nav>
+            <h1>Numerical uncertainty: the GCI method in practice</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time>, read 3 min</p>
+            <p class="chapeau">A simulation result without an uncertainty is hard to use: you cannot tell whether a 3% difference between two designs comes from the physics or from the mesh. The GCI method, proposed by Roache in 1994 and codified in 2008 by the Journal of Fluids Engineering, gives a simple estimate of the part due to the mesh.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#where-the-differences-come-from">Where the differences come from</a></li>
+                    <li><a href="#the-method-in-five-steps">The method in five steps</a></li>
+                    <li><a href="#a-worked-example">A worked example</a></li>
+                    <li><a href="#when-the-method-does-not-apply-as-is">When the method does not apply as is</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="where-the-differences-come-from">Where the differences come from</h2>
+<p>The gap between a simulation and reality has two sources. Modelling error comes from physical choices: turbulence model, boundary conditions, material properties. Numerical error comes from the solution itself: incomplete iterative convergence and discretisation, in other words mesh resolution. The GCI method deals only with discretisation, once iterative convergence has been checked.</p>
+
+<h2 id="the-method-in-five-steps">The method in five steps</h2>
+<ol>
+<li>Build three increasingly fine meshes, with a refinement ratio <var>r</var> of at least 1.3 between successive meshes. In 3D, between the fine and medium meshes, <var>r</var><sub>21</sub> = (<var>N</var><sub>fine</sub> / <var>N</var><sub>medium</sub>)<sup>1/3</sup>, and likewise <var>r</var><sub>32</sub> between the medium and coarse meshes, where <var>N</var> is the number of cells.</li>
+<li>Compute the quantity of interest on each: <var>φ</var><sub>1</sub> on the fine mesh, <var>φ</var><sub>2</sub> on the medium one, <var>φ</var><sub>3</sub> on the coarse one.</li>
+<li>Derive the apparent order. With the same ratio <var>r</var> between the three meshes: <var>p</var> = ln( |<var>φ</var><sub>3</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>2</sub> − <var>φ</var><sub>1</sub>| ) / ln <var>r</var>.</li>
+<li>Extrapolate the value for an infinitely fine mesh: <var>φ</var><sub>ext</sub> = (<var>r</var><sup><var>p</var></sup> <var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>) / (<var>r</var><sup><var>p</var></sup> − 1).</li>
+<li>Compute the relative difference <var>e</var> = |<var>φ</var><sub>1</sub> − <var>φ</var><sub>2</sub>| / |<var>φ</var><sub>1</sub>|, then the index: GCI = 1.25 <var>e</var> / (<var>r</var><sup><var>p</var></sup> − 1).</li>
+</ol>
+<p>The 1.25 factor is a safety factor, recommended when three meshes are available.</p>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Three meshes, coarse, medium and fine: the monitored quantity converges towards an extrapolated value, and the spread gives the numerical uncertainty</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="20">Mesh effect on a monitored quantity</text>
+<rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+<text class="froid" x="420" y="121" text-anchor="end">numerical uncertainty (GCI)</text>
+<path class="trait" d="M50 44 V220 H428"/>
+<text x="428" y="242" text-anchor="end">cell size h</text>
+<text x="50" y="238" text-anchor="middle">0</text>
+<text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">monitored quantity</text>
+<path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+<circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<text x="60" y="94">extrapolated value (h → 0)</text>
+<circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+<circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+<circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+<text class="fort" x="130" y="148" text-anchor="middle">fine</text>
+<text class="fort" x="210" y="160" text-anchor="middle">medium</text>
+<text class="fort" x="330" y="198" text-anchor="middle">coarse</text></svg>
+                </div>
+                <figcaption>The monitored quantity approaches a limit value as the cells get smaller; the spread between meshes gives the uncertainty.</figcaption>
+            </figure>
+
+<h2 id="a-worked-example">A worked example</h2>
+<p>The values below are made up so that the arithmetic is easy to follow. The quantity could be a heat flux, a pressure loss or a mean temperature.</p>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Mesh</th><th scope="col">Ratio <var>r</var></th><th scope="col">Quantity <var>φ</var></th></tr></thead>
+<tbody>
+<tr><th scope="row">Coarse</th><td>–</td><td>50.0</td></tr>
+<tr><th scope="row">Medium</th><td>1.5</td><td>52.4</td></tr>
+<tr><th scope="row">Fine</th><td>1.5</td><td>53.4</td></tr>
+</tbody>
+</table>
+</figure>
+<ul>
+<li>Apparent order: <var>p</var> = ln(2.4 / 1.0) / ln 1.5 ≈ 2.16, so <var>r</var><sup><var>p</var></sup> = 2.4.</li>
+<li>Extrapolated value: (2.4 × 53.4 − 52.4) / 1.4 ≈ 54.1.</li>
+<li>Relative difference: 1.0 / 53.4 ≈ 1.9%.</li>
+<li>GCI = 1.25 × 1.9% / 1.4 ≈ 1.7%.</li>
+</ul>
+<p>The result is reported as <var>φ</var> = 53.4 with a discretisation uncertainty of ± 1.7%. If a measurement gives 60, the gap, 11% of the measured value, cannot come from the mesh. It has to be looked for in the physical model, the boundary conditions or the measurement uncertainty.</p>
+
+<h2 id="when-the-method-does-not-apply-as-is">When the method does not apply as is</h2>
+<ul>
+<li>Oscillating convergence: the differences between meshes change sign. The apparent order then means nothing, and a cautious range is given based on the largest difference between the three meshes.</li>
+<li>Apparent order far from the order of the scheme, which is 2 for most industrial simulations: the meshes are probably not fine enough and need refining.</li>
+<li>Local quantities, such as a maximum temperature or a velocity at a point: they often converge less well than global ones, such as a flow rate or a mean flux. They are treated separately.</li>
+<li>Meshes that are not alike: refining only near the walls distorts the ratio <var>r</var>.</li>
+</ul>
+
+<div class="encadre">
+<h3>Key points</h3>
+<p>Three meshes and a few lines of arithmetic are enough to separate what depends on the mesh from what depends on the model. On the <a href="/en/#validation">validation case published on this site</a>, the numerical uncertainty on heat transfer is 0.3% while the difference from the measurement is 14%: the mesh does not explain the gap, which most likely comes from the turbulence model, and the report can say so.</p>
+</div>
+
+            <h2 id="references" class="references-titre">References</h2>
+            <ol class="references">
+<li><a href="https://doi.org/10.1115/1.2960953">I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, P. E. Raad, Procedure for Estimation and Reporting of Uncertainty Due to Discretization in CFD Applications, Journal of Fluids Engineering 130(7), 2008.</a></li>
+<li><a href="https://www.osti.gov/biblio/6817347">P. J. Roache, Perspective: A Method for Uniform Reporting of Grid Refinement Studies, Journal of Fluids Engineering 116(3), 1994.</a></li>
+            </ol>
+        </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#where-the-differences-come-from">Where the differences come from</a></li>
+                    <li><a href="#the-method-in-five-steps">The method in five steps</a></li>
+                    <li><a href="#a-worked-example">A worked example</a></li>
+                    <li><a href="#when-the-method-does-not-apply-as-is">When the method does not apply as is</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/pressure-loss-coefficient-k/"><span class="sens">Previous note</span>Pressure loss coefficient K: define it before you compare it</a>
+        <a class="suivante" href="/en/notes/warehouse-thermal-stratification/"><span class="sens">Next note</span>Winter stratification: why warm air stays under the roof</a>
+    </nav>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Need a calculation checked, or results delivered with their uncertainty?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/cfd-calculation-review/">See the service: Review and verification</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20about%20the%20note%20%E2%80%9CGCI%20method%E2%80%9D&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+            <h3 class="services-titre">Other notes</h3>
+            <ul class="autres-services">
+                <li><a href="/en/notes/temperature-mapping-probe-placement/">Temperature mapping<span>What GDP and the WHO guidance require, what a probe grid can miss, and what a simulation adds.</span></a></li>
+                <li><a href="/en/notes/pressure-loss-coefficient-k/">Loss coefficient K<span>Reference area, total or static pressure, pressure loss law: what must be stated for a K value to be usable.</span></a></li>
+                <li><a href="/en/notes/warehouse-thermal-stratification/">Winter stratification<span>The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+                <li><a href="/en/notes/cfd-quote-what-to-send/">Preparing a quote<span>What lets a study be quoted quickly and without surprises: the question, the geometry, the conditions, the measurements, the deliverable.</span></a></li>
+                <li><a href="/en/notes/openfoam-industrial-study/">Why OpenFOAM<span>Licence, reproducibility, file formats, limits: what using an open-source code changes for the client of a study.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report<span>The questions to ask a simulation report before using it to make a decision.</span></a></li>
+                <li><a href="/en/notes/cfd-glossary/">CFD glossary<span>The terms of a simulation report, explained in one or two sentences.</span></a></li>
+                <li><a href="/en/notes/y-plus-first-cell-height/">y+ and first cell height<span>What y+ measures, the two ways of handling the wall, and how to estimate the first cell before meshing.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

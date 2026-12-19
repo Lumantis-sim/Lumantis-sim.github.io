@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: louvred grille computed with OpenFOAM | Lumantis</title>
+<meta name="description" content="A fictitious louvred grille, straight blades or blades at 30°, computed with OpenFOAM: velocity field, pressure loss, K coefficient and mesh uncertainty.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/louvred-grille-example/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/louvred-grille-example/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-grille-a-lames/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/louvred-grille-example/">
+<meta property="og:title" content="Worked example: louvred grille computed with OpenFOAM | Lumantis">
+<meta property="og:description" content="A fictitious louvred grille, straight blades or blades at 30°, computed with OpenFOAM: velocity field, pressure loss, K coefficient and mesh uncertainty.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-exemple-grille.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Worked example: a grille with straight or angled blades",
+    "description": "A fictitious louvred grille, straight blades or blades at 30°, computed with OpenFOAM: velocity field, pressure loss, K coefficient and mesh uncertainty.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/louvred-grille-example/",
+    "url": "https://lumantis-sim.github.io/en/louvred-grille-example/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-exemple-grille.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Grilles and diffusers",
+        "item": "https://lumantis-sim.github.io/en/grille-diffuser-characterisation/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Worked example",
+        "item": "https://lumantis-sim.github.io/en/louvred-grille-example/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service page-dossier">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/exemple-grille-a-lames/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/exemple-grille-a-lames/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a> › <span aria-current="page">Worked example</span></nav>
+            <h1>Worked example: a grille with straight or angled blades</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time></p>
+            <p class="chapeau">To show the method described on the Grilles and diffusers page in practice, I computed a simple grille, made up for the purpose, with straight blades and then blades set at 30°. The calculation is two-dimensional: it illustrates the protocol, it does not characterise a product.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-velocity-field">The velocity field</a></li>
+                    <li><a href="#the-pressure-loss">The pressure loss</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-tell-you">What this calculation does not tell you</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="the-case">The case</h2>
+<ul>
+<li>A 200 mm high duct, with a 600 mm straight length upstream of the grille.</li>
+<li>Four 30 × 8 mm blades at a 40 mm pitch, at the duct outlet, straight (0°) or set at 30°.</li>
+<li>Downstream, a 3 × 3 m volume at atmospheric pressure, where the jet develops freely.</li>
+<li>Air at 20 °C, five duct velocities from 1 to 3 m/s.</li>
+<li>OpenFOAM, steady-state simpleFoam solver, k-ω SST turbulence model. The mesh is unstructured and refined around the blades: about 34,000 cells for the reference mesh.</li>
+</ul>
+<p>The calculation is done on a slice: the blades are assumed to be very long, with no frame and no end effects. A real grille is computed in 3D, from its CAD file.</p>
+
+<h2 id="the-velocity-field">The velocity field</h2>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-grille/champ_en_v-480.webp 480w, /exemple-grille/champ_en_v-800.webp 800w, /exemple-grille/champ_en_v.webp 810w" sizes="92vw" width="810" height="1500"><img src="/exemple-grille/champ_en.webp" srcset="/exemple-grille/champ_en-480.webp 480w, /exemple-grille/champ_en-800.webp 800w, /exemple-grille/champ_en.webp 1600w" sizes="(max-width: 900px) 92vw, 760px" alt="Velocity field around the grille, straight blades and blades at 30°" width="1600" height="736" loading="lazy" decoding="async"></picture></div>
+<figcaption>Air velocity divided by the duct velocity, for 2 m/s in the duct. The duct comes in from the left; the vertical line is the wall the grille opens into.</figcaption>
+</figure>
+<p>With straight blades, the four jets leaving the gaps merge within about twenty centimetres into a single jet along the duct axis. With the blades at 30°, the air is deflected upwards: 15 cm from the grille, the jet is at about 14° to the axis, roughly half the blade angle. The blades are short compared with their spacing and only partly guide the air.</p>
+
+<h2 id="the-pressure-loss">The pressure loss</h2>
+<p>The pressure loss is the difference in total pressure between the duct, upstream, and the volume the air is blown into. It includes the energy of the jet, lost in the room, as on a test rig where the terminal discharges into free air. The K coefficient divides it by the dynamic pressure in the duct:</p>
+<p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sup>2</sup>)</span> <span>with <var>v</var> the duct velocity</span></p>
+<figure class="figure-service">
+<div class="planche-cadre"><img src="/exemple-grille/perte_en.webp" srcset="/exemple-grille/perte_en-480.webp 480w, /exemple-grille/perte_en-800.webp 800w, /exemple-grille/perte_en.webp 896w" sizes="(max-width: 900px) 92vw, 560px" alt="Pressure loss against duct velocity for both variants" width="896" height="640" loading="lazy" decoding="async"></div>
+<figcaption>Total pressure loss computed at five velocities on the reference mesh (dots), and fitted law Δp = C v<sup>n</sup> (curves).</figcaption>
+</figure>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Straight blades</th><th scope="col">Blades at 30°</th></tr></thead>
+<tbody>
+<tr><th scope="row">K at 2 m/s (fine mesh)</th><td>1.61</td><td>2.84</td></tr>
+<tr><th scope="row">Exponent n in Δp = C v<sup>n</sup></th><td>1.97</td><td>1.99</td></tr>
+<tr><th scope="row">Numerical uncertainty on K</th><td>±3.5%</td><td>±2.5%</td></tr>
+<tr><th scope="row">Jet angle 15 cm from the grille</th><td>0°</td><td>14°</td></tr>
+</tbody>
+</table>
+<figcaption>Values computed on the fictitious 2D case described above.</figcaption>
+</figure>
+<p>Setting the blades at 30° multiplies the pressure loss by about 1.8: the air is deflected and the passage between the blades is narrower. The exponent n is close to 2, so K changes little with velocity over this range, as expected for turbulent flow.</p>
+
+<h2 id="mesh-uncertainty">Mesh uncertainty</h2>
+<p>Each variant was computed on three meshes of about 15,000, 34,000 and 76,000 cells. With straight blades, K goes from 1.43 to 1.56 then 1.61: the change shrinks as the mesh gets finer, which makes it possible to estimate the limit value with the GCI method, around 1.66, with an uncertainty of 3.5% on the fine mesh. The <a href="/en/notes/numerical-uncertainty-gci/">note on the GCI method</a> explains the calculation.</p>
+<p>With the blades at 30°, the steady calculation does not settle completely: K oscillates by about ±2.5% from one iteration to the next, a sign of slightly unsteady flow behind the blades. The value used is the average over the last 1,000 iterations. The three meshes then give K between 2.81 and 2.84, a spread of the same order as this oscillation: the GCI method does not apply as such, and I state an uncertainty of ±2.5% that covers both. For a real product, a transient calculation would settle the question.</p>
+
+<h2 id="what-this-calculation-does-not-tell-you">What this calculation does not tell you</h2>
+<ul>
+<li>It is 2D: no frame, no blade ends, no plenum. These K values do not apply to any real grille.</li>
+<li>It has not been compared with a measurement. For a real product, a test rig measurement, even at a single flow rate, is the best way to validate the protocol.</li>
+<li>The jet throw is not given: a plane jet, like the one in a 2D calculation, slows down much less quickly than a real jet.</li>
+</ul>
+
+<div class="encadre">
+<h3>Key points</h3>
+<p>The same set-up, the same definition of K and the same three-mesh check apply to a real terminal, in 3D, from its CAD file. For a product range, the first model is the pilot and the others go through the same protocol.</p>
+</div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-velocity-field">The velocity field</a></li>
+                    <li><a href="#the-pressure-loss">The pressure loss</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-tell-you">What this calculation does not tell you</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    </div>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Want the airflow characteristics of one of your grilles or diffusers?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/grille-diffuser-characterisation/">See the service: Grilles and diffusers</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Grille%20or%20diffuser%20characterisation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter stratification: warm air under the roof | Lumantis</title>
+<meta name="description" content="Why warm air supplied at high level stays under a warehouse roof in winter, why the controls miss it, and which options to compare before any works.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/">
+<meta property="og:title" content="Winter stratification: warm air under the roof | Lumantis">
+<meta property="og:description" content="Why warm air supplied at high level stays under a warehouse roof in winter, why the controls miss it, and which options to compare before any works.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-note-stratification.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Winter stratification: why warm air stays under the roof",
+    "description": "Why warm air supplied at high level stays under a warehouse roof in winter, why the controls miss it, and which options to compare before any works.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/",
+    "url": "https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-note-stratification.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Technical notes",
+        "item": "https://lumantis-sim.github.io/en/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Winter stratification",
+        "item": "https://lumantis-sim.github.io/en/notes/warehouse-thermal-stratification/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/notes/stratification-thermique-entrepot/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/notes/stratification-thermique-entrepot/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/notes/">Technical notes</a> › <span aria-current="page">Winter stratification</span></nav>
+            <h1>Winter stratification: why warm air stays under the roof</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time>, read 2 min</p>
+            <p class="chapeau">In a warehouse heated by air supplied at high level, it is often comfortable at the return grille and cold near the floor. This is not necessarily a control fault: it is buoyancy.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-mechanism">The mechanism</a></li>
+                    <li><a href="#what-it-does-in-a-room">What it does in a room</a></li>
+                    <li><a href="#the-options">The options</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="the-mechanism">The mechanism</h2>
+<p>Warm air is lighter than the surrounding air: at 30 °C its density is about 3% lower than that of air at 20 °C. A warm jet supplied horizontally at high level therefore tends to rise and stay under the roof. It only reaches the occupied zone if its momentum is enough to overcome buoyancy, which depends on its velocity but also on the temperature difference, the supply height and obstructions. The balance between the two is expressed by the jet's Archimedes number: the larger it is, meaning a slow jet and a large temperature difference, the more the jet stays at the top.</p>
+<p>In summer it is the other way round. Cold air supplied at high level is heavier, falls towards the floor and mixes the room well. The same installation can therefore work well in summer and poorly in winter.</p>
+
+<h2 id="what-it-does-in-a-room">What it does in a room</h2>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Winter temperatures at three rack heights and a vertical section of the room" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Winter temperatures at 0.5, 1.8 and 3.4 m, and a section through the central aisle, in the <a href="/en/#demonstration">case study</a> (fictitious case, labels in French).</figcaption>
+            </figure>
+<p>In the case study published on this site, a fictitious 12 × 8 × 4.5 m room with a set point of 22 ± 3 °C where the air meets the products, winter gives a 7 °C difference between floor and ceiling. The bottom of the racks is cool, the top too warm, and 10% of the air around the racks falls out of range. The air returning to the air handling unit is at 21.9 °C. A controller based on return air sees a correct temperature and corrects nothing.</p>
+
+<h2 id="the-options">The options</h2>
+<ul>
+<li>Supply lower, or point the terminals downwards in winter, with adjustable blades or variable-throw diffusers.</li>
+<li>Supply faster at the same flow rate, with smaller terminals: the jet travels further before buoyancy slows it. Noise and air velocity in the occupied zone limit this option.</li>
+<li>Reduce the temperature difference in winter, by supplying more air at a lower temperature.</li>
+<li>Add ceiling fans or destratification fans that push the warm air back down.</li>
+<li>Control on a probe at product height rather than on the return air.</li>
+</ul>
+<p>Each option has side effects: a downward jet can create a hot spot just below it, a fan creates draughts. A simulation compares these options under the same conditions before one is installed.</p>
+
+<div class="encadre">
+<h3>Key points</h3>
+<p>Warm high-level supply stratifies easily, and the return air probe does not see it. Before changing the installation, you need to know where the out-of-range air is, and which option fixes it without creating a problem elsewhere.</p>
+</div>
+
+            <h2 id="references" class="references-titre">References</h2>
+            <ol class="references">
+<li>ASHRAE Handbook, Fundamentals, chapter Space Air Diffusion: jets, buoyancy and room air distribution.</li>
+            </ol>
+        </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-mechanism">The mechanism</a></li>
+                    <li><a href="#what-it-does-in-a-room">What it does in a room</a></li>
+                    <li><a href="#the-options">The options</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/numerical-uncertainty-gci/"><span class="sens">Previous note</span>Numerical uncertainty: the GCI method in practice</a>
+        <a class="suivante" href="/en/notes/cfd-quote-what-to-send/"><span class="sens">Next note</span>Quoting a CFD study: what to prepare</a>
+    </nav>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Is your room too cold at the bottom or too warm at the top, and do you want to compare solutions before any works?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/warehouse-airflow-study/">See the service: Warehouse and room airflow</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20about%20the%20note%20%E2%80%9CWinter%20stratification%E2%80%9D&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+            <h3 class="services-titre">Other notes</h3>
+            <ul class="autres-services">
+                <li><a href="/en/notes/temperature-mapping-probe-placement/">Temperature mapping<span>What GDP and the WHO guidance require, what a probe grid can miss, and what a simulation adds.</span></a></li>
+                <li><a href="/en/notes/pressure-loss-coefficient-k/">Loss coefficient K<span>Reference area, total or static pressure, pressure loss law: what must be stated for a K value to be usable.</span></a></li>
+                <li><a href="/en/notes/numerical-uncertainty-gci/">GCI method<span>Three meshes, five formulas and a worked example to find out how much of a result depends on the mesh.</span></a></li>
+                <li><a href="/en/notes/cfd-quote-what-to-send/">Preparing a quote<span>What lets a study be quoted quickly and without surprises: the question, the geometry, the conditions, the measurements, the deliverable.</span></a></li>
+                <li><a href="/en/notes/openfoam-industrial-study/">Why OpenFOAM<span>Licence, reproducibility, file formats, limits: what using an open-source code changes for the client of a study.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report<span>The questions to ask a simulation report before using it to make a decision.</span></a></li>
+                <li><a href="/en/notes/cfd-glossary/">CFD glossary<span>The terms of a simulation report, explained in one or two sentences.</span></a></li>
+                <li><a href="/en/notes/y-plus-first-cell-height/">y+ and first cell height<span>What y+ measures, the two ways of handling the wall, and how to estimate the first cell before meshing.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

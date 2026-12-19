@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous-traitance CFD pour bureaux d'études | Lumantis</title>
+<meta name="description" content="Renfort en calcul CFD sous OpenFOAM pour bureaux d'études et industriels : maillage, calcul, post-traitement et rapport, à la journée ou au forfait.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/sous-traitance-cfd/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/sous-traitance-cfd/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-subcontracting/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/sous-traitance-cfd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/sous-traitance-cfd/">
+<meta property="og:title" content="Sous-traitance CFD pour bureaux d'études | Lumantis">
+<meta property="og:description" content="Renfort en calcul CFD sous OpenFOAM pour bureaux d'études et industriels : maillage, calcul, post-traitement et rapport, à la journée ou au forfait.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-sous-traitance-cfd.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Sous-traitance CFD pour bureaux d'études",
+    "serviceType": "Sous-traitance de calcul CFD pour bureaux d'études",
+    "description": "Renfort en calcul CFD sous OpenFOAM pour bureaux d'études et industriels : maillage, calcul, post-traitement et rapport, à la journée ou au forfait.",
+    "url": "https://lumantis-sim.github.io/sous-traitance-cfd/",
+    "inLanguage": "fr",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sous-traitance CFD",
+        "item": "https://lumantis-sim.github.io/sous-traitance-cfd/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/cfd-subcontracting/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/cfd-subcontracting/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Sous-traitance CFD</span></nav>
+            <h1>Sous-traitance CFD pour bureaux d'études</h1>
+            <p class="chapeau">Vous avez une étude CFD à rendre et pas assez de temps ou de monde pour la faire. Je prends en charge tout ou partie du calcul sous OpenFOAM, et vous gardez la main sur le dossier.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Sous-traitance%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#demonstration">Voir l'étude de cas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Ce que je peux prendre</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Cela va d'une tâche précise, comme mailler une géométrie difficile ou lancer une série de cas, à une étude complète que vous relisez avant de l'envoyer à votre client.</p>
+<ul>
+<li>Préparation de la géométrie et maillage (blockMesh, snappyHexMesh), avec une vérification de l'effet du maillage.</li>
+<li>Calculs stationnaires ou instationnaires en parallèle, avec le suivi de convergence et les bilans.</li>
+<li>Post-traitement : cartes, coupes, sondes, vidéos, tableaux de résultats.</li>
+<li>Rédaction du rapport, en français ou en anglais.</li>
+<li>Scripts Python pour automatiser le traitement d'une série de calculs, sur devis.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 260" role="img" aria-labelledby="sc-sou-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-sou-titre">Vous fournissez la géométrie, les hypothèses et l'échéance ; je fais le maillage, le calcul, le post-traitement et le rapport ; vous relisez et envoyez au client. Un maillage existant peut être importé dans OpenFOAM et les résultats exportés en EnSight ou VTK.</title><defs><marker id="sc-sou-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-sou-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-sou-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs><text class="titre" x="1" y="18">Qui fait quoi</text><rect class="boite" x="1" y="30" width="134" height="112" rx="8"/><text class="fort" x="13" y="54">Vous</text><text x="13" y="74">géométrie</text><text x="13" y="92">hypothèses</text><text x="13" y="110">échéance</text><path class="fl-neutre" d="M137 86 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="30" width="134" height="112" rx="8"/><text class="fort" x="165" y="54">Lumantis</text><text x="165" y="74">maillage</text><text x="165" y="92">calcul</text><text x="165" y="110">post-traitement</text><text x="165" y="128">rapport</text><path class="fl-neutre" d="M289 86 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="30" width="134" height="112" rx="8"/><text class="fort" x="317" y="54">Vous</text><text x="317" y="74">relecture</text><text x="317" y="92">envoi au client</text><text class="titre" x="1" y="178">Échange de fichiers</text><rect class="boite" x="1" y="190" width="134" height="66" rx="8"/><text class="fort" x="13" y="214">Maillage existant</text><text x="13" y="234">Fluent, Gmsh, UNV</text><path class="fl-neutre" d="M137 223 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="190" width="134" height="66" rx="8"/><text class="fort" x="165" y="214">OpenFOAM</text><text x="165" y="234">calcul</text><path class="fl-neutre" d="M289 223 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="190" width="134" height="66" rx="8"/><text class="fort" x="317" y="214">Résultats</text><text x="317" y="234">EnSight, VTK</text></svg>
+                </div>
+                <figcaption>Vous gardez le dossier et la relation avec votre client. Les fichiers circulent dans des formats ouverts.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Si votre équipe utilise un code commercial</h2></div>
+            <div class="texte">
+<p>Je travaille uniquement sous OpenFOAM et je n'ai pas de licence Fluent ou STAR-CCM+. Cela n'empêche pas de travailler ensemble : un maillage existant peut souvent être importé dans OpenFOAM (formats Fluent, Gmsh ou UNV, entre autres), et les résultats s'exportent aux formats EnSight ou VTK, que la plupart des outils de post-traitement savent lire.</p>
+<p>Les fichiers de calcul OpenFOAM vous sont remis en fin de mission. Vous pouvez les relancer sans acheter de licence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Deux façons de travailler</h2></div>
+            <div class="deux-colonnes">
+            <dl class="fiche">
+                <div>
+                    <dt>À la journée</dt>
+                    <dd>Pour un pic de charge ou un délai court. Vous pilotez, je calcule, et on fait le point aussi souvent que nécessaire.</dd>
+                </div>
+                <div>
+                    <dt>Au forfait</dt>
+                    <dd>Pour une étude bien délimitée. Hypothèses, livrables et délai sont écrits dans le devis, le prix est fixe.</dd>
+                </div>
+                <div>
+                    <dt>Pour chiffrer</dt>
+                    <dd>Il me faut la description du besoin, la géométrie si elle existe, le livrable attendu et l'échéance.</dd>
+                </div>
+            </dl>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                    <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Zones trop froides et trop chaudes aux trois hauteurs de rack, en été et en hiver" width="1400" height="779" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Une figure de rapport, tirée de l'<a href="/#demonstration">étude de cas</a> (cas fictif).</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Le rapport peut-il suivre notre charte ?</summary>
+                    <p>Oui. Vous restez l'interlocuteur de votre client, et la façon dont le travail est présenté est fixée dans le devis.</p>
+                </details>
+                <details>
+                    <summary>Où tournent les calculs ?</summary>
+                    <p>Sur mes machines, ou sur des serveurs de calcul loués pour l'étude quand le modèle est lourd. Si votre politique de sécurité impose autre chose, on en parle au cadrage.</p>
+                </details>
+                <details>
+                    <summary>Sous quel délai pouvez-vous démarrer ?</summary>
+                    <p>Cela dépend de ma charge du moment. Donnez-moi votre échéance, je vous dis tout de suite si elle est tenable.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Pour aller plus loin</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/notes/incertitude-numerique-gci/"><span class="titre-note">Incertitude numérique : la méthode GCI en pratique</span><span class="resume">Trois maillages, cinq formules et un exemple chiffré pour savoir quelle part d'un résultat dépend du maillage.</span></a></li>
+                <li><a href="/notes/devis-etude-cfd-informations/"><span class="titre-note">Devis d'étude CFD : les informations à préparer</span><span class="resume">Ce qui permet de chiffrer une étude rapidement et sans mauvaise surprise : la question, la géométrie, les conditions, les mesures, le livrable.</span></a></li>
+                <li><a href="/notes/openfoam-etude-industrielle/"><span class="titre-note">OpenFOAM pour une étude industrielle : ce que ça change pour vous</span><span class="resume">Licence, reproductibilité, formats de fichiers, limites : ce que l'utilisation d'un code libre change pour le client d'une étude.</span></a></li>
+                <li><a href="/notes/y-plus-premiere-maille-paroi/"><span class="titre-note">y+ : quelle hauteur pour la première maille près d'une paroi</span><span class="resume">Ce que mesure y+, les deux façons de traiter la paroi, et comment estimer la première maille avant de mailler.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Sous-traitance%20CFD&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, ventilation, échangeurs</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé<span>Blocs opératoires, chambres, salles propres</span></a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux<span>Inhalateurs, pompes, chaîne du froid</span></a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants<span>Sorbonnes, hottes, bras aspirants</span></a></li>
+                <li><a href="/refroidissement-data-center/">Refroidissement de data centers<span>Allées chaudes, points chauds, secours</span></a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

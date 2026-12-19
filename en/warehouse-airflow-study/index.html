@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse airflow and thermal study with CFD | Lumantis</title>
+<meta name="description" content="CFD simulation of temperatures and airflow in warehouses and rooms: out-of-range zones, where to place probes, options tested before any works.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/warehouse-airflow-study/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/warehouse-airflow-study/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/etude-aeraulique-entrepot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/warehouse-airflow-study/">
+<meta property="og:title" content="Warehouse airflow and thermal study with CFD | Lumantis">
+<meta property="og:description" content="CFD simulation of temperatures and airflow in warehouses and rooms: out-of-range zones, where to place probes, options tested before any works.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-warehouse-airflow-study.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Airflow and thermal studies of warehouses and rooms",
+    "serviceType": "Airflow and thermal simulation of rooms and warehouses",
+    "description": "CFD simulation of temperatures and airflow in warehouses and rooms: out-of-range zones, where to place probes, options tested before any works.",
+    "url": "https://lumantis-sim.github.io/en/warehouse-airflow-study/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Warehouse airflow",
+        "item": "https://lumantis-sim.github.io/en/warehouse-airflow-study/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/etude-aeraulique-entrepot/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/etude-aeraulique-entrepot/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Warehouse airflow</span></nav>
+            <h1>Airflow and thermal studies of warehouses and rooms</h1>
+            <p class="chapeau">I simulate the temperature and air movement in your building, in summer and in winter. The simulation shows where the air drifts outside the set point, why, and what a change to the air supply would achieve, before you commit to any works.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20a%20room%20or%20warehouse&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#demonstration">See the case study</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">When a study helps</h2></div>
+            <div class="texte">
+<p>The most common situation: readings or a temperature mapping show a problem without explaining it. Probes at the top of the racks go over the limit in summer, the back of the room is too cold in winter, the alarm always goes off in the same place. The simulation gives the air temperature and velocity throughout the volume, which lets you trace the cause.</p>
+<p>A study is also useful before works or a change of use: moving air terminals, changing the supply flow rate or temperature, adding a row of racks. Each option is simulated under the same conditions, so they can be compared before you spend anything.</p>
+<p>For a warehouse operating under Good Distribution Practice, it helps decide where to put the mapping probes. It does not replace the mapping.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">A worked example</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>The case study published on this site covers a fictitious room of 12 × 8 × 4.5 m, with a set point of 22 ± 3 °C where the air meets the products.</p>
+<p>In summer, all the air around the racks stays within range. In winter, the warm air supplied at high level stays under the roof: a 7 °C difference between floor and ceiling, and 10% of the air around the racks out of range.</p>
+<p>Meanwhile, the air returning to the air handling unit is at 21.9 °C. A controller based on the return air sees nothing wrong.</p>
+<p><a href="/en/#demonstration">See the full case study</a></p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Winter temperatures at three rack heights and a vertical section of the room" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Winter temperatures at 0.5, 1.8 and 3.4 m, and a section through the central aisle (fictitious case, labels in French).</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What you receive</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Temperature and velocity maps</dt>
+                    <dd>At several rack heights and in vertical sections, for each season studied.</dd>
+                </div>
+                <div>
+                    <dt>Share of air out of range</dt>
+                    <dd>Around the products and throughout the volume, level by level.</dd>
+                </div>
+                <div>
+                    <dt>Probe locations</dt>
+                    <dd>The points to monitor first during temperature mapping.</dd>
+                </div>
+                <div>
+                    <dt>Comparison of options</dt>
+                    <dd>The solutions studied, simulated under the same conditions and shown side by side.</dd>
+                </div>
+                <div>
+                    <dt>Simulation checks</dt>
+                    <dd>Convergence, energy balance, mesh effect, and what the study does not cover.</dd>
+                </div>
+                <div>
+                    <dt>Report and meeting</dt>
+                    <dd>A report in English or French, videos when they help, and a debrief meeting.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">The data I need</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Drawings of the room showing the racks and air terminals. Dimensioned drawings are enough; a 3D survey helps if the layout is dense.</li>
+<li>Supply flow rates and temperatures, and how the air handling unit is controlled.</li>
+<li>The build-up of the walls and roof, or failing that their measured temperatures.</li>
+<li>Your temperature readings, if any. They are used to check that the model reproduces the current situation.</li>
+</ul>
+<p>If a piece of data is missing, we agree on an assumption together and it is written into the report.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-ent-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-ent-titre">Model diagram: high-level supply, low-level return, two rows of racks and probes to watch</title><defs><marker id="sc-ent-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-ent-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-ent-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Vertical section of the room</text>
+<rect class="contour" x="20" y="36" width="400" height="204"/>
+<rect class="zone-chaude" x="21" y="37" width="398" height="38"/>
+<text class="chaud" x="220" y="61" text-anchor="middle">warm air under the roof</text>
+<rect x="20" y="88" width="7" height="20" fill="var(--soufflage)"/>
+<text class="vert fort" x="34" y="96">supply</text>
+<path class="fl-froid" d="M30 104 C 110 102, 196 112, 220 196" marker-end="url(#sc-ent-froid)"/>
+<rect class="rack" x="118" y="124" width="50" height="116"/>
+<line class="guide" x1="118" y1="163" x2="168" y2="163"/><line class="guide" x1="118" y1="201" x2="168" y2="201"/>
+<rect class="rack" x="272" y="124" width="50" height="116"/>
+<line class="guide" x1="272" y1="163" x2="322" y2="163"/><line class="guide" x1="272" y1="201" x2="322" y2="201"/>
+<rect x="413" y="206" width="7" height="26" fill="#4a5462"/>
+<text class="fort" x="405" y="200" text-anchor="end">return</text>
+<circle cx="112" cy="134" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="112" cy="228" r="4.5" fill="var(--froid)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="264" cy="134" r="4.5" fill="var(--chaud)" stroke="var(--encre)" stroke-width="1.4"/>
+<circle cx="264" cy="228" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<path class="guide" d="M268 130 L 292 104"/>
+<text x="414" y="100" text-anchor="end">probes to watch</text>
+<line x1="20" y1="240" x2="420" y2="240" stroke="var(--encre)" stroke-width="2.6"/>
+<text x="143" y="258" text-anchor="middle">racks</text>
+<text x="297" y="258" text-anchor="middle">racks</text></svg>
+                </div>
+                <figcaption>What the model represents: supply, return, racks and walls. The probes are used to compare the simulation with your readings.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">Steps</h2></div>
+            <ol class="etapes">
+                <li>
+                    <h3>Scoping</h3>
+                    <p>We agree on the seasons, scenarios and questions. I send you a fixed-price quote.</p>
+                </li>
+                <li>
+                    <h3>Model</h3>
+                    <p>I build the model of the room from the drawings, mesh it and set the boundary conditions.</p>
+                </li>
+                <li>
+                    <h3>Simulation</h3>
+                    <p>Buoyant flow simulations in OpenFOAM, checks, then comparison with your readings.</p>
+                </li>
+                <li>
+                    <h3>Debrief</h3>
+                    <p>Report, videos and a meeting to discuss the results and the options.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Simulation assumptions</h2></div>
+            <div class="texte">
+<ul>
+<li>Airflow with buoyancy, computed in OpenFOAM, steady or transient depending on the question.</li>
+<li>Turbulence represented by a RANS model, usually k–ω SST. The choice is justified in the report.</li>
+<li>Boundary conditions taken from your data: supply flow rates and temperatures, return, walls and roof with their build-up or measured temperatures, internal heat gains.</li>
+<li>Mesh refined near the air terminals, walls and racks, with a check of the mesh effect on the results.</li>
+<li>Convergence judged on the stability of temperatures at virtual probes and on the mass and energy balances.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Does this replace temperature mapping?</summary>
+                    <p>No. Mapping measures what happens; the simulation helps explain it and put the probes where they are useful. The two complement each other.</p>
+                </details>
+                <details>
+                    <summary>Do you need to visit the site?</summary>
+                    <p>In most cases, no. Drawings, a few photos and your readings are enough to build the model.</p>
+                </details>
+                <details>
+                    <summary>How long does it take?</summary>
+                    <p>Allow a few weeks once the data is received. The lead time depends on the size of the room and the number of options, and it is written in the quote.</p>
+                </details>
+                <details>
+                    <summary>Do my drawings stay confidential?</summary>
+                    <p>Yes. I sign a non-disclosure agreement if you wish, and your files are used only for your study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Further reading</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/en/notes/temperature-mapping-probe-placement/"><span class="titre-note">Warehouse temperature mapping: where to put the probes</span><span class="resume">What GDP and the WHO guidance require, what a probe grid can miss, and what a simulation adds.</span></a></li>
+                <li><a href="/en/notes/warehouse-thermal-stratification/"><span class="titre-note">Winter stratification: why warm air stays under the roof</span><span class="resume">The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Airflow%20study%20of%20a%20room%20or%20warehouse&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

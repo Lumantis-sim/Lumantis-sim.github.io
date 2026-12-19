@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent review of CFD calculations | Lumantis</title>
+<meta name="description" content="Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/verification-calcul-cfd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/cfd-calculation-review/">
+<meta property="og:title" content="Independent review of CFD calculations | Lumantis">
+<meta property="og:description" content="Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-cfd-calculation-review.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Review and verification of CFD calculations",
+    "serviceType": "Review and verification of CFD calculations",
+    "description": "Independent review of a CFD calculation before a decision: case setup, mesh, convergence, numerical uncertainty. Written opinion, checks in OpenFOAM.",
+    "url": "https://lumantis-sim.github.io/en/cfd-calculation-review/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Review and verification",
+        "item": "https://lumantis-sim.github.io/en/cfd-calculation-review/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/verification-calcul-cfd/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/verification-calcul-cfd/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Review and verification</span></nav>
+            <h1>Review and verification of CFD calculations</h1>
+            <p class="chapeau">A calculation is about to be used to approve a design, answer a client or choose between two options. Before you commit, I review it from end to end and tell you how far its results can be trusted.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Review%20of%20a%20CFD%20calculation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#validation">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">What I check</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Geometry, boundary conditions and physical properties, compared with the real situation.</li>
+<li>The choice of models, in particular the turbulence model and the near-wall treatment.</li>
+<li>Mesh quality and the effect of mesh resolution on the results.</li>
+<li>Convergence: residuals, stability of monitored quantities, mass and energy balances.</li>
+<li>The numerical uncertainty on the quantities used for the decision, estimated on several meshes (GCI method).</li>
+<li>Whether the conclusions of the report follow from the results.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Three meshes, coarse, medium and fine: the monitored quantity converges towards an extrapolated value, and the spread gives the numerical uncertainty</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="0" y="20">Mesh effect on a monitored quantity</text>
+<rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+<text class="froid" x="420" y="121" text-anchor="end">numerical uncertainty (GCI)</text>
+<path class="trait" d="M50 44 V220 H428"/>
+<text x="428" y="242" text-anchor="end">cell size h</text>
+<text x="50" y="238" text-anchor="middle">0</text>
+<text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">monitored quantity</text>
+<path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+<circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<text x="60" y="94">extrapolated value (h → 0)</text>
+<circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+<circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+<circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+<text class="fort" x="130" y="148" text-anchor="middle">fine</text>
+<text class="fort" x="210" y="160" text-anchor="middle">medium</text>
+<text class="fort" x="330" y="198" text-anchor="middle">coarse</text></svg>
+                </div>
+                <figcaption>Three increasingly fine meshes give the value the simulation tends towards, and the uncertainty due to the mesh.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Depending on the software used</h2></div>
+            <div class="texte">
+<p>If the calculation was done in OpenFOAM, I work directly from the case files. I can rerun a case, refine the mesh or test an assumption.</p>
+<p>If it was done with a commercial code (Fluent, STAR-CCM+ or another), I do not open the native files, as I have no licence. The review then relies on the report, the convergence histories and the exported results. If doubts remain, I can run an independent check simulation in OpenFOAM on the same geometry, once a quote is agreed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What you receive</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>A written opinion of a few pages. It states what the calculation allows you to conclude and with what confidence, then lists the points to rework, most important first.</p>
+<p>We then go through it in a meeting. Check simulations, if needed, are quoted separately.</p>
+<p>To start, I need the calculation report, the case files if they are in OpenFOAM or otherwise the exported results and convergence histories, and the decision the calculation is meant to support.</p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Velocity, temperature and local Nusselt number: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>On the <a href="/en/#validation">validation case</a>, three meshes compared with measurements (labels in French): the kind of check applied to a calculation under review.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>The calculation comes from a contractor. Will they be told?</summary>
+                    <p>No, unless you want them to be. The opinion is given to you alone.</p>
+                </details>
+                <details>
+                    <summary>Can you review our calculations before they go to a client?</summary>
+                    <p>Yes. That is often where a review is most useful: weak points are found before the client asks about them.</p>
+                </details>
+                <details>
+                    <summary>How much does a review cost?</summary>
+                    <p>It is quoted at a fixed price after a first discussion. The price depends mainly on the size of the file and whether simulations need to be rerun.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Further reading</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/en/notes/numerical-uncertainty-gci/"><span class="titre-note">Numerical uncertainty: the GCI method in practice</span><span class="resume">Three meshes, five formulas and a worked example to find out how much of a result depends on the mesh.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/"><span class="titre-note">Reviewing a CFD report: the checklist</span><span class="resume">The questions to ask a simulation report before using it to make a decision.</span></a></li>
+                <li><a href="/en/notes/cfd-glossary/"><span class="titre-note">CFD simulation glossary</span><span class="resume">The terms of a simulation report, explained in one or two sentences.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Review%20of%20a%20CFD%20calculation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captage de polluants : sorbonnes et hottes par CFD | Lumantis</title>
+<meta name="description" content="Simulation CFD du captage des polluants : sorbonnes, hottes, bras aspirants. Efficacité réelle, exposition de l'opérateur, débit juste nécessaire.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pollutant-capture-fume-hoods/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
+<meta property="og:title" content="Captage de polluants : sorbonnes et hottes par CFD | Lumantis">
+<meta property="og:description" content="Simulation CFD du captage des polluants : sorbonnes, hottes, bras aspirants. Efficacité réelle, exposition de l'opérateur, débit juste nécessaire.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-captage-polluants-sorbonnes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Captage des polluants : sorbonnes, hottes et bras aspirants",
+    "serviceType": "Simulation du captage de polluants et de l'exposition des opérateurs",
+    "description": "Simulation CFD du captage des polluants : sorbonnes, hottes, bras aspirants. Efficacité réelle, exposition de l'opérateur, débit juste nécessaire.",
+    "url": "https://lumantis-sim.github.io/captage-polluants-sorbonnes/",
+    "inLanguage": "fr",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Captage des polluants",
+        "item": "https://lumantis-sim.github.io/captage-polluants-sorbonnes/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/pollutant-capture-fume-hoods/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/pollutant-capture-fume-hoods/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Captage des polluants</span></nav>
+            <h1>Captage des polluants : sorbonnes, hottes et bras aspirants</h1>
+            <p class="chapeau">Un dispositif de captage est jugé sur une chose : ce qui n'atteint pas l'opérateur. Je calcule l'écoulement autour du poste réel, avec les courants d'air de la pièce et les mouvements de l'opérateur, pour voir où le captage tient et où il lâche.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20de%20captage%20de%20polluants&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#validation">Voir le cas de validation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Les situations que je traite</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Sorbonnes et hottes de laboratoire : efficacité de confinement, effet de la hauteur de vitre, perturbation par le passage d'une personne.</li>
+<li>Hottes de cuisine professionnelle : captage des fumées et des buées au-dessus des appareils de cuisson.</li>
+<li>Bras aspirants et captage à la source : soudure, pesée de poudres, collage, fumées chirurgicales.</li>
+<li>Postes de sécurité microbiologique et isolateurs : écoulement interne, protection du produit et de l'opérateur.</li>
+<li>Locaux entiers quand le captage local ne suffit pas et que la ventilation générale doit prendre le relais.</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 400 256" role="img" aria-labelledby="sc-cap-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-cap-titre">Sorbonne en coupe : l'air est aspiré par l'ouverture et extrait en haut, le polluant monte de la source vers l'extraction ; un tourbillon peut ramener une partie du polluant vers la zone respiratoire de l'opérateur</title><defs><marker id="sc-cap-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-cap-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-cap-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Sorbonne de laboratoire, vue en coupe</text>
+<rect x="220" y="40" width="140" height="160" fill="var(--plaque)"/>
+<path class="trait" d="M220 118 V40 H270 M310 40 H360 V200"/>
+<rect class="gaine" x="270" y="12" width="40" height="28"/>
+<path class="fl-chaud" d="M290 34 V6" marker-end="url(#sc-cap-chaud)"/>
+<text class="chaud fort" x="318" y="26">extraction</text>
+<line x1="220" y1="40" x2="220" y2="118" stroke="var(--encre)" stroke-width="3.4"/>
+<text x="228" y="58">vitre</text>
+<rect x="220" y="200" width="140" height="46" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<line x1="220" y1="200" x2="360" y2="200" stroke="var(--encre)" stroke-width="2"/>
+<path class="fl-neutre" d="M176 140 H232" marker-end="url(#sc-cap-neutre)"/>
+<path class="fl-neutre" d="M176 164 H232" marker-end="url(#sc-cap-neutre)"/>
+<path class="fl-neutre" d="M176 188 H232" marker-end="url(#sc-cap-neutre)"/>
+<text x="170" y="222" text-anchor="middle">air aspiré</text>
+<rect x="320" y="178" width="16" height="22" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<path class="zone-chaude" d="M316 176 C 300 140, 304 96, 286 50 L 300 46 C 318 96, 336 140, 340 176 Z"/>
+<path class="fl-chaud" d="M328 174 C 326 136, 306 92, 292 50" marker-end="url(#sc-cap-chaud)"/>
+<text class="fort" x="316" y="194" text-anchor="end">source</text>
+<path class="fl-chaud" d="M226 124 C 196 116, 156 108, 124 104" marker-end="url(#sc-cap-chaud)"/>
+<text class="chaud fort" x="126" y="90">fuite possible</text>
+<circle class="pointille" cx="96" cy="104" r="25"/>
+<circle cx="92" cy="104" r="12" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<rect x="72" y="120" width="40" height="126" rx="10" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+<path class="guide" d="M82 60 L 90 78"/><text x="20" y="54">zone respiratoire</text>
+<line x1="20" y1="246" x2="380" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                </div>
+                <figcaption>Le polluant monte de la source vers l'extraction, mais un tourbillon devant la vitre peut en ramener une part vers la zone respiratoire.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">La question du débit</h2></div>
+            <div class="texte">
+<p>Le réflexe, quand un captage ne tient pas, est d'augmenter le débit. C'est coûteux en énergie et pas toujours efficace : au-delà d'un certain point, un débit plus fort crée surtout des turbulences qui dégradent le confinement.</p>
+<p>Le calcul permet de voir ce qui se passe vraiment : si le problème vient du débit, de la forme de la hotte, de sa position par rapport à la source, ou d'un courant d'air de la pièce. Souvent, déplacer une bouche de soufflage coûte moins cher qu'augmenter l'extraction.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Ce que vous recevez</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Concentration dans la zone respiratoire</dt>
+                    <dd>Au niveau du visage de l'opérateur, pour chaque configuration étudiée.</dd>
+                </div>
+                <div>
+                    <dt>Visualisation du captage</dt>
+                    <dd>Les trajets du polluant, les fuites, les tourbillons devant l'ouverture.</dd>
+                </div>
+                <div>
+                    <dt>Effet du débit</dt>
+                    <dd>Plusieurs débits calculés, pour choisir le débit juste nécessaire.</dd>
+                </div>
+                <div>
+                    <dt>Sensibilité aux perturbations</dt>
+                    <dd>Courant d'air de la pièce, passage d'une personne, porte ouverte.</dd>
+                </div>
+                <div>
+                    <dt>Contrôles du calcul</dt>
+                    <dd>Convergence, bilans, effet du maillage, et ce que l'étude ne couvre pas.</dd>
+                </div>
+                <div>
+                    <dt>Rapport et réunion</dt>
+                    <dd>Un rapport en français ou en anglais, des vidéos du nuage de polluant, une réunion de restitution.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Ce que le calcul ne remplace pas</h2></div>
+            <div class="texte">
+<p>Il ne remplace pas un essai normalisé de confinement au gaz traceur, ni une mesure d'exposition sur un poste en service. Ces essais constatent un état réel ; le calcul sert à concevoir, à comparer et à expliquer.</p>
+<p>Je ne me prononce pas sur le respect d'une valeur limite d'exposition professionnelle : cela relève d'une mesure et d'un préventeur.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">Les données dont j'ai besoin</h2></div>
+            <div class="texte">
+<ul>
+<li>La géométrie du dispositif de captage et du poste, en CAO ou en plans cotés.</li>
+<li>Le débit d'extraction et, s'il existe, le soufflage du local.</li>
+<li>La nature du polluant : gaz, vapeur, poussière, aérosol, avec un ordre de grandeur de débit d'émission et de température.</li>
+<li>La position de l'opérateur et le geste réalisé.</li>
+<li>Vos mesures s'il y en a.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Peut-on comparer deux hottes entre elles ?</summary>
+                    <p>Oui, et c'est le cas le plus courant. Les deux sont calculées dans le même local, avec la même source et les mêmes conditions, donc l'écart entre elles est significatif même si la valeur absolue garde une incertitude.</p>
+                </details>
+                <details>
+                    <summary>Le mouvement de l'opérateur peut-il être pris en compte ?</summary>
+                    <p>Oui, en instationnaire. C'est plus long à calculer et le devis en tient compte, mais c'est souvent le point décisif pour une sorbonne.</p>
+                </details>
+                <details>
+                    <summary>Faut-il connaître le débit d'émission du polluant ?</summary>
+                    <p>Un ordre de grandeur suffit. Si l'étude sert à comparer des solutions, le résultat dépend peu de cette valeur ; si elle sert à estimer une concentration absolue, l'incertitude est écrite dans le rapport.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=%C3%89tude%20de%20captage%20de%20polluants&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement<span>Points chauds, ventilation, échangeurs</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé<span>Blocs opératoires, chambres, salles propres</span></a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux<span>Inhalateurs, pompes, chaîne du froid</span></a></li>
+                <li><a href="/refroidissement-data-center/">Refroidissement de data centers<span>Allées chaudes, points chauds, secours</span></a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

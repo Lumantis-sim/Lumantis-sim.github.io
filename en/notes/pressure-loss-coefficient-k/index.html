@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressure loss coefficient K: define it first | Lumantis</title>
+<meta name="description" content="Why the K of one grille can almost triple depending on its definition: reference area, total or static pressure, pressure loss law, and what to state.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/">
+<meta property="og:title" content="Pressure loss coefficient K: define it first | Lumantis">
+<meta property="og:description" content="Why the K of one grille can almost triple depending on its definition: reference area, total or static pressure, pressure loss law, and what to state.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-note-k.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Pressure loss coefficient K: define it before you compare it",
+    "description": "Why the K of one grille can almost triple depending on its definition: reference area, total or static pressure, pressure loss law, and what to state.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/",
+    "url": "https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-note-k.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Technical notes",
+        "item": "https://lumantis-sim.github.io/en/notes/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Loss coefficient K",
+        "item": "https://lumantis-sim.github.io/en/notes/pressure-loss-coefficient-k/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/notes/coefficient-perte-de-charge-k/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/notes/coefficient-perte-de-charge-k/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/notes/">Technical notes</a> › <span aria-current="page">Loss coefficient K</span></nav>
+            <h1>Pressure loss coefficient K: define it before you compare it</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-16">16 December 2026</time>, read 3 min</p>
+            <p class="chapeau">Two data sheets quote a K coefficient for two grilles of the same size, and the values are nothing alike. Often it is not the grille that differs, but the definition.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-definition">The definition</a></li>
+                    <li><a href="#the-reference-area-trap">The reference area trap</a></li>
+                    <li><a href="#total-or-static-pressure">Total or static pressure</a></li>
+                    <li><a href="#is-k-constant">Is K constant?</a></li>
+                    <li><a href="#what-to-state">What to state</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="the-definition">The definition</h2>
+<p>The pressure loss coefficient relates the total pressure loss to the dynamic pressure in a chosen cross-section:</p>
+<p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sub>ref</sub><sup>2</sup>)</span> <span>with <var>v</var><sub>ref</sub> = <var>Q</var> / <var>A</var><sub>ref</sub></span></p>
+<p>Δ<var>p</var><sub>t</sub> is the total pressure loss between upstream and downstream, in pascals, <var>ρ</var> the air density (about 1.2 kg/m³ at 20 °C), <var>Q</var> the flow rate and <var>A</var><sub>ref</sub> the reference area. Everything depends on that last term.</p>
+
+<h2 id="the-reference-area-trap">The reference area trap</h2>
+<p>For the same terminal, the reference can be the duct connection, the face area of the grille, or its free area, which is smaller because of the blades. At a given flow rate, the reference velocity varies as the inverse of the area, so K varies as the square of the area:</p>
+<p class="formule"><var>K</var><sub>2</sub> = <var>K</var><sub>1</sub> × (<var>A</var><sub>2</sub> / <var>A</var><sub>1</sub>)<sup>2</sup></p>
+<p>Take a grille whose free area is 60% of its face area. A K of 3 based on the free area becomes 3 × (1 / 0.6)², about 8.3, based on the face area. Same grille, same pressure loss, and a factor of 2.8 between the two figures. A K value given without its reference area cannot be compared with anything.</p>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Simulation set-up: straight upstream duct, air terminal, large downstream volume, jet; K is computed from the pressure loss and the velocity in the reference area</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">Simulation set-up</text>
+<rect class="pointille" x="172" y="36" width="256" height="190"/>
+<text x="420" y="54" text-anchor="end">large downstream volume</text>
+<rect class="gaine" x="14" y="104" width="152" height="56"/>
+<path class="fl-neutre" d="M30 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M78 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M126 132 h26" marker-end="url(#sc-gri-neutre)"/>
+<text x="14" y="178">straight upstream duct</text>
+<polygon class="zone-froide" points="174,110 364,82 364,182 174,154"/>
+<path class="fl-froid" d="M178 132 H352" marker-end="url(#sc-gri-froid)"/>
+<rect x="165" y="100" width="9" height="64" fill="var(--encre)"/>
+<line x1="166" y1="112" x2="173" y2="116" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="126" x2="173" y2="130" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="140" x2="173" y2="144" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="154" x2="173" y2="158" stroke="var(--plaque)" stroke-width="1.2"/>
+<text class="fort" x="170" y="92" text-anchor="middle">terminal</text>
+<circle cx="62" cy="104" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="62" y="92" text-anchor="middle">p₁</text>
+<circle cx="398" cy="206" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="384" y="210" text-anchor="end">p₂</text>
+<path class="fl-froid" d="M176 196 H362" marker-start="url(#sc-gri-froid)" marker-end="url(#sc-gri-froid)" style="stroke-width:1.2"/>
+<text class="froid" x="268" y="214" text-anchor="middle">jet throw</text>
+<text class="fort" x="14" y="214" style="font-size:14px">K = Δp / (½ ρ v²)</text>
+<text x="14" y="232">Δp = p₁ − p₂</text>
+<text x="14" y="250">v: velocity in the reference area</text></svg>
+                </div>
+                <figcaption>The simulation set-up follows the standard test arrangement: straight upstream duct, terminal, large downstream volume.</figcaption>
+            </figure>
+
+<h2 id="total-or-static-pressure">Total or static pressure</h2>
+<p>Some documents give a static pressure loss, others a total pressure loss. Between a duct and a room, the difference is the dynamic pressure in the duct, which is far from negligible at usual velocities. When sizing a duct system, it is the total pressure loss that adds up with the other losses. So you need to know which of the two you are reading.</p>
+
+<h2 id="is-k-constant">Is K constant?</h2>
+<p>For a grille in turbulent flow, K changes little with flow rate: the pressure loss rises roughly as the square of the flow rate. At low velocity, or with very narrow slots, viscosity matters more and the exponent drops slightly. That is why several flow rates are simulated, or measured, and a law Δ<var>p</var> = <var>C</var> · <var>Q</var><sup><var>n</var></sup> is fitted rather than assuming <var>n</var> = 2.</p>
+
+<h2 id="what-to-state">What to state</h2>
+<ul>
+<li>the definition of K, and the reference area with its value in m²;</li>
+<li>whether it is a total or a static pressure loss;</li>
+<li>the flow rate range, and the law fitted over that range;</li>
+<li>the conditions: air temperature, upstream arrangement (straight duct length, plenum);</li>
+<li>for a simulation, the numerical uncertainty on the pressure loss.</li>
+</ul>
+<p>The EN 12238 standard covers laboratory testing of mixed-flow air terminal devices under isothermal conditions. A simulation follows the same set-up principle. When the definitions match, the two approaches become comparable.</p>
+
+<p>A <a href="/en/louvred-grille-example/">worked example on a louvred grille</a> shows a pressure loss curve and the K values obtained with this definition, for straight and angled blades.</p>
+
+<div class="encadre">
+<h3>Key points</h3>
+<p>A K coefficient only means something together with its reference area and the type of pressure used. For a product range, it is best to fix these definitions once and write them on every data sheet.</p>
+</div>
+
+            <h2 id="references" class="references-titre">References</h2>
+            <ol class="references">
+<li><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-12238/ventilation-for-buildings-air-terminal-devices-aerodynamic-testing-and-rati/fa042097/19171">EN 12238, Ventilation for buildings, air terminal devices: aerodynamic testing and rating for mixed flow application, CEN, 2001.</a></li>
+<li>I. E. Idelchik, Handbook of Hydraulic Resistance, the standard reference for pressure loss coefficients.</li>
+            </ol>
+        </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-definition">The definition</a></li>
+                    <li><a href="#the-reference-area-trap">The reference area trap</a></li>
+                    <li><a href="#total-or-static-pressure">Total or static pressure</a></li>
+                    <li><a href="#is-k-constant">Is K constant?</a></li>
+                    <li><a href="#what-to-state">What to state</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/temperature-mapping-probe-placement/"><span class="sens">Previous note</span>Warehouse temperature mapping: where to put the probes</a>
+        <a class="suivante" href="/en/notes/numerical-uncertainty-gci/"><span class="sens">Next note</span>Numerical uncertainty: the GCI method in practice</a>
+    </nav>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Need pressure loss and K values that are comparable across a whole product range?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/grille-diffuser-characterisation/">See the service: Grilles and air diffusers</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Question%20about%20the%20note%20%E2%80%9CLoss%20coefficient%20K%E2%80%9D&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+            <h3 class="services-titre">Other notes</h3>
+            <ul class="autres-services">
+                <li><a href="/en/notes/temperature-mapping-probe-placement/">Temperature mapping<span>What GDP and the WHO guidance require, what a probe grid can miss, and what a simulation adds.</span></a></li>
+                <li><a href="/en/notes/numerical-uncertainty-gci/">GCI method<span>Three meshes, five formulas and a worked example to find out how much of a result depends on the mesh.</span></a></li>
+                <li><a href="/en/notes/warehouse-thermal-stratification/">Winter stratification<span>The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+                <li><a href="/en/notes/cfd-quote-what-to-send/">Preparing a quote<span>What lets a study be quoted quickly and without surprises: the question, the geometry, the conditions, the measurements, the deliverable.</span></a></li>
+                <li><a href="/en/notes/openfoam-industrial-study/">Why OpenFOAM<span>Licence, reproducibility, file formats, limits: what using an open-source code changes for the client of a study.</span></a></li>
+                <li><a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report<span>The questions to ask a simulation report before using it to make a decision.</span></a></li>
+                <li><a href="/en/notes/cfd-glossary/">CFD glossary<span>The terms of a simulation report, explained in one or two sentences.</span></a></li>
+                <li><a href="/en/notes/y-plus-first-cell-height/">y+ and first cell height<span>What y+ measures, the two ways of handling the wall, and how to estimate the first cell before meshing.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

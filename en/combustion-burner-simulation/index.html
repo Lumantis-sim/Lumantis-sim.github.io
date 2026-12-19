@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustion simulation: burners and furnaces | Lumantis</title>
+<meta name="description" content="CFD simulation of combustion: flame shape and length, furnace temperatures, NOx and CO indicators, comparison of variants and of fuels including hydrogen.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/combustion-burner-simulation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/combustion-burner-simulation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-combustion-bruleurs/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/combustion-burner-simulation/">
+<meta property="og:title" content="Combustion simulation: burners and furnaces | Lumantis">
+<meta property="og:description" content="CFD simulation of combustion: flame shape and length, furnace temperatures, NOx and CO indicators, comparison of variants and of fuels including hydrogen.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-combustion-burner-simulation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Combustion simulation: burners, furnaces and emissions",
+    "serviceType": "Numerical simulation of combustion and furnaces",
+    "description": "CFD simulation of combustion: flame shape and length, furnace temperatures, NOx and CO indicators, comparison of variants and of fuels including hydrogen.",
+    "url": "https://lumantis-sim.github.io/en/combustion-burner-simulation/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Combustion",
+        "item": "https://lumantis-sim.github.io/en/combustion-burner-simulation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/simulation-combustion-bruleurs/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/simulation-combustion-bruleurs/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Combustion</span></nav>
+            <h1>Combustion simulation: burners, furnaces and emissions</h1>
+            <p class="chapeau">This is what I trained in: I am a graduate of ISAE-ENSMA with a master's degree in turbulent and two-phase combustion. I compute the flame inside your furnace, to find out whether it fits, what it heats and what it produces.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Combustion%20simulation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#validation">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">The questions the simulation answers</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<ul>
+<li>Does the flame fit inside the furnace, or does it reach the back wall and the sides?</li>
+<li>Where are the highest temperatures, the ones that govern NOx formation?</li>
+<li>What changes when a burner is replaced in an existing boiler whose geometry was not designed for it?</li>
+<li>What happens with a change of fuel: natural gas, biogas, hydrogen blends, liquid fuel?</li>
+<li>How is the heat distributed over the walls and the exchanger tubes?</li>
+<li>What is the effect of air staging, flue gas recirculation, or a change of swirl?</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 540 252" role="img" aria-labelledby="sc-com-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-com-titre">Burner and furnace cross-section: fuel in the centre, air around it, flame in the furnace, flue gas recirculating along the walls, flue gas outlet; the flame length is compared with the furnace length</title><defs><marker id="sc-com-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-com-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-com-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Burner and furnace, cross-section</text>
+<rect x="110" y="50" width="320" height="150" fill="var(--plaque)"/>
+<path class="trait" d="M110 116 V50 H430 V108 M430 152 V200 H110 V144" style="stroke-width:3"/>
+<rect class="gaine" x="20" y="125" width="90" height="10"/>
+<rect class="gaine" x="34" y="108" width="76" height="10"/>
+<rect class="gaine" x="34" y="142" width="76" height="10"/>
+<text class="fort" x="20" y="100">air</text>
+<text class="fort" x="20" y="176">fuel</text>
+<path class="guide" d="M30 162 L 40 136"/>
+<path d="M112 130 C 150 102, 250 106, 318 130 C 250 154, 150 158, 112 130 Z" fill="var(--chaud)" fill-opacity="0.32"/>
+<path d="M114 130 C 150 114, 210 116, 252 130 C 210 144, 150 146, 114 130 Z" fill="var(--chaud)" fill-opacity="0.55"/>
+<ellipse cx="284" cy="130" rx="22" ry="9" fill="none" stroke="var(--chaud)" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text class="chaud fort" x="284" y="98" text-anchor="middle">hottest zone: NOx</text>
+<path class="fl-neutre" d="M400 66 C 310 76, 170 80, 130 96" marker-end="url(#sc-com-neutre)"/>
+<path class="fl-neutre" d="M400 194 C 310 204, 170 200, 130 164" marker-end="url(#sc-com-neutre)"/>
+<text x="270" y="70" text-anchor="middle">flue gas recirculation</text>
+<path class="fl-chaud" d="M330 130 H462" marker-end="url(#sc-com-chaud)"/>
+<path class="fl-chaud" d="M420 118 H462" marker-end="url(#sc-com-chaud)"/>
+<path class="fl-chaud" d="M420 142 H462" marker-end="url(#sc-com-chaud)"/>
+<text class="chaud fort" x="470" y="110">flue gas</text>
+<path class="fl-chaud" d="M114 220 H316" marker-start="url(#sc-com-chaud)" marker-end="url(#sc-com-chaud)" style="stroke-width:1.2"/>
+<text class="chaud" x="215" y="214" text-anchor="middle">flame length</text>
+<path class="fl-neutre" d="M112 244 H428" marker-start="url(#sc-com-neutre)" marker-end="url(#sc-com-neutre)" style="stroke-width:1.2"/>
+<text x="270" y="238" text-anchor="middle">furnace length</text></svg>
+                </div>
+                <figcaption>The flame, the hottest zone and the recirculating flue gas. The flame length is compared with the length of the furnace.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">How I model combustion</h2></div>
+            <div class="texte">
+<p>The level of modelling is chosen with you, based on the question and the budget. To compare variants, simplified chemistry is often enough and costs far less than a detailed mechanism.</p>
+<ul>
+<li>Turbulent reacting flow, usually with a RANS model, and radiation when it matters for the result.</li>
+<li>Chemistry represented by a global scheme, a flamelet approach or a reduced mechanism, depending on what is being sought. I use Cantera to prepare and check the chemistry.</li>
+<li>Liquid fuel treated as a dispersed phase: atomisation represented by a droplet size distribution, evaporation, combustion.</li>
+<li>NOx is post-processed from the temperature and species fields. It is a useful indicator for ranking two variants, not a value to be declared.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">What you receive</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Flame shape and length</dt>
+                    <dd>Compared with the furnace dimensions, with the margins available.</dd>
+                </div>
+                <div>
+                    <dt>Temperature and species fields</dt>
+                    <dd>In the furnace and on the walls, with the hottest zones.</dd>
+                </div>
+                <div>
+                    <dt>Wall heat flux</dt>
+                    <dd>Distribution over walls and tubes, useful for sizing.</dd>
+                </div>
+                <div>
+                    <dt>Emission indicators</dt>
+                    <dd>Estimated NOx and CO, presented as a comparison between variants.</dd>
+                </div>
+                <div>
+                    <dt>Comparison of variants</dt>
+                    <dd>Geometries, fuels or settings, computed under the same conditions.</dd>
+                </div>
+                <div>
+                    <dt>Report and meeting</dt>
+                    <dd>A report in English or French, and a meeting to go through it.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Being honest about emissions</h2></div>
+            <div class="texte">
+<p>A NOx calculation does not have the accuracy of a measurement. Formation models are sensitive to temperature, and an error of a few tens of degrees turns into a large difference in computed NOx.</p>
+<p>What the simulation does well is rank variants: show that one geometry produces clearly less than another, and explain why. For a value to be declared, you need a measurement. I write that in the report rather than let anything else be assumed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>The geometry of the burner and the furnace, as CAD or dimensioned drawings.</li>
+<li>The fuel, its composition, and the air and fuel flow rates at the firing rate to be studied.</li>
+<li>Operating conditions: air preheat, pressure, excess air, any recirculation.</li>
+<li>Wall conditions: temperature, material, or exchange with the heated fluid.</li>
+<li>Your measurements if there are any: temperatures, flue gas analysis, observation of the flame.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Can you compute a hydrogen flame?</summary>
+                    <p>Yes, pure or blended. Hydrogen changes the flame speed, the length and the temperature level, so how an existing burner behaves is not obvious: that is exactly a case where simulation helps before the test.</p>
+                </details>
+                <details>
+                    <summary>How long does this kind of study take?</summary>
+                    <p>Longer than an airflow study: allow several weeks depending on the level of chemistry chosen. The quote states the model selected and what it allows you to conclude.</p>
+                </details>
+                <details>
+                    <summary>Can the simulation be compared with our tests?</summary>
+                    <p>Yes, and it is recommended. A flue gas analysis or a few thermocouples let the model be calibrated on a known operating point before exploring variants.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Combustion%20simulation&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grille and diffuser pressure loss by CFD | Lumantis</title>
+<meta name="description" content="CFD characterisation of grilles and air diffusers from your CAD files: pressure loss curve, loss coefficient K, jets. One protocol for the whole range.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/grille-diffuser-characterisation/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/grille-diffuser-characterisation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/caracterisation-grilles-bouches/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/grille-diffuser-characterisation/">
+<meta property="og:title" content="Grille and diffuser pressure loss by CFD | Lumantis">
+<meta property="og:description" content="CFD characterisation of grilles and air diffusers from your CAD files: pressure loss curve, loss coefficient K, jets. One protocol for the whole range.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-grille-diffuser-characterisation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Airflow characterisation of grilles and air diffusers",
+    "serviceType": "Airflow characterisation of grilles and air diffusers",
+    "description": "CFD characterisation of grilles and air diffusers from your CAD files: pressure loss curve, loss coefficient K, jets. One protocol for the whole range.",
+    "url": "https://lumantis-sim.github.io/en/grille-diffuser-characterisation/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Grilles and diffusers",
+        "item": "https://lumantis-sim.github.io/en/grille-diffuser-characterisation/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/#prestations">Services</a>
+            <a href="/en/#demonstration">Case study</a>
+            <a href="/en/#validation">Validation</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/en/#apropos">About</a>
+            <a href="/caracterisation-grilles-bouches/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/caracterisation-grilles-bouches/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/#prestations">Services</a>
+        <a href="/en/#demonstration">Case study</a>
+        <a href="/en/#validation">Validation case</a>
+        <a href="/en/#methode">Method</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="/en/#apropos">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Grilles and diffusers</span></nav>
+            <h1>Airflow characterisation of grilles and air diffusers</h1>
+            <p class="chapeau">You make grilles, air terminals or diffusers and want their airflow performance without putting every product on a test rig. I compute it in OpenFOAM from your CAD files.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Characterisation%20of%20grilles%20or%20diffusers&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/#validation">See the validation case</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">The simulation set-up</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>I simulate the air terminal on its own, in a set-up based on the principle of the standard test methods (EN 12238; ISO 5219, withdrawn in 2019, still quoted in manufacturers' catalogues): a straight duct section upstream so that the air arrives evenly, the terminal, then a large volume downstream where the jet develops freely. Your customers' ductwork is not modelled, since it changes from one installation to the next.</p>
+<p>Each flow rate is a steady simulation, with the air treated as incompressible at these velocities. I usually run four to six, spread over the operating range.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Simulation set-up: straight upstream duct, air terminal, large downstream volume, jet; K is computed from the pressure loss and the velocity in the reference area</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">Simulation set-up</text>
+<rect class="pointille" x="172" y="36" width="256" height="190"/>
+<text x="420" y="54" text-anchor="end">large downstream volume</text>
+<rect class="gaine" x="14" y="104" width="152" height="56"/>
+<path class="fl-neutre" d="M30 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M78 132 h30" marker-end="url(#sc-gri-neutre)"/>
+<path class="fl-neutre" d="M126 132 h26" marker-end="url(#sc-gri-neutre)"/>
+<text x="14" y="178">straight upstream duct</text>
+<polygon class="zone-froide" points="174,110 364,82 364,182 174,154"/>
+<path class="fl-froid" d="M178 132 H352" marker-end="url(#sc-gri-froid)"/>
+<rect x="165" y="100" width="9" height="64" fill="var(--encre)"/>
+<line x1="166" y1="112" x2="173" y2="116" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="126" x2="173" y2="130" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="140" x2="173" y2="144" stroke="var(--plaque)" stroke-width="1.2"/>
+<line x1="166" y1="154" x2="173" y2="158" stroke="var(--plaque)" stroke-width="1.2"/>
+<text class="fort" x="170" y="92" text-anchor="middle">terminal</text>
+<circle cx="62" cy="104" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="62" y="92" text-anchor="middle">p₁</text>
+<circle cx="398" cy="206" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+<text class="fort" x="384" y="210" text-anchor="end">p₂</text>
+<path class="fl-froid" d="M176 196 H362" marker-start="url(#sc-gri-froid)" marker-end="url(#sc-gri-froid)" style="stroke-width:1.2"/>
+<text class="froid" x="268" y="214" text-anchor="middle">jet throw</text>
+<text class="fort" x="14" y="214" style="font-size:14px">K = Δp / (½ ρ v²)</text>
+<text x="14" y="232">Δp = p₁ − p₂</text>
+<text x="14" y="250">v: velocity in the reference area</text></svg>
+                </div>
+                <figcaption>The set-up follows the principle of the standard tests. The reference area used for K is stated in the report.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Results</h2></div>
+            <div class="texte">
+<ul>
+<li>The pressure loss curve versus flow rate, and the law that fits it over the simulated range.</li>
+<li>The loss coefficient K, with the reference area used to calculate it, which we choose together: usually the face area for a grille, or the connection area for a diffuser. Without it, two K values cannot be compared.</li>
+<li>Velocities between the blades or in the slots, and how the flow is shared between them.</li>
+<li>The jet direction at the outlet and its throw, down to a terminal velocity we choose together.</li>
+<li>If you want, geometry changes tested with the same set-up.</li>
+</ul>
+<p>You receive a report in English or French, the result tables as spreadsheets, and the velocity maps.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">An example</h2></div>
+            <div class="texte">
+<p>To show what these results look like, I computed a fictitious louvred grille, with straight blades and then blades at 30°: velocity field, pressure loss curve, K coefficient, jet deflection and mesh uncertainty. The calculation is 2D and is only an illustration.</p>
+<p><a href="/en/louvred-grille-example/">See the worked example</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">For a whole product range</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>The first model is the pilot. On it I fix the set-up, the mesh resolution and the definitions, then check on three meshes that the results no longer depend on the mesh, with a quantified uncertainty.</p>
+<p>The following models go through exactly the same protocol. Your products remain comparable with each other, including the ones you add later. This is also why the price goes down from the second model.</p>
+<p>If one of your terminals has already been measured on a test rig, even at a single flow rate, comparing it with the simulation is the best way to validate the protocol.</p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/validation/maillages.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                    <picture><source media="(max-width: 699px)" srcset="/validation/maillages_v-480.webp 480w, /validation/maillages_v.webp 670w" sizes="100vw" width="670" height="1345"><img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Three meshes of increasing resolution, refined towards the walls" width="1583" height="505" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Three increasingly fine meshes on the <a href="/en/#validation">validation case</a>: the same method is used to quantify the uncertainty on the pilot model.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">What the simulation does not give</h2></div>
+            <div class="texte">
+<p>Noise level is not computed. A reliable estimate of the sound produced by a terminal needs a measurement, or computing resources out of proportion with the budget of this kind of study.</p>
+<p>The effects of a specific installation, such as an elbow just before the terminal or an undersized plenum, are not covered by the standard characterisation. They can be studied separately.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>The 3D model of each terminal, preferably as STEP, and a dimensioned drawing.</li>
+<li>The nominal flow rate and the range of flow rates to cover.</li>
+<li>The list of products and their size variants.</li>
+<li>Your test rig measurements, if any.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Do I need a test rig?</summary>
+                    <p>No, but a measurement on a single terminal greatly increases confidence in the results. Without one, the report relies on the numerical verification.</p>
+                </details>
+                <details>
+                    <summary>Which CAD formats do you accept?</summary>
+                    <p>STEP preferably. IGES and STL also work. I prepare the geometry with open-source tools, so there is no licence cost to pass on.</p>
+                </details>
+                <details>
+                    <summary>Do my files stay confidential?</summary>
+                    <p>Yes. They are used only for the study, and I sign a non-disclosure agreement if you wish.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Further reading</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/en/notes/pressure-loss-coefficient-k/"><span class="titre-note">Pressure loss coefficient K: define it before you compare it</span><span class="resume">Reference area, total or static pressure, pressure loss law: what must be stated for a K value to be usable.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Characterisation%20of%20grilles%20or%20diffusers&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

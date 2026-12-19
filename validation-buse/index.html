@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation : la buse de référence FDA sous OpenFOAM | Lumantis</title>
+<meta name="description" content="Un cas de référence public de la FDA refait avec OpenFOAM : écart de 3,7 % avec les mesures de trois laboratoires, incertitude de maillage de 0,11 %.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/validation-buse/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation-buse/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/nozzle-validation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/validation-buse/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/validation-buse/">
+<meta property="og:title" content="Validation : la buse de référence FDA sous OpenFOAM | Lumantis">
+<meta property="og:description" content="Un cas de référence public de la FDA refait avec OpenFOAM : écart de 3,7 % avec les mesures de trois laboratoires, incertitude de maillage de 0,11 %.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-validation-buse.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Validation sur un cas de référence : la buse de la FDA",
+    "description": "Un cas de référence public de la FDA refait avec OpenFOAM : écart de 3,7 % avec les mesures de trois laboratoires, incertitude de maillage de 0,11 %.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/validation-buse/",
+    "url": "https://lumantis-sim.github.io/validation-buse/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-validation-buse.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Dispositifs médicaux",
+        "item": "https://lumantis-sim.github.io/simulation-dispositifs-medicaux/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Validation : buse FDA",
+        "item": "https://lumantis-sim.github.io/validation-buse/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service page-dossier">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/nozzle-validation/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/nozzle-validation/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a> › <span aria-current="page">Validation : buse FDA</span></nav>
+            <h1>Validation sur un cas de référence : la buse de la FDA</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-16">16 décembre 2026</time></p>
+            <p class="chapeau">Un calcul ne vaut que ce que vaut sa vérification. J'ai refait avec OpenFOAM un cas de référence publié par l'autorité de santé américaine, mesuré par trois laboratoires indépendants en cinq essais, pour que vous puissiez juger la méthode sur des chiffres plutôt que sur une promesse.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#pourquoi-ce-cas">Pourquoi ce cas</a></li>
+                    <li><a href="#les-conditions-de-calcul">Les conditions de calcul</a></li>
+                    <li><a href="#le-resultat">Le résultat</a></li>
+                    <li><a href="#l-incertitude-du-maillage">L'incertitude du maillage</a></li>
+                    <li><a href="#ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</a></li>
+                    <li><a href="#reproduire-ce-calcul">Reproduire ce calcul</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="pourquoi-ce-cas">Pourquoi ce cas</h2>
+<p>Quand un industriel confie une étude à un prestataire, il doit pouvoir juger si le calcul mérite confiance. La difficulté est que chaque étude est différente, et que la comparer à la réalité suppose des mesures que le client n'a pas toujours.</p>
+<p>La FDA, l'autorité de santé américaine, a créé deux cas de référence pour répondre à ce besoin dans le domaine des dispositifs médicaux : une buse et une pompe centrifuge, mesurées par plusieurs laboratoires indépendants. La géométrie, les conditions et les mesures sont publiques, et ces cas servent de référence pour les études soumises dans le cadre de la norme ASME V&amp;V 40. Les refaire est le moyen le plus direct de montrer ce que vaut une chaîne de calcul.</p>
+<p>J'ai refait la buse, en configuration élargissement brusque, au nombre de Reynolds de 500 dans le col. Le calcul est fait avec OpenFOAM, en axisymétrique et en régime laminaire, ce qui correspond à ce nombre de Reynolds.</p>
+
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 480 182" role="img" aria-labelledby="sc-bus-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-bus-titre">Buse de référence FDA à l'échelle : conduite de 12 mm, cône convergent de 20 degrés, col de 4 mm de diamètre et 40 mm de long, élargissement brusque vers 12 mm où se forme un jet ; positions des profils mesurés</title><defs><marker id="sc-bus-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-bus-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-bus-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="14" y="22">Buse de référence FDA (à l'échelle)</text>
+<polygon class="zone-froide" points="14,86 74,86 165,102 325,102 325,86 465,86 465,134 325,134 325,118 165,118 74,134 14,134"/>
+<polygon points="325,102 460,97 460,123 325,118" fill="var(--froid)" fill-opacity="0.28"/>
+<line class="pointille" x1="10" y1="110" x2="470" y2="110"/>
+<path class="trait" d="M14 86 H74 L165 102 H325 V86 H465" style="stroke-width:2.4"/>
+<path class="trait" d="M14 134 H74 L165 118 H325 V134 H465" style="stroke-width:2.4"/>
+<path class="fl-neutre" d="M20 110 H60" marker-end="url(#sc-bus-neutre)"/>
+<path class="fl-froid" d="M330 110 H452" marker-end="url(#sc-bus-froid)"/>
+<path class="fl-neutre" d="M440 92 C 400 88, 350 89, 334 95" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<path class="fl-neutre" d="M440 128 C 400 132, 350 131, 334 125" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+<text class="fort" x="44" y="78" text-anchor="middle">Ø 12 mm</text>
+<text x="112" y="80" >cône de 20°</text>
+<text class="fort" x="240" y="164" text-anchor="middle">col : Ø 4 mm, 40 mm de long</text>
+<path class="guide" d="M325 84 L 325 62"/><text x="325" y="56" text-anchor="middle">élargissement brusque</text>
+<text class="froid fort" x="400" y="80" text-anchor="middle">jet</text>
+<line class="guide" x1="69" y1="140" x2="69" y2="148"/><line class="guide" x1="133" y1="140" x2="133" y2="148"/><line class="guide" x1="245" y1="140" x2="245" y2="148"/><line class="guide" x1="293" y1="140" x2="293" y2="148"/><line class="guide" x1="325" y1="140" x2="325" y2="148"/><line class="guide" x1="357" y1="140" x2="357" y2="148"/><line class="guide" x1="389" y1="140" x2="389" y2="148"/><line class="guide" x1="421" y1="140" x2="421" y2="148"/><line class="guide" x1="453" y1="140" x2="453" y2="148"/>
+<text x="470" y="164" text-anchor="end">profils mesurés (PIV)</text></svg>
+                </div>
+                <figcaption>La géométrie de la buse, à l'échelle. L'écoulement arrive par la gauche, passe le col, puis débouche brusquement dans la conduite large où il forme un jet.</figcaption>
+            </figure>
+
+<h2 id="les-conditions-de-calcul">Les conditions de calcul</h2>
+<ul>
+<li>Fluide : analogue de sang newtonien, masse volumique 1056 kg/m³, viscosité 3,5 mPa·s — les valeurs de référence de la FDA, avec lesquelles les mesures sont publiées. Les essais PIV eux-mêmes utilisaient un fluide plus dense, à indice de réfraction adapté, au même nombre de Reynolds.</li>
+<li>Débit : 5,206 mL/s, soit une vitesse moyenne de 0,414 m/s dans le col et un Reynolds de 500.</li>
+<li>Profil parabolique imposé en entrée, pression imposée en sortie, parois sans glissement.</li>
+<li>Trois maillages, de 6 295 à 31 473 mailles, dans un rapport de 1,5 d'un maillage au suivant.</li>
+<li>Convergence poussée jusqu'à des résidus inférieurs à 10⁻¹⁰ sur la pression et la vitesse.</li>
+</ul>
+
+<h2 id="le-resultat">Le résultat</h2>
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/axe_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+<img src="/validation-buse/axe_fr.webp" srcset="/validation-buse/axe_fr-480.webp 480w, /validation-buse/axe_fr-800.webp 800w, /validation-buse/axe_fr.webp 1135w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Vitesse calculée sur l'axe de la buse comparée aux mesures PIV des cinq essais (trois laboratoires)" width="1135" height="639" loading="lazy" decoding="async">
+</a>
+<figcaption>Le calcul suit les mesures sur toute la longueur. La bande bleue est l'étendue des cinq essais entre eux ; elle est du même ordre que l'écart entre le calcul et leur moyenne.</figcaption>
+</figure>
+<p>Sur l'axe, l'écart entre le calcul et la moyenne des essais est de 3,7 % en moyenne, et de 6,2 % au maximum. Les essais eux-mêmes s'écartent de leur propre moyenne de 4,9 % en moyenne. Autrement dit, le calcul s'écarte moins de la moyenne que les mesures entre elles ; il sort de leur étendue sur quatre des douze points, et de peu.</p>
+<div class="tableau"><table><caption>Vitesse sur l'axe. « Mesure » est la moyenne des cinq essais ; z = 0 est l'élargissement brusque. Les écarts sont calculés sur les valeurs en pleine précision, pas sur les valeurs arrondies affichées.</caption><thead><tr><th scope="col">z (mm)</th><th scope="col">Mesure (m/s)</th><th scope="col">Étendue des essais</th><th scope="col">Calcul (m/s)</th><th scope="col">Écart</th></tr></thead><tbody><tr><td>-88</td><td>0,087</td><td>0,083 – 0,093</td><td>0,092</td><td>5,8 %</td></tr><tr><td>-64</td><td>0,088</td><td>0,085 – 0,089</td><td>0,093</td><td>5,7 %</td></tr><tr><td>-48</td><td>0,200</td><td>0,189 – 0,236</td><td>0,188</td><td>5,6 %</td></tr><tr><td>-20</td><td>0,680</td><td>0,658 – 0,715</td><td>0,678</td><td>0,4 %</td></tr><tr><td>-8</td><td>0,733</td><td>0,702 – 0,768</td><td>0,728</td><td>0,7 %</td></tr><tr><td>0</td><td>0,728</td><td>0,709 – 0,753</td><td>0,750</td><td>3,0 %</td></tr><tr><td>+8</td><td>0,726</td><td>0,693 – 0,740</td><td>0,734</td><td>1,1 %</td></tr><tr><td>+16</td><td>0,701</td><td>0,671 – 0,721</td><td>0,714</td><td>1,9 %</td></tr><tr><td>+24</td><td>0,666</td><td>0,651 – 0,677</td><td>0,691</td><td>3,8 %</td></tr><tr><td>+32</td><td>0,638</td><td>0,628 – 0,654</td><td>0,666</td><td>4,4 %</td></tr><tr><td>+60</td><td>0,537</td><td>0,444 – 0,587</td><td>0,570</td><td>6,2 %</td></tr><tr><td>+80</td><td>0,479</td><td>0,417 – 0,558</td><td>0,505</td><td>5,5 %</td></tr></tbody></table></div>
+
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/profils_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+<img src="/validation-buse/profils_fr.webp" srcset="/validation-buse/profils_fr-480.webp 480w, /validation-buse/profils_fr-800.webp 800w, /validation-buse/profils_fr-1200.webp 1200w, /validation-buse/profils_fr.webp 1451w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Profils de vitesse calculés et mesurés à quatre positions le long de la buse" width="1451" height="661" loading="lazy" decoding="async">
+</a>
+<figcaption>Les profils radiaux, avant le col et dans le jet. L'écart quadratique entre calcul et mesure vaut 1,2 à 3,7 % de la vitesse maximale selon la position.</figcaption>
+</figure>
+<p>Les profils racontent la même chose. Juste après l'élargissement, là où le jet est encore bien formé, l'écart est de 1,2 % de la vitesse maximale. Plus loin, à 60 mm, il monte à 3,7 %, mais la dispersion entre essais y atteint 10,3 % : c'est la zone où la mesure elle-même devient difficile.</p>
+
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/champ_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+<img src="/validation-buse/champ_fr.webp" srcset="/validation-buse/champ_fr-480.webp 480w, /validation-buse/champ_fr-800.webp 800w, /validation-buse/champ_fr-1200.webp 1200w, /validation-buse/champ_fr.webp 1421w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Champ de vitesse calculé dans la buse, du convergent au jet" width="1421" height="517" loading="lazy" decoding="async">
+</a>
+<figcaption>Le champ de vitesse calculé. Le jet sort du col et s'élargit lentement, entouré d'une zone de recirculation le long de la paroi.</figcaption>
+</figure>
+
+<h2 id="l-incertitude-du-maillage">L'incertitude du maillage</h2>
+<figure class="figure-service">
+<a class="planche-cadre" href="/validation-buse/maillage_fr.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+<img src="/validation-buse/maillage_fr.webp" srcset="/validation-buse/maillage_fr-480.webp 480w, /validation-buse/maillage_fr-800.webp 800w, /validation-buse/maillage_fr.webp 941w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Vitesse maximale sur l'axe pour trois maillages de finesse croissante" width="941" height="632" loading="lazy" decoding="async">
+</a>
+<figcaption>La vitesse maximale sur l'axe pour les trois maillages. L'écart entre le maillage fin et la valeur extrapolée donne l'incertitude numérique.</figcaption>
+</figure>
+<p>Les trois maillages donnent 0,7475, 0,7490 et 0,7497 m/s pour la vitesse maximale sur l'axe. La convergence observée est d'ordre 1,77, proche de l'ordre théorique du schéma, et l'incertitude de maillage calculée par la méthode GCI vaut 0,11 %.</p>
+<p>Cette valeur est faible parce que le cas est simple et le maillage structuré. Sur une géométrie industrielle réelle, elle est plus grande, et c'est précisément pour cela qu'elle est chiffrée dans chaque rapport. La méthode est détaillée dans la note <a href="/notes/incertitude-numerique-gci/">Incertitude numérique : la méthode GCI</a>.</p>
+
+<h2 id="ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</h2>
+<p>La perte de charge calculée sur l'intervalle des mesures, de −90 à +32 mm, vaut 310 Pa, contre une moyenne de 349 Pa pour les quatre essais qui donnent la pression. L'écart paraît grand, mais ces essais donnent eux-mêmes entre 230 et 413 Pa pour la même expérience : la mesure de pression est ici beaucoup moins reproductible que celle de la vitesse, et elle ne permet pas de trancher.</p>
+<p>Ce cas est laminaire et axisymétrique. Il valide la résolution de l'écoulement, le maillage et la chaîne de post-traitement, pas les modèles de turbulence, qui se valident sur d'autres cas comme <a href="/#validation">la cavité en convection naturelle</a> présentée sur la page d'accueil.</p>
+
+<h2 id="reproduire-ce-calcul">Reproduire ce calcul</h2>
+<p>La géométrie et les mesures viennent du dépôt public de la FDA, <a href="https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks" target="_blank" rel="noopener">CFD and Blood Damage Benchmarks</a>. Les publications de référence sont Hariharan et coll. (2011) pour les mesures PIV et Stewart et coll. (2012) pour l'étude inter-laboratoires des simulations. Les fichiers de calcul peuvent vous être remis si vous souhaitez refaire le cas.</p>
+
+        </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#pourquoi-ce-cas">Pourquoi ce cas</a></li>
+                    <li><a href="#les-conditions-de-calcul">Les conditions de calcul</a></li>
+                    <li><a href="#le-resultat">Le résultat</a></li>
+                    <li><a href="#l-incertitude-du-maillage">L'incertitude du maillage</a></li>
+                    <li><a href="#ce-que-le-cas-ne-montre-pas">Ce que le cas ne montre pas</a></li>
+                    <li><a href="#reproduire-ce-calcul">Reproduire ce calcul</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous développez un dispositif médical ou concevez un local de santé ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/simulation-dispositifs-medicaux/">Voir la prestation : Dispositifs médicaux</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20d%27un%20dispositif%20m%C3%A9dical&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

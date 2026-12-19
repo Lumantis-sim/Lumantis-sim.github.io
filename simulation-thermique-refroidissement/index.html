@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation thermique et refroidissement par CFD | Lumantis</title>
+<meta name="description" content="Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/thermal-cooling-simulation/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/simulation-thermique-refroidissement/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/simulation-thermique-refroidissement/">
+<meta property="og:title" content="Simulation thermique et refroidissement par CFD | Lumantis">
+<meta property="og:description" content="Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-simulation-thermique-refroidissement.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Simulation thermique et refroidissement",
+    "serviceType": "Simulation thermique et refroidissement",
+    "description": "Simulation CFD de l'échauffement et du refroidissement d'équipements : convection naturelle ou forcée, conduction dans les pièces, solutions comparées.",
+    "url": "https://lumantis-sim.github.io/simulation-thermique-refroidissement/",
+    "inLanguage": "fr",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Thermique et refroidissement",
+        "item": "https://lumantis-sim.github.io/simulation-thermique-refroidissement/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/#prestations">Prestations</a>
+            <a href="/#demonstration">Étude de cas</a>
+            <a href="/#validation">Validation</a>
+            <a href="/notes/">Notes</a>
+            <a href="/#apropos">À propos</a>
+            <a href="/en/thermal-cooling-simulation/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/thermal-cooling-simulation/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/#prestations">Prestations</a>
+        <a href="/#demonstration">Étude de cas</a>
+        <a href="/#validation">Cas de validation</a>
+        <a href="/#methode">Méthode</a>
+        <a href="/notes/">Notes techniques</a>
+        <a href="/#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Thermique et refroidissement</span></nav>
+            <h1>Simulation thermique et refroidissement</h1>
+            <p class="chapeau">Un équipement chauffe trop, ou vous hésitez entre deux façons de le refroidir. Je calcule les températures et l'écoulement de l'air ou du liquide pour comparer les solutions avant de fabriquer un prototype.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Décrire votre besoin</a>
+                <a class="bouton bouton-clair" href="/#validation">Voir le cas de validation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">Les cas que je traite</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Des armoires et des locaux techniques ventilés, des pièces refroidies par un flux d'air ou d'eau, des échangeurs, des écoulements où c'est la chaleur qui met le fluide en mouvement. Quand la chaleur traverse des pièces solides et que cela pèse sur le résultat, je calcule le fluide et le solide ensemble : c'est le transfert couplé, que fait le solveur chtMultiRegionFoam d'OpenFOAM.</p>
+<p>Les questions qui reviennent le plus :</p>
+<ul>
+<li>la pièce reste-t-elle sous sa température limite, et avec quelle marge ?</li>
+<li>où sont les points chauds, et pourquoi à cet endroit ?</li>
+<li>que gagne-t-on en augmentant le débit, en ajoutant des ailettes ou en déplaçant une entrée d'air ?</li>
+<li>quel débit faut-il, et quelle perte de charge cela crée-t-il ?</li>
+</ul>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 262" role="img" aria-labelledby="sc-the-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-the-titre">Armoire ventilée : l'air entre en bas, passe le long des composants et sort par le ventilateur ; la chaleur traverse aussi la plaque</title><defs><marker id="sc-the-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-the-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-the-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="70" y="22">Armoire ventilée, vue en coupe</text>
+<rect x="70" y="36" width="300" height="200" fill="var(--plaque)"/>
+<path class="trait" d="M70 190 V36 H370 V52 M370 84 V236 H70 V220"/>
+<text class="froid fort" x="8" y="168">entrée</text><text class="froid fort" x="8" y="184">d'air</text>
+<path class="fl-froid" d="M14 198 H62" marker-end="url(#sc-the-froid)"/>
+<path class="fl-froid" d="M14 212 H62" marker-end="url(#sc-the-froid)"/>
+<rect class="solide" x="196" y="60" width="12" height="150"/>
+<rect x="208" y="76" width="46" height="34" fill="var(--chaud)" fill-opacity="0.85"/>
+<rect x="208" y="146" width="46" height="34" fill="var(--chaud)" fill-opacity="0.45"/>
+<circle cx="236" cy="86" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+<path class="guide" d="M242 84 L 266 76"/>
+<text class="chaud fort" x="270" y="78">point chaud</text>
+<text x="262" y="168">composants</text>
+<text x="202" y="228" text-anchor="middle">plaque (conduction)</text>
+<path class="fl-froid" d="M88 205 C 200 216, 320 214, 344 170"/>
+<path class="fl-chaud" d="M344 170 C 354 140, 354 104, 358 86" marker-end="url(#sc-the-chaud)"/>
+<circle cx="370" cy="68" r="13" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+<path d="M370 68 L370 57 M370 68 L380 74 M370 68 L360 74" stroke="var(--encre)" stroke-width="2.2" stroke-linecap="round"/>
+<path class="fl-chaud" d="M386 62 H428" marker-end="url(#sc-the-chaud)"/>
+<path class="fl-chaud" d="M386 74 H428" marker-end="url(#sc-the-chaud)"/>
+<text class="chaud fort" x="432" y="46" text-anchor="end">sortie</text>
+<text class="fort" x="70" y="256">fluide et solide calculés ensemble</text></svg>
+                </div>
+                <figcaption>Exemple : l'air entre en bas, longe les composants et sort par le ventilateur. Une partie de la chaleur passe par la plaque.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">Quand deux solutions sont proches</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Si le calcul donne 3 °C d'écart entre deux solutions, il faut encore savoir si cet écart dépasse l'erreur du calcul. Je chiffre donc l'incertitude numérique sur les grandeurs qui servent à décider, en refaisant le calcul sur plusieurs maillages, et je compare aux mesures quand il y en a.</p>
+<p>Sur le cas de validation publié ici, une cavité d'air chauffée d'un côté et refroidie de l'autre, l'incertitude numérique sur le transfert de chaleur est de 0,3 % et l'écart avec la mesure de 14 %. Le maillage n'explique donc pas l'écart, qui vient le plus vraisemblablement du modèle de turbulence, et c'est écrit dans le rapport.</p>
+            </div>
+            <figure class="figure-service">
+                <a class="planche-cadre" href="/validation/champ.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                    <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Champ de température et lignes de courant dans une cavité en convection naturelle turbulente" width="1555" height="660" loading="lazy" decoding="async"></picture>
+                </a>
+                <figcaption>Température et lignes de courant dans la cavité, comparées aux mesures d'Ampofo et Karayiannis (2003). <a href="/#validation">Voir le cas complet</a>.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">Ce que vous recevez</h2></div>
+            <dl class="fiche large">
+                <div>
+                    <dt>Un tableau de comparaison</dt>
+                    <dd>Pour chaque solution : températures maximales, débits et pertes de charge, avec leur incertitude.</dd>
+                </div>
+                <div>
+                    <dt>Les champs de température et de vitesse</dt>
+                    <dd>Coupes, points chauds, lignes de courant.</dd>
+                </div>
+                <div>
+                    <dt>Les contrôles du calcul</dt>
+                    <dd>Convergence, bilans de masse et d'énergie, effet du maillage.</dd>
+                </div>
+                <div>
+                    <dt>Un rapport et une réunion</dt>
+                    <dd>Rapport en français ou en anglais, puis une réunion pour en discuter.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Les données dont j'ai besoin</h2></div>
+            <div class="texte">
+<ul>
+<li>La CAO de l'équipement, ou de la partie à étudier.</li>
+<li>Les puissances dissipées et l'endroit où elles le sont.</li>
+<li>Les conditions de fonctionnement : débits, températures d'entrée, ambiance.</li>
+<li>Les matériaux, si les pièces solides sont modélisées.</li>
+<li>La température à ne pas dépasser, ou le critère qui servira à choisir.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">Questions fréquentes</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Le régime transitoire peut-il être calculé ?</summary>
+                    <p>Oui : démarrage, montée en température, arrêt d'une ventilation. C'est plus long à calculer qu'un régime établi, et le devis en tient compte.</p>
+                </details>
+                <details>
+                    <summary>Nos mesures peuvent-elles servir ?</summary>
+                    <p>Oui, c'est même conseillé. On cale d'abord le modèle sur la situation actuelle, puis on compare les variantes. Quelques thermocouples bien placés suffisent souvent.</p>
+                </details>
+                <details>
+                    <summary>Pourquoi OpenFOAM ?</summary>
+                    <p>C'est un code libre et reconnu. Il n'y a pas de licence à refacturer, et les fichiers de calcul peuvent être archivés et relancés plus tard.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Parlons de votre projet</h2>
+                <p>Écrivez-moi quelques lignes sur le contexte, ce que vous cherchez à savoir et votre échéance. Je reviens vers vous avec mes questions, puis un devis. Si le sujet ne relève pas de ce que je sais faire, je vous le dis tout de suite.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Simulation%20thermique%20ou%20de%20refroidissement&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">07 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Autres prestations</h3>
+            <ul class="autres-services">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts et de locaux<span>Températures et flux d'air, été comme hiver</span></a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches de soufflage<span>Perte de charge, coefficient K, jets</span></a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD<span>Renfort de calcul pour bureaux d'études</span></a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture et vérification<span>Avis indépendant sur un calcul existant</span></a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé<span>Blocs opératoires, chambres, salles propres</span></a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux<span>Inhalateurs, pompes, chaîne du froid</span></a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants<span>Sorbonnes, hottes, bras aspirants</span></a></li>
+                <li><a href="/refroidissement-data-center/">Refroidissement de data centers<span>Allées chaudes, points chauds, secours</span></a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

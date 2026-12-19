@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFD studies: airflow, heat transfer and combustion | Lumantis</title>
+<meta name="description" content="Independent CFD engineer near Paris: airflow, heat transfer and combustion studies, from meshing to report, with quantified numerical uncertainty.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Raoutsi Gueddoura">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/">
+<meta property="og:title" content="CFD studies: airflow, heat transfer and combustion | Lumantis">
+<meta property="og:description" content="Independent CFD engineer near Paris: airflow, heat transfer and combustion studies, from meshing to report, with quantified numerical uncertainty.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/partage-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/hero/coupe_ete.webp" as="image" imagesrcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" imagesizes="(min-width: 1024px) 56vw, 94vw">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<noscript><style>.sujet-fiche[hidden], .panneau[hidden] { display: block !important; }</style></noscript>
+</head>
+<body class="accueil-page">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="#" class="marque" aria-label="Lumantis, back to top">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#prestations" data-section>Services</a>
+            <a href="#demonstration" data-section>Case study</a>
+            <a href="#validation" data-section>Validation</a>
+            <a href="#methode" data-section>Method</a>
+            <a href="#apropos" data-section>About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="#prestations">Services</a>
+        <a href="#demonstration">Case study</a>
+        <a href="#validation">Validation case</a>
+        <a href="#methode">Method</a>
+        <a href="#apropos">About</a>
+        <a href="#travaux">Research</a>
+        <a href="/en/notes/">Technical notes</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="accueil" aria-labelledby="titre-accueil">
+        <div class="conteneur">
+            <div class="accueil-grille">
+            <div class="accueil-texte">
+            <h1 id="titre-accueil">CFD simulation, as extra capacity for your engineering team</h1>
+            <p class="chapeau">I am an independent engineer, trained at ISAE-ENSMA. I run your fluid flow, heat transfer and HVAC airflow simulations, from meshing to the final report, for engineering firms and manufacturers who need to absorb a workload peak, add simulation skills to their team, or have a calculation checked.</p>
+            <div class="actions">
+                <a class="bouton" href="#contact">Describe your project</a>
+                <a class="bouton bouton-clair" href="#demonstration">See the case study</a>
+            </div>
+            <ul class="preuves">
+                <li>Numerical uncertainty quantified in every report</li>
+                <li>Reports in English or French</li>
+                <li>Open-source software: no licence costs passed on</li>
+            </ul>
+            <p class="precision">Based in Montesson, near Paris. I work across the Paris region and remotely, and I reply quickly to every request.</p>
+
+            </div>
+
+            <figure class="sonde" id="sonde">
+                <div class="sonde-tete">
+                    <p class="sonde-titre">An example: vertical section through a storage room<span>Taken from the case study below (fictitious case): 12 m long, 4.5 m high, set point 22 ± 3 °C</span></p>
+                    <div class="saisons" role="group" aria-label="Season shown">
+                        <button type="button" data-saison="ete" aria-pressed="true">Summer</button>
+                        <button type="button" data-saison="hiver" aria-pressed="false">Winter</button>
+                    </div>
+                </div>
+                <div class="champ-zone">
+                    <div class="champ" id="champ" tabindex="0" role="img"
+                         aria-label="Vertical section of the room in summer: the cold air jet supplied at high level drops towards the floor, warm air stays under the roof."
+                         aria-describedby="sonde-aide">
+                        <img data-saison="ete" src="/hero/coupe_ete.webp" srcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+                        <img data-saison="hiver" src="/hero/coupe_hiver.webp" srcset="/hero/coupe_hiver-800.webp 800w, /hero/coupe_hiver-1200.webp 1200w, /hero/coupe_hiver.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
+                        <span class="bouche bouche-souf" aria-hidden="true"></span>
+                        <span class="bouche bouche-rep" aria-hidden="true"></span>
+                        <span class="repere repere-souf" aria-hidden="true">supply</span>
+                        <span class="repere repere-rep" aria-hidden="true">return</span>
+                        <span class="viseur" id="viseur" aria-hidden="true"></span>
+                    </div>
+                    <div class="lecture" id="lecture" aria-hidden="true">
+                        <span class="lecture-t" id="lectureT">18 °C</span>
+                        <span class="lecture-pos" id="lecturePos">3.0 m from the supply, 3.1 m above the floor</span>
+                        <span class="lecture-etat etat-froid" id="lectureEtat">too cold</span>
+                    </div>
+                </div>
+                <figcaption class="sonde-pied">
+                    <div class="echelle" aria-hidden="true">
+                        <div class="echelle-barre"></div>
+                        <div class="echelle-plage"></div>
+                        <div class="echelle-graduations">
+                            <span style="left:0">15</span>
+                            <span style="left:28.57%">19</span>
+                            <span style="left:50%">22</span>
+                            <span style="left:71.43%">25</span>
+                            <span style="left:100%">29 °C</span>
+                        </div>
+                        <p class="echelle-legende">Outlined: set-point range, 19 to 25 °C</p>
+                    </div>
+                    <p class="sonde-aide" id="sonde-aide">Every point in the room has a temperature. Hover over the section, or tap it, to read it like a probe. With the keyboard, move the probe with the arrow keys.</p>
+                    <p class="invisible" aria-live="polite" id="sondeAnnonce"></p>
+                </figcaption>
+            </figure>
+        </div>
+        </div>
+    </section>
+
+    <section class="section fond-ivoire" id="prestations" aria-labelledby="titre-prestations">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-prestations">What I take on</h2>
+                <p>Start from your situation. Each topic opens on the question the simulation answers, what you receive and the closest published case.</p>
+            </div>
+            <div class="explorateur">
+                <h3 class="situation">You make a product</h3>
+                <h4 class="sujet"><button type="button" id="sujet-grilles" aria-expanded="true" aria-controls="fiche-grilles">Grilles and air diffusers</button></h4>
+                <div class="sujet-fiche" id="fiche-grilles" role="group" aria-labelledby="sujet-grilles">
+                    <p class="sujet-question">What pressure loss and what jet, without testing every reference?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 258" role="img" aria-labelledby="sc-gri-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gri-titre">Simulation set-up: straight upstream duct, air terminal, large downstream volume, jet; K is computed from the pressure loss and the velocity in the reference area</title><defs><marker id="sc-gri-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gri-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gri-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="14" y="22">Simulation set-up</text>
+                                <rect class="pointille" x="172" y="36" width="256" height="190"/>
+                                <text x="420" y="54" text-anchor="end">large downstream volume</text>
+                                <rect class="gaine" x="14" y="104" width="152" height="56"/>
+                                <path class="fl-neutre" d="M30 132 h30" marker-end="url(#sc-gri-neutre)"/>
+                                <path class="fl-neutre" d="M78 132 h30" marker-end="url(#sc-gri-neutre)"/>
+                                <path class="fl-neutre" d="M126 132 h26" marker-end="url(#sc-gri-neutre)"/>
+                                <text x="14" y="178">straight upstream duct</text>
+                                <polygon class="zone-froide" points="174,110 364,82 364,182 174,154"/>
+                                <path class="fl-froid" d="M178 132 H352" marker-end="url(#sc-gri-froid)"/>
+                                <rect x="165" y="100" width="9" height="64" fill="var(--encre)"/>
+                                <line x1="166" y1="112" x2="173" y2="116" stroke="var(--plaque)" stroke-width="1.2"/>
+                                <line x1="166" y1="126" x2="173" y2="130" stroke="var(--plaque)" stroke-width="1.2"/>
+                                <line x1="166" y1="140" x2="173" y2="144" stroke="var(--plaque)" stroke-width="1.2"/>
+                                <line x1="166" y1="154" x2="173" y2="158" stroke="var(--plaque)" stroke-width="1.2"/>
+                                <text class="fort" x="170" y="92" text-anchor="middle">terminal</text>
+                                <circle cx="62" cy="104" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <text class="fort" x="62" y="92" text-anchor="middle">p₁</text>
+                                <circle cx="398" cy="206" r="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <text class="fort" x="384" y="210" text-anchor="end">p₂</text>
+                                <path class="fl-froid" d="M176 196 H362" marker-start="url(#sc-gri-froid)" marker-end="url(#sc-gri-froid)" style="stroke-width:1.2"/>
+                                <text class="froid" x="268" y="214" text-anchor="middle">jet throw</text>
+                                <text class="fort" x="14" y="214" style="font-size:14px">K = Δp / (½ ρ v²)</text>
+                                <text x="14" y="232">Δp = p₁ − p₂</text>
+                                <text x="14" y="250">v: velocity in the reference area</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The pressure loss curve and its law, the K coefficient with its reference area, the direction and throw of the jet.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="/en/louvred-grille-example/">Worked example: louvred grille</a>. Made-up grille, in 2D: K is 1.61 with straight blades and 2.84 with blades at 30°.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/grille-diffuser-characterisation/">See the service<span class="invisible">: Grilles and air diffusers</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-thermique" aria-expanded="false" aria-controls="fiche-thermique">Thermal and cooling</button></h4>
+                <div class="sujet-fiche" id="fiche-thermique" role="group" aria-labelledby="sujet-thermique" hidden>
+                    <p class="sujet-question">Where are the hot spots, and which solution brings them down?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 262" role="img" aria-labelledby="sc-the-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-the-titre">Ventilated cabinet: air enters at the bottom, flows past the components and leaves through the fan; heat also flows through the plate</title><defs><marker id="sc-the-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-the-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-the-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="70" y="22">Ventilated cabinet, cross-section</text>
+                                <rect x="70" y="36" width="300" height="200" fill="var(--plaque)"/>
+                                <path class="trait" d="M70 190 V36 H370 V52 M370 84 V236 H70 V220"/>
+                                <text class="froid fort" x="8" y="168">air</text><text class="froid fort" x="8" y="184">inlet</text>
+                                <path class="fl-froid" d="M14 198 H62" marker-end="url(#sc-the-froid)"/>
+                                <path class="fl-froid" d="M14 212 H62" marker-end="url(#sc-the-froid)"/>
+                                <rect class="solide" x="196" y="60" width="12" height="150"/>
+                                <rect x="208" y="76" width="46" height="34" fill="var(--chaud)" fill-opacity="0.85"/>
+                                <rect x="208" y="146" width="46" height="34" fill="var(--chaud)" fill-opacity="0.45"/>
+                                <circle cx="236" cy="86" r="6" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+                                <path class="guide" d="M242 84 L 266 76"/>
+                                <text class="chaud fort" x="270" y="78">hot spot</text>
+                                <text x="262" y="168">components</text>
+                                <text x="202" y="228" text-anchor="middle">plate (conduction)</text>
+                                <path class="fl-froid" d="M88 205 C 200 216, 320 214, 344 170"/>
+                                <path class="fl-chaud" d="M344 170 C 354 140, 354 104, 358 86" marker-end="url(#sc-the-chaud)"/>
+                                <circle cx="370" cy="68" r="13" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+                                <path d="M370 68 L370 57 M370 68 L380 74 M370 68 L360 74" stroke="var(--encre)" stroke-width="2.2" stroke-linecap="round"/>
+                                <path class="fl-chaud" d="M386 62 H428" marker-end="url(#sc-the-chaud)"/>
+                                <path class="fl-chaud" d="M386 74 H428" marker-end="url(#sc-the-chaud)"/>
+                                <text class="chaud fort" x="432" y="46" text-anchor="end">outlet</text>
+                                <text class="fort" x="70" y="256">fluid and solid solved together</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>A table comparing the solutions, uncertainty included, the temperature and velocity fields, and the checks on the calculation.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#validation">Natural convection in a cavity</a>. Heat transfer computed on three meshes, then compared with measurements.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/thermal-cooling-simulation/">See the service<span class="invisible">: Thermal and cooling</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-captage" aria-expanded="false" aria-controls="fiche-captage">Pollutant capture</button></h4>
+                <div class="sujet-fiche" id="fiche-captage" role="group" aria-labelledby="sujet-captage" hidden>
+                    <p class="sujet-question">Does the capture hold at the real workstation, draughts included?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 400 256" role="img" aria-labelledby="sc-cap-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-cap-titre">Fume hood cross-section: air is drawn in through the opening and exhausted at the top, the pollutant rises from the source to the exhaust; a vortex can carry part of it back towards the operator's breathing zone</title><defs><marker id="sc-cap-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-cap-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-cap-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="20" y="22">Laboratory fume hood, cross-section</text>
+                                <rect x="220" y="40" width="140" height="160" fill="var(--plaque)"/>
+                                <path class="trait" d="M220 118 V40 H270 M310 40 H360 V200"/>
+                                <rect class="gaine" x="270" y="12" width="40" height="28"/>
+                                <path class="fl-chaud" d="M290 34 V6" marker-end="url(#sc-cap-chaud)"/>
+                                <text class="chaud fort" x="318" y="26">exhaust</text>
+                                <line x1="220" y1="40" x2="220" y2="118" stroke="var(--encre)" stroke-width="3.4"/>
+                                <text x="228" y="58">sash</text>
+                                <rect x="220" y="200" width="140" height="46" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <line x1="220" y1="200" x2="360" y2="200" stroke="var(--encre)" stroke-width="2"/>
+                                <path class="fl-neutre" d="M176 140 H232" marker-end="url(#sc-cap-neutre)"/>
+                                <path class="fl-neutre" d="M176 164 H232" marker-end="url(#sc-cap-neutre)"/>
+                                <path class="fl-neutre" d="M176 188 H232" marker-end="url(#sc-cap-neutre)"/>
+                                <text x="170" y="222" text-anchor="middle">air drawn in</text>
+                                <rect x="320" y="178" width="16" height="22" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <path class="zone-chaude" d="M316 176 C 300 140, 304 96, 286 50 L 300 46 C 318 96, 336 140, 340 176 Z"/>
+                                <path class="fl-chaud" d="M328 174 C 326 136, 306 92, 292 50" marker-end="url(#sc-cap-chaud)"/>
+                                <text class="fort" x="316" y="194" text-anchor="end">source</text>
+                                <path class="fl-chaud" d="M226 124 C 196 116, 156 108, 124 104" marker-end="url(#sc-cap-chaud)"/>
+                                <text class="chaud fort" x="126" y="90">possible leak</text>
+                                <circle class="pointille" cx="96" cy="104" r="25"/>
+                                <circle cx="92" cy="104" r="12" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <rect x="72" y="120" width="40" height="126" rx="10" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <path class="guide" d="M82 60 L 90 78"/><text x="20" y="54">breathing zone</text>
+                                <line x1="20" y1="246" x2="380" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The concentration at the operator's face, the pollutant paths and leaks, and the effect of several flow rates.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#validation">Natural convection in a cavity</a>. An airflow compared with measured velocity profiles.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/pollutant-capture-fume-hoods/">See the service<span class="invisible">: Pollutant capture</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-dispositifs" aria-expanded="false" aria-controls="fiche-dispositifs">Medical devices</button></h4>
+                <div class="sujet-fiche" id="fiche-dispositifs" role="group" aria-labelledby="sujet-dispositifs" hidden>
+                    <p class="sujet-question">How does the fluid cross the device, and where do the particles go?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 480 182" role="img" aria-labelledby="sc-bus-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-bus-titre">FDA benchmark nozzle to scale: 12 mm pipe, 20 degree converging cone, 4 mm diameter and 40 mm long throat, sudden expansion back to 12 mm where a jet forms; positions of the measured profiles</title><defs><marker id="sc-bus-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-bus-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-bus-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="14" y="22">FDA benchmark nozzle (to scale)</text>
+                                <polygon class="zone-froide" points="14,86 74,86 165,102 325,102 325,86 465,86 465,134 325,134 325,118 165,118 74,134 14,134"/>
+                                <polygon points="325,102 460,97 460,123 325,118" fill="var(--froid)" fill-opacity="0.28"/>
+                                <line class="pointille" x1="10" y1="110" x2="470" y2="110"/>
+                                <path class="trait" d="M14 86 H74 L165 102 H325 V86 H465" style="stroke-width:2.4"/>
+                                <path class="trait" d="M14 134 H74 L165 118 H325 V134 H465" style="stroke-width:2.4"/>
+                                <path class="fl-neutre" d="M20 110 H60" marker-end="url(#sc-bus-neutre)"/>
+                                <path class="fl-froid" d="M330 110 H452" marker-end="url(#sc-bus-froid)"/>
+                                <path class="fl-neutre" d="M440 92 C 400 88, 350 89, 334 95" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+                                <path class="fl-neutre" d="M440 128 C 400 132, 350 131, 334 125" marker-end="url(#sc-bus-neutre)" style="stroke-width:1.2"/>
+                                <text class="fort" x="44" y="78" text-anchor="middle">Ø 12 mm</text>
+                                <text x="112" y="80" >20° cone</text>
+                                <text class="fort" x="240" y="164" text-anchor="middle">throat: Ø 4 mm, 40 mm long</text>
+                                <path class="guide" d="M325 84 L 325 62"/><text x="325" y="56" text-anchor="middle">sudden expansion</text>
+                                <text class="froid fort" x="400" y="80" text-anchor="middle">jet</text>
+                                <line class="guide" x1="69" y1="140" x2="69" y2="148"/><line class="guide" x1="133" y1="140" x2="133" y2="148"/><line class="guide" x1="245" y1="140" x2="245" y2="148"/><line class="guide" x1="293" y1="140" x2="293" y2="148"/><line class="guide" x1="325" y1="140" x2="325" y2="148"/><line class="guide" x1="357" y1="140" x2="357" y2="148"/><line class="guide" x1="389" y1="140" x2="389" y2="148"/><line class="guide" x1="421" y1="140" x2="421" y2="148"/><line class="guide" x1="453" y1="140" x2="453" y2="148"/>
+                                <text x="470" y="164" text-anchor="end">measured profiles (PIV)</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The velocity field and pressure loss, the recirculation zones and, depending on the device, the particle paths or the shear.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="/en/nozzle-validation/">FDA benchmark nozzle</a>. A public case, measured by three independent laboratories.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/medical-device-simulation/">See the service<span class="invisible">: Medical devices</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-combustion" aria-expanded="false" aria-controls="fiche-combustion">Combustion</button></h4>
+                <div class="sujet-fiche" id="fiche-combustion" role="group" aria-labelledby="sujet-combustion" hidden>
+                    <p class="sujet-question">Does the flame fit this furnace, and what does it produce?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 540 252" role="img" aria-labelledby="sc-com-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-com-titre">Burner and furnace cross-section: fuel in the centre, air around it, flame in the furnace, flue gas recirculating along the walls, flue gas outlet; the flame length is compared with the furnace length</title><defs><marker id="sc-com-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-com-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-com-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="20" y="22">Burner and furnace, cross-section</text>
+                                <rect x="110" y="50" width="320" height="150" fill="var(--plaque)"/>
+                                <path class="trait" d="M110 116 V50 H430 V108 M430 152 V200 H110 V144" style="stroke-width:3"/>
+                                <rect class="gaine" x="20" y="125" width="90" height="10"/>
+                                <rect class="gaine" x="34" y="108" width="76" height="10"/>
+                                <rect class="gaine" x="34" y="142" width="76" height="10"/>
+                                <text class="fort" x="20" y="100">air</text>
+                                <text class="fort" x="20" y="176">fuel</text>
+                                <path class="guide" d="M30 162 L 40 136"/>
+                                <path d="M112 130 C 150 102, 250 106, 318 130 C 250 154, 150 158, 112 130 Z" fill="var(--chaud)" fill-opacity="0.32"/>
+                                <path d="M114 130 C 150 114, 210 116, 252 130 C 210 144, 150 146, 114 130 Z" fill="var(--chaud)" fill-opacity="0.55"/>
+                                <ellipse cx="284" cy="130" rx="22" ry="9" fill="none" stroke="var(--chaud)" stroke-width="1.6" stroke-dasharray="3 3"/>
+                                <text class="chaud fort" x="284" y="98" text-anchor="middle">hottest zone: NOx</text>
+                                <path class="fl-neutre" d="M400 66 C 310 76, 170 80, 130 96" marker-end="url(#sc-com-neutre)"/>
+                                <path class="fl-neutre" d="M400 194 C 310 204, 170 200, 130 164" marker-end="url(#sc-com-neutre)"/>
+                                <text x="270" y="70" text-anchor="middle">flue gas recirculation</text>
+                                <path class="fl-chaud" d="M330 130 H462" marker-end="url(#sc-com-chaud)"/>
+                                <path class="fl-chaud" d="M420 118 H462" marker-end="url(#sc-com-chaud)"/>
+                                <path class="fl-chaud" d="M420 142 H462" marker-end="url(#sc-com-chaud)"/>
+                                <text class="chaud fort" x="470" y="110">flue gas</text>
+                                <path class="fl-chaud" d="M114 220 H316" marker-start="url(#sc-com-chaud)" marker-end="url(#sc-com-chaud)" style="stroke-width:1.2"/>
+                                <text class="chaud" x="215" y="214" text-anchor="middle">flame length</text>
+                                <path class="fl-neutre" d="M112 244 H428" marker-start="url(#sc-com-neutre)" marker-end="url(#sc-com-neutre)" style="stroke-width:1.2"/>
+                                <text x="270" y="238" text-anchor="middle">furnace length</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The shape and length of the flame, wall temperatures and heat fluxes, and NOx and CO indicators to compare variants.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#validation">Natural convection in a cavity</a>. A thermal calculation checked from end to end: mesh, energy balance, measurements.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/combustion-burner-simulation/">See the service<span class="invisible">: Combustion</span></a>
+                </div>
+                <h3 class="situation">You design or run a room or building</h3>
+                <h4 class="sujet"><button type="button" id="sujet-entrepots" aria-expanded="false" aria-controls="fiche-entrepots">Warehouses and storage rooms</button></h4>
+                <div class="sujet-fiche" id="fiche-entrepots" role="group" aria-labelledby="sujet-entrepots" hidden>
+                    <p class="sujet-question">Where does the air leave the set range, and why?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-ent-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-ent-titre">Model diagram: high-level supply, low-level return, two rows of racks and probes to watch</title><defs><marker id="sc-ent-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-ent-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-ent-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="20" y="22">Vertical section of the room</text>
+                                <rect class="contour" x="20" y="36" width="400" height="204"/>
+                                <rect class="zone-chaude" x="21" y="37" width="398" height="38"/>
+                                <text class="chaud" x="220" y="61" text-anchor="middle">warm air under the roof</text>
+                                <rect x="20" y="88" width="7" height="20" fill="var(--soufflage)"/>
+                                <text class="vert fort" x="34" y="96">supply</text>
+                                <path class="fl-froid" d="M30 104 C 110 102, 196 112, 220 196" marker-end="url(#sc-ent-froid)"/>
+                                <rect class="rack" x="118" y="124" width="50" height="116"/>
+                                <line class="guide" x1="118" y1="163" x2="168" y2="163"/><line class="guide" x1="118" y1="201" x2="168" y2="201"/>
+                                <rect class="rack" x="272" y="124" width="50" height="116"/>
+                                <line class="guide" x1="272" y1="163" x2="322" y2="163"/><line class="guide" x1="272" y1="201" x2="322" y2="201"/>
+                                <rect x="413" y="206" width="7" height="26" fill="#4a5462"/>
+                                <text class="fort" x="405" y="200" text-anchor="end">return</text>
+                                <circle cx="112" cy="134" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <circle cx="112" cy="228" r="4.5" fill="var(--froid)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <circle cx="264" cy="134" r="4.5" fill="var(--chaud)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <circle cx="264" cy="228" r="4.5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <path class="guide" d="M268 130 L 292 104"/>
+                                <text x="414" y="100" text-anchor="end">probes to watch</text>
+                                <line x1="20" y1="240" x2="420" y2="240" stroke="var(--encre)" stroke-width="2.6"/>
+                                <text x="143" y="258" text-anchor="middle">racks</text>
+                                <text x="297" y="258" text-anchor="middle">racks</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>Temperature maps for each season, the share of air out of range around the products, and the points to watch during temperature mapping.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#demonstration">Case study: storage room</a>. In winter, 7 °C between floor and ceiling, which control on the return air does not see.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/warehouse-airflow-study/">See the service<span class="invisible">: Warehouses and storage rooms</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-sante" aria-expanded="false" aria-controls="fiche-sante">Airflow in healthcare</button></h4>
+                <div class="sujet-fiche" id="fiche-sante" role="group" aria-labelledby="sujet-sante" hidden>
+                    <p class="sujet-question">What is left of the protected zone once the room is equipped?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 516 258" role="img" aria-labelledby="sc-san-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-san-titre">Operating room cross-section: the supply ceiling sends clean air down to the table, the lamp and the staff's heat deflect the flow, particles emitted by the staff are carried to the returns</title><defs><marker id="sc-san-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-san-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-san-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="20" y="22">Operating room, cross-section</text>
+                                <rect class="contour" x="20" y="36" width="320" height="210"/>
+                                <polygon class="zone-froide" points="120,46 240,46 228,178 132,178"/>
+                                <rect x="120" y="36" width="120" height="10" fill="var(--soufflage)"/>
+                                <path class="guide" d="M240 41 H348"/><text class="vert fort" x="352" y="45">supply ceiling</text>
+                                <path class="fl-froid" d="M140 54 V166" marker-end="url(#sc-san-froid)"/>
+                                <path class="fl-froid" d="M220 54 V166" marker-end="url(#sc-san-froid)"/>
+                                <path class="fl-froid" d="M180 112 V166" marker-end="url(#sc-san-froid)"/>
+                                <path class="fl-chaud" d="M180 95 C 175 86, 188 80, 181 66" style="stroke-width:1.6"/>
+                                <ellipse cx="180" cy="102" rx="22" ry="6" fill="#4a5462"/>
+                                <path class="guide" d="M202 100 H348"/><text x="352" y="104">lamp (heat)</text>
+                                <path class="guide" d="M231 124 H348"/><text class="froid fort" x="352" y="128">protected zone</text>
+                                <rect x="138" y="175" width="84" height="9" rx="4" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.4"/>
+                                <rect class="solide" x="135" y="184" width="90" height="7"/>
+                                <rect class="solide" x="173" y="191" width="14" height="55"/>
+                                <circle cx="92" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <rect x="80" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <circle cx="268" cy="140" r="9" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <rect x="256" y="152" width="24" height="94" rx="8" fill="#e9eef3" stroke="var(--filet-fort)" stroke-width="1.2"/>
+                                <circle cx="72" cy="160" r="2.4" class="chaud"/><circle cx="64" cy="174" r="2.4" class="chaud"/><circle cx="58" cy="188" r="2.4" class="chaud"/>
+                                <circle cx="288" cy="162" r="2.4" class="chaud"/><circle cx="296" cy="177" r="2.4" class="chaud"/>
+                                <path class="guide" d="M281 168 H348"/><text class="chaud" x="352" y="172">staff: particles emitted</text>
+                                <path class="fl-froid" d="M132 197 C 104 204, 62 212, 32 220" marker-end="url(#sc-san-froid)"/>
+                                <path class="fl-froid" d="M228 197 C 256 204, 300 212, 326 220" marker-end="url(#sc-san-froid)"/>
+                                <rect x="20" y="210" width="7" height="28" fill="#4a5462"/>
+                                <rect x="333" y="210" width="7" height="28" fill="#4a5462"/>
+                                <path class="guide" d="M340 226 H348"/><text class="fort" x="352" y="230">return</text>
+                                <line x1="20" y1="246" x2="340" y2="246" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The real extent of the protected zone with lamps, pendants and staff, the recirculation, and the air that passes when a door opens.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#validation">Natural convection in a cavity</a>. Heat sets the air in motion there, as it does in an occupied room.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/operating-room-airflow/">See the service<span class="invisible">: Airflow in healthcare</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-datacenter" aria-expanded="false" aria-controls="fiche-datacenter">Data centres</button></h4>
+                <div class="sujet-fiche" id="fiche-datacenter" role="group" aria-labelledby="sujet-datacenter" hidden>
+                    <p class="sujet-question">What temperature reaches each rack, even when a unit stops?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 256" role="img" aria-labelledby="sc-dat-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-dat-titre">Data hall cross-section: the cooling unit blows cold air under the raised floor, it rises in the cold aisle, passes through the racks and returns warm along the ceiling; part of the hot air spills over a rack and creates a hot spot</title><defs><marker id="sc-dat-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-dat-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-dat-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="20" y="22">Data hall, cross-section</text>
+                                <rect class="contour" x="20" y="36" width="400" height="210"/>
+                                <rect class="zone-froide" x="21" y="210" width="398" height="35"/>
+                                <line x1="20" y1="210" x2="420" y2="210" stroke="var(--encre)" stroke-width="1.6"/>
+                                <line x1="176" y1="210" x2="244" y2="210" stroke="var(--plaque)" stroke-width="2" stroke-dasharray="4 4"/>
+                                <text class="froid" x="360" y="232" text-anchor="middle">raised floor</text>
+                                <rect class="boite-forte" x="26" y="96" width="38" height="114"/>
+                                <text class="fort" x="24" y="58">cooling unit</text>
+                                <path class="guide" d="M34 64 L 40 92"/>
+                                <path class="fl-froid" d="M45 196 V226 H200" marker-end="url(#sc-dat-froid)"/>
+                                <path class="fl-froid" d="M186 206 V128" marker-end="url(#sc-dat-froid)"/>
+                                <path class="fl-froid" d="M234 206 V140" marker-end="url(#sc-dat-froid)"/>
+                                <rect class="rack" x="120" y="100" width="50" height="110"/>
+                                <rect class="rack" x="250" y="100" width="50" height="110"/>
+                                <line class="guide" x1="120" y1="137" x2="170" y2="137"/><line class="guide" x1="120" y1="173" x2="170" y2="173"/>
+                                <line class="guide" x1="250" y1="137" x2="300" y2="137"/><line class="guide" x1="250" y1="173" x2="300" y2="173"/>
+                                <path class="fl-chaud" d="M166 160 H96" marker-end="url(#sc-dat-chaud)"/>
+                                <path class="fl-chaud" d="M254 160 H332" marker-end="url(#sc-dat-chaud)"/>
+                                <path class="fl-chaud" d="M340 150 C 372 104, 320 56, 230 54 C 140 52, 84 66, 68 98" marker-end="url(#sc-dat-chaud)"/>
+                                <path class="fl-chaud" d="M296 94 C 286 78, 262 82, 248 106" marker-end="url(#sc-dat-chaud)" style="stroke-width:1.6"/>
+                                <circle cx="256" cy="112" r="7" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+                                <text class="chaud fort" x="334" y="70">recirculation</text>
+                                <path class="guide" d="M268 108 L 344 104"/><text class="chaud" x="414" y="104" text-anchor="end">hot spot</text>
+                                <text class="froid fort" x="210" y="92" text-anchor="middle">cold aisle</text>
+                                <text class="chaud" x="368" y="194" text-anchor="middle">hot aisle</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The inlet temperature rack by rack, recirculation and bypass, and how much time you have if a unit fails.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#demonstration">Case study: storage room</a>. The same approach on a complete room, including the restart of the air handling.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/data-centre-cooling/">See the service<span class="invisible">: Data centres</span></a>
+                </div>
+                <h3 class="situation">You have a calculation to run or to review</h3>
+                <h4 class="sujet"><button type="button" id="sujet-soustraitance" aria-expanded="false" aria-controls="fiche-soustraitance">CFD subcontracting</button></h4>
+                <div class="sujet-fiche" id="fiche-soustraitance" role="group" aria-labelledby="sujet-soustraitance" hidden>
+                    <p class="sujet-question">Which part of the calculation do you want to hand over?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 260" role="img" aria-labelledby="sc-sou-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-sou-titre">You provide the geometry, assumptions and deadline; I do the meshing, simulation, post-processing and report; you review and deliver to your client. An existing mesh can be imported into OpenFOAM and results exported as EnSight or VTK.</title><defs><marker id="sc-sou-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-sou-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-sou-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs><text class="titre" x="1" y="18">Who does what</text><rect class="boite" x="1" y="30" width="134" height="112" rx="8"/><text class="fort" x="13" y="54">You</text><text x="13" y="74">geometry</text><text x="13" y="92">assumptions</text><text x="13" y="110">deadline</text><path class="fl-neutre" d="M137 86 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="30" width="134" height="112" rx="8"/><text class="fort" x="165" y="54">Lumantis</text><text x="165" y="74">meshing</text><text x="165" y="92">simulation</text><text x="165" y="110">post-processing</text><text x="165" y="128">report</text><path class="fl-neutre" d="M289 86 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="30" width="134" height="112" rx="8"/><text class="fort" x="317" y="54">You</text><text x="317" y="74">review</text><text x="317" y="92">delivery to client</text><text class="titre" x="1" y="178">File exchange</text><rect class="boite" x="1" y="190" width="134" height="66" rx="8"/><text class="fort" x="13" y="214">Existing mesh</text><text x="13" y="234">Fluent, Gmsh, UNV</text><path class="fl-neutre" d="M137 223 H151" marker-end="url(#sc-sou-neutre)"/><rect class="boite-forte" x="153" y="190" width="134" height="66" rx="8"/><text class="fort" x="165" y="214">OpenFOAM</text><text x="165" y="234">simulation</text><path class="fl-neutre" d="M289 223 H303" marker-end="url(#sc-sou-neutre)"/><rect class="boite" x="305" y="190" width="134" height="66" rx="8"/><text class="fort" x="317" y="214">Results</text><text x="317" y="234">EnSight, VTK</text></svg>
+                        </div>
+                        <dl class="sujet-points sujet-etapes">
+                            <div>
+                                <dt>Geometry and meshing</dt>
+                                <dd>Clean-up, simplification, snappyHexMesh, cfMesh, blockMesh, mesh sensitivity study.</dd>
+                            </div>
+                            <div>
+                                <dt>Simulation</dt>
+                                <dd>Case setup, steady or transient, run in parallel, with convergence monitoring and balances.</dd>
+                            </div>
+                            <div>
+                                <dt>Post-processing and scripts</dt>
+                                <dd>Contour maps, sections, probes, videos, Python pipelines, OpenFOAM solvers and utilities in C++.</dd>
+                            </div>
+                            <div>
+                                <dt>Report</dt>
+                                <dd>Readable by non-specialists, in English or French.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#demonstration">Case study: storage room</a>. Carried out from end to end, as for a client.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/cfd-subcontracting/">See the service<span class="invisible">: CFD subcontracting</span></a>
+                </div>
+                <h4 class="sujet"><button type="button" id="sujet-relecture" aria-expanded="false" aria-controls="fiche-relecture">Review and verification</button></h4>
+                <div class="sujet-fiche" id="fiche-relecture" role="group" aria-labelledby="sujet-relecture" hidden>
+                    <p class="sujet-question">How far can this calculation be trusted?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 248" role="img" aria-labelledby="sc-gci-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-gci-titre">Three meshes, coarse, medium and fine: the monitored quantity converges towards an extrapolated value, and the spread gives the numerical uncertainty</title><defs><marker id="sc-gci-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-gci-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-gci-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+                                <text class="titre" x="0" y="20">Mesh effect on a monitored quantity</text>
+                                <rect class="zone-froide" x="52" y="106" width="372" height="22"/>
+                                <text class="froid" x="420" y="121" text-anchor="end">numerical uncertainty (GCI)</text>
+                                <path class="trait" d="M50 44 V220 H428"/>
+                                <text x="428" y="242" text-anchor="end">cell size h</text>
+                                <text x="50" y="238" text-anchor="middle">0</text>
+                                <text x="24" y="132" text-anchor="middle" transform="rotate(-90 24 132)">monitored quantity</text>
+                                <path d="M50 112 C 90 113, 110 115, 130 118" fill="none" stroke="var(--encre)" stroke-width="1.6" stroke-dasharray="4 4"/>
+                                <path d="M130 118 C 160 123, 185 126, 210 132 C 255 142, 300 158, 330 172" fill="none" stroke="var(--encre)" stroke-width="1.6"/>
+                                <circle cx="50" cy="112" r="5" fill="var(--plaque)" stroke="var(--encre)" stroke-width="1.6"/>
+                                <text x="60" y="94">extrapolated value (h → 0)</text>
+                                <circle cx="130" cy="118" r="5" fill="var(--encre)"/>
+                                <circle cx="210" cy="132" r="5" fill="var(--encre)"/>
+                                <circle cx="330" cy="172" r="5" fill="var(--encre)"/>
+                                <text class="fort" x="130" y="148" text-anchor="middle">fine</text>
+                                <text class="fort" x="210" y="160" text-anchor="middle">medium</text>
+                                <text class="fort" x="330" y="198" text-anchor="middle">coarse</text></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>What I check</dt>
+                                <dd>Case setup, models, mesh, convergence, mass and energy balances, numerical uncertainty.</dd>
+                            </div>
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>A written opinion: what the calculation allows you to conclude, what it does not, and the points to rework in order of importance.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="#validation">Natural convection in a cavity</a>. Three meshes compared with measurements: the same check as on a reviewed calculation.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/cfd-calculation-review/">See the service<span class="invisible">: Review and verification</span></a>
+                </div>
+            </div>
+            <p class="sujets-suite">I have also worked on compressible flows (shock waves, expansions, gas mixtures) and free-surface flows (waves, droplets, obstacle wakes): see the <a href="#travaux">research work</a>.</p>
+        </div>
+    </section>
+
+    <section class="section section-bandes" id="demonstration" aria-labelledby="titre-demo">
+        <div class="bande cas-bandeau fond-nuit-2">
+            <div class="conteneur">
+                <div class="section-tete">
+                <h2 id="titre-demo">Case study: a storage room, summer and winter</h2>
+                <p>To show what a study delivers, I carried out a case from start to finish, as I would for a client: a storage room where the air must stay between 19 and 25&nbsp;°C. The dimensions and conditions are illustrative; the approach, the checks and the report are those of a real study. Figures and videos are labelled in French.</p>
+            </div>
+                <p class="cas-mention">Fictitious case, illustrative data</p>
+                <dl class="cas-chiffres">
+                    <div>
+                        <dt>63,360</dt>
+                        <dd>cells</dd>
+                    </div>
+                    <div>
+                        <dt>0.8%</dt>
+                        <dd>energy balance closed to within this margin</dd>
+                    </div>
+                    <div>
+                        <dt>7&nbsp;°C</dt>
+                        <dd>difference between floor and ceiling, in winter</dd>
+                    </div>
+                    <div>
+                        <dt>90 to 100%</dt>
+                        <dd>of the air around the racks back within range 15&nbsp;min after a restart</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="bande cas-visuel fond-blanc">
+            <div class="conteneur">
+                <div class="onglets" role="tablist" aria-label="Case study results">
+                        <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Winter</button>
+                        <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Summer</button>
+                        <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Out-of-range zones</button>
+                        <button type="button" role="tab" id="onglet-redemarrage" aria-controls="panneau-redemarrage" aria-selected="false" tabindex="-1">Restart</button>
+                        <button type="button" role="tab" id="onglet-local" aria-controls="panneau-local" aria-selected="false" tabindex="-1">The room</button>
+                        <button type="button" role="tab" id="onglet-videos" aria-controls="panneau-videos" aria-selected="false" tabindex="-1">Videos</button>
+                    </div>
+
+                    <div class="panneau" role="tabpanel" id="panneau-hiver" aria-labelledby="onglet-hiver" tabindex="0">
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Winter temperature maps: three horizontal planes and a vertical section, warm air stays under the roof" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                            </a>
+                            <figcaption>Air temperature at 0.5&nbsp;m, 1.8&nbsp;m and 3.4&nbsp;m, and a section through the central aisle. The warm air supplied at high level stays under the roof: the bottom of the racks is cool, the top too warm.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-ete" aria-labelledby="onglet-ete" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/cartes_ete.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <picture><source media="(max-width: 699px)" srcset="/demo/cartes_ete_v-480.webp 480w, /demo/cartes_ete_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_ete.webp" srcset="/demo/cartes_ete-480.webp 480w, /demo/cartes_ete-640.webp 640w, /demo/cartes_ete-800.webp 800w, /demo/cartes_ete.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Summer temperature maps: three horizontal planes and a vertical section with the cold air jet" width="1400" height="1183" loading="lazy" decoding="async"></picture>
+                            </a>
+                            <figcaption>The cooled air jet drops towards the return; the heat from the roof stays above the racks, which remain within range.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-zones" aria-labelledby="onglet-zones" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/zones_hors_plage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <picture><source media="(max-width: 699px)" srcset="/demo/zones_hors_plage_v-480.webp 480w, /demo/zones_hors_plage_v.webp 520w" sizes="100vw" width="520" height="2174"><img src="/demo/zones_hors_plage.webp" srcset="/demo/zones_hors_plage-480.webp 480w, /demo/zones_hors_plage-640.webp 640w, /demo/zones_hors_plage-800.webp 800w, /demo/zones_hors_plage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="Zones too cold and too warm at the three rack heights, in summer and winter" width="1400" height="779" loading="lazy" decoding="async"></picture>
+                            </a>
+                            <figcaption>Zones outside the 19–25&nbsp;°C range at the three rack heights. They show where to put probes during temperature mapping.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-redemarrage" aria-labelledby="onglet-redemarrage" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/redemarrage.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <picture><source media="(max-width: 699px)" srcset="/demo/redemarrage_v-480.webp 480w, /demo/redemarrage_v.webp 730w" sizes="100vw" width="730" height="1934"><img src="/demo/redemarrage.webp" srcset="/demo/redemarrage-480.webp 480w, /demo/redemarrage-640.webp 640w, /demo/redemarrage-800.webp 800w, /demo/redemarrage.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="After the air handling unit stops: share of air around the racks within range over time, and room sections at 2, 5, 15 and 60 minutes in summer and winter" width="1400" height="1181" loading="lazy" decoding="async"></picture>
+                            </a>
+                            <figcaption>Restart after the air handling unit stops: top, the share of air around the racks within range; bottom, the room section at 2, 5, 15 and 60&nbsp;min. Steady state is reached within 23&nbsp;min at most.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-local" aria-labelledby="onglet-local" tabindex="0" hidden>
+                        <figure class="planche">
+                            <a class="planche-cadre" href="/demo/local.webp" target="_blank" rel="noopener" title="Open full-size image">
+                                <img src="/demo/local.webp" srcset="/demo/local-480.webp 480w, /demo/local-640.webp 640w, /demo/local-800.webp 800w, /demo/local.webp 1133w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 52vw, 620px" alt="The room studied: 12 m by 8 m and 4.5 m high, high-level supply on one wall, low-level return on the opposite wall, two rows of racks" width="1133" height="459" loading="lazy" decoding="async">
+                            </a>
+                            <figcaption>High-level supply on one side, low-level return on the other, two rows of racks either side of the central aisle.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="panneau" role="tabpanel" id="panneau-videos" aria-labelledby="onglet-videos" tabindex="0" hidden>
+                        <div class="videos">
+                            <figure>
+                                <video controls preload="none" playsinline poster="/demo/video_temperature_demo.webp">
+                                    <source src="/demo/video_temperature_demo.mp4" type="video/mp4">
+                                    Your browser cannot play this video.
+                                </video>
+                                <figcaption>Steady state: a plane rises from floor to ceiling, then a section sweeps through the room.</figcaption>
+                            </figure>
+                            <figure>
+                                <video controls preload="none" playsinline poster="/demo/video_redemarrage.webp">
+                                    <source src="/demo/video_redemarrage.mp4" type="video/mp4">
+                                    Your browser cannot play this video.
+                                </video>
+                                <figcaption>Air handling restart: the first hour, condensed into a few tens of seconds.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="bande cas-rubriques fond-blanc">
+            <div class="conteneur">
+                <dl class="fiche">
+                    <div>
+                        <dt>Context</dt>
+                        <dd>Room of 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4.5&nbsp;m, two rows of racks on three levels, high-level supply, low-level return, 5&nbsp;air changes per hour. Set point: 22&nbsp;±&nbsp;3&nbsp;°C where the air meets the products.</dd>
+                    </div>
+                    <div>
+                        <dt>Questions</dt>
+                        <dd>Does the air around the racks stay within range, in summer and in winter? Where should the temperature mapping probes go? How long does it take to get back within range after the air handling unit stops?</dd>
+                    </div>
+                    <div>
+                        <dt>Method</dt>
+                        <dd>OpenFOAM, transient buoyant flow, 63,360 cells, wall and supply conditions specific to each season. Stability of 18 virtual probes checked, energy balance closed to within 0.8%.</dd>
+                    </div>
+                    <div>
+                        <dt>Results</dt>
+                        <dd>
+                            <ul class="resultats">
+                                <li>Summer: <strong>all the air</strong> around the racks stays within range; heat builds up under the roof.</li>
+                                <li>Winter: <strong>10%</strong> of the air around the racks is out of range, with a <strong>7&nbsp;°C</strong> difference between floor and ceiling.</li>
+                                <li>The return air stays at <strong>21.9&nbsp;°C</strong>, so a controller based on the return air cannot see this gap.</li>
+                                <li>After a restart, <strong>90 to 100%</strong> of the air around the racks is back within range in 15&nbsp;min.</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>What the study delivers</dt>
+                        <dd>The two probe locations to watch first during temperature mapping, and options to test before any works: blowing the warm winter air downwards, limiting heat gain through the roof in summer.</dd>
+                    </div>
+                    <div>
+                        <dt>Deliverable</dt>
+                        <dd>A 9-page report, two videos and a debrief meeting.</dd>
+                    </div>
+                </dl>
+                <div class="cas-suite">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Case%20study%20report&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20receive%20the%20full%20report%20of%20the%20case%20study%20%28storage%20room%29.%0D%0A%0D%0ACompany%3A%0D%0APosition%3A%0D%0A">Request the full report</a>
+                <p>Assumptions, results per season, restart and quality checks: the report (in French) is sent to you by e-mail.</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-ivoire" id="validation" aria-labelledby="titre-validation">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-validation">Two calculations compared with published measurements</h2>
+                <p>A calculation is only worth something if you know how wrong it might be. I reproduced two reference experiments to separate what comes from the mesh from what comes from the physical model.</p>
+            </div>
+            <div class="tableau comparatif">
+                <table role="table">
+                    <caption class="invisible">The two validation cases, side by side</caption>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <td role="cell"><span class="invisible">Criterion</span></td>
+                            <th scope="col" role="columnheader">Natural convection in a cavity</th>
+                            <th scope="col" role="columnheader">FDA benchmark nozzle</th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Numerical uncertainty</th>
+                            <td role="cell"><b>0.3%</b> on heat transfer</td>
+                            <td role="cell"><b>0.11%</b> on peak velocity</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Difference from measurement</th>
+                            <td role="cell"><b>14%</b> on heat transfer</td>
+                            <td role="cell"><b>3.7%</b> on average along the axis</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Flow</th>
+                            <td role="cell">Air between a wall at 50 °C and one at 10 °C, in a 0.75 m cavity. Turbulent, Ra = 1.58 × 10<sup>9</sup>.</td>
+                            <td role="cell">Jet leaving a 4 mm throat. Laminar, Re = 500.</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Measurements</th>
+                            <td role="cell">Ampofo and Karayiannis (2003)</td>
+                            <td role="cell">Three independent laboratories, five runs</td>
+                        </tr>
+                        <tr role="row">
+                            <th scope="row" role="rowheader">Put to the test</th>
+                            <td role="cell">The turbulence model and natural convection</td>
+                            <td role="cell">The flow solution, the mesh and the post-processing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="onglets" role="tablist" aria-label="Validation cases in detail">
+                <button type="button" role="tab" id="onglet-cavite" aria-controls="panneau-cavite" aria-selected="true">Cavity</button>
+                <button type="button" role="tab" id="onglet-buse" aria-controls="panneau-buse" aria-selected="false" tabindex="-1">FDA nozzle</button>
+            </div>
+            <p class="figures-aide">Tap a figure to enlarge it.</p>
+
+            <div class="panneau" role="tabpanel" id="panneau-cavite" aria-labelledby="onglet-cavite" tabindex="0">
+                <div class="validation-figures">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                        </a>
+                        <figcaption>Velocity and temperature at mid-height, and local Nusselt number on the hot wall: three meshes compared with measurements. Figures labelled in French.</figcaption>
+                    </figure>
+                </div>
+                <div class="validation-paire">
+                    <figure class="tableau">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Quantity</th>
+                                        <th scope="col">CFD</th>
+                                        <th scope="col">Measured</th>
+                                        <th scope="col">Numerical uncertainty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Mean Nusselt number, hot wall</th>
+                                        <td>54.3</td>
+                                        <td>62.9</td>
+                                        <td>0.3%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Peak velocity, hot side</th>
+                                        <td>0.257&nbsp;m/s</td>
+                                        <td>0.213&nbsp;m/s</td>
+                                        <td>1.3%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Centre temperature (T*)</th>
+                                        <td>0.497</td>
+                                        <td>0.52</td>
+                                        <td>0.02%</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Core stratification</th>
+                                        <td>0.77</td>
+                                        <td>not published</td>
+                                        <td>16%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <figcaption>Finest mesh. Numerical uncertainty: grid convergence index (Celik et al., 2008). The paper publishes no core stratification value; the literature gives about 0.5 for this cavity, a known gap that studies attribute to the end walls, that is to the three-dimensional nature of the experiment.</figcaption>
+                        </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>How to read it.</strong> On heat transfer, the numerical uncertainty is 0.3% and the difference from the measurement is 14%. The mesh therefore does not explain the gap. It may come from the turbulence model, from wall-to-wall radiation that the measurement does not correct for, or from the non-uniformity of the experimental walls. Only the core stratification still depends noticeably on the mesh, and the report says so.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calculation</dt>
+                                <dd>OpenFOAM, k–ω SST model, steady and transient, three meshes from 6,400 to 32,400 cells</dd>
+                            </div>
+                            <div>
+                                <dt>Checks</dt>
+                                <dd>Convergence, energy balance closed to within 0.2%, sensitivity to boundary conditions</dd>
+                            </div>
+                            <div>
+                                <dt>Report</dt>
+                                <dd>13 pages, in English or French, and two videos, on request.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/champ.webp" data-agrandi-v="/validation/champ_v.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 859px) 92vw, 530px" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Temperature and streamlines, and velocity magnitude on a log scale.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation/maillages.webp" data-agrandi-v="/validation/maillages_v.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 859px) 92vw, 530px" alt="The three meshes, refined towards the walls, and the first cell size" width="1583" height="505" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>The three meshes, refined towards the walls, and the first cell size.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="panneau" role="tabpanel" id="panneau-buse" aria-labelledby="onglet-buse" tabindex="0" hidden>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/axe_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/axe_en.webp" srcset="/validation-buse/axe_en-480.webp 480w, /validation-buse/axe_en-800.webp 800w, /validation-buse/axe_en.webp 1135w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed velocity along the nozzle axis compared with PIV measurements from the five runs (three laboratories)" width="1135" height="639" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Velocity along the axis: the simulation, and the measurements from the five runs.</figcaption>
+                    </figure>
+                    <div>
+                        <p class="lecture-validation"><strong>How to read it.</strong> The five runs themselves depart from their mean by 4.9%. The simulation departs from it by 3.7% on average and 6.2% at most, and it falls outside the range of the runs at 4 of the 12 points. This case is laminar: it says nothing about turbulence models, which the cavity puts to the test.</p>
+                        <dl class="validation-points">
+                            <div>
+                                <dt>Calculation</dt>
+                                <dd>OpenFOAM, axisymmetric, three meshes from 6,295 to 31,473 cells</dd>
+                            </div>
+                            <div>
+                                <dt>Checks</dt>
+                                <dd>Residuals below 10<sup>−10</sup>, observed mesh convergence of order 1.77</dd>
+                            </div>
+                        </dl>
+                        <p class="validation-livrable"><a class="bouton bouton-clair" href="/en/nozzle-validation/">See the full case</a></p>
+                    </div>
+                </div>
+                <div class="validation-paire">
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/champ_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/champ_en.webp" srcset="/validation-buse/champ_en-480.webp 480w, /validation-buse/champ_en-800.webp 800w, /validation-buse/champ_en-1200.webp 1200w, /validation-buse/champ_en.webp 1421w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed velocity field in the nozzle, from the contraction to the jet" width="1421" height="517" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>The velocity field, from the contraction to the jet.</figcaption>
+                    </figure>
+                    <figure class="figure-validation">
+                        <a class="planche-cadre" href="/validation-buse/profils_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                            <img src="/validation-buse/profils_en.webp" srcset="/validation-buse/profils_en-480.webp 480w, /validation-buse/profils_en-800.webp 800w, /validation-buse/profils_en-1200.webp 1200w, /validation-buse/profils_en.webp 1445w" sizes="(max-width: 859px) 92vw, 530px" alt="Computed and measured velocity profiles at four positions along the nozzle" width="1445" height="661" loading="lazy" decoding="async">
+                        </a>
+                        <figcaption>Velocity profiles at four positions along the nozzle.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-bandes" id="methode" aria-labelledby="titre-methode">
+        <div class="bande fond-blanc">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-methode">How a study runs</h2>
+                <p>A CFD result depends on its assumptions as much as on the software. They are written down in the quote, every result is checked before it reaches you, and you are kept informed of progress throughout the study.</p>
+            </div>
+            <ol class="etapes">
+                <li>
+                    <h3>Scoping and quote</h3>
+                    <p>You describe the need in a few lines. I come back to you with my questions, then a fixed quote: assumptions, deliverables, lead time.</p>
+                    <span class="engagement">Quick reply</span>
+                </li>
+                <li>
+                    <h3>Data and model</h3>
+                    <p>Geometry, operating conditions and available measurements become a digital model, meshed and then checked.</p>
+                    <span class="engagement">Mesh sensitivity test</span>
+                </li>
+                <li>
+                    <h3>Simulation and checks</h3>
+                    <p>Simulation, then checks of convergence, balances and, where they exist, measurements.</p>
+                    <span class="engagement">Numerical uncertainty quantified</span>
+                </li>
+                <li>
+                    <h3>Report and debrief</h3>
+                    <p>A clear report, in English or French, the result files and a meeting to discuss them.</p>
+                    <span class="engagement">Results in open formats</span>
+                </li>
+            </ol>
+        </div>
+        </div>
+
+        <div class="bande fond-brume" id="methode-formats">
+        <div class="conteneur">
+
+            <div class="formats">
+                <article class="format">
+                    <h3>Day rate</h3>
+                    <p>You keep control of the project and of the relationship with your client; I bring the simulation capacity.</p>
+                    <p class="pour">For workload peaks and tight deadlines.</p>
+                </article>
+                <article class="format">
+                    <h3>Fixed price</h3>
+                    <p>Written scope, assumptions and limits made explicit, fixed quote, then a report you can use. 30% deposit on order.</p>
+                    <p class="pour">For a study with a stable, well-defined scope.</p>
+                </article>
+                <article class="format">
+                    <h3>For a product range</h3>
+                    <p>A simulation protocol set on a first model, then applied identically to the next ones, so your products remain comparable. Lower rate from the second model onwards.</p>
+                    <p class="pour">For manufacturers characterising several products.</p>
+                </article>
+            </div>
+
+            <dl class="cadre-pro">
+                <div>
+                    <dt>Registration</dt>
+                    <dd>SIRET 105 448 096 00013</dd>
+                </div>
+                <div>
+                    <dt>Confidentiality</dt>
+                    <dd>Happy to sign an NDA</dd>
+                </div>
+                <div>
+                    <dt>Software</dt>
+                    <dd>Open-source tools (OpenFOAM, ParaView, Python), no licence costs passed on</dd>
+                </div>
+                <div>
+                    <dt>Invoicing</dt>
+                    <dd>VAT not applicable, art. 293 B of the French tax code</dd>
+                </div>
+            </dl>
+        </div>
+        </div>
+    
+    </section>
+
+    <section class="section fond-ivoire" id="apropos" aria-labelledby="titre-apropos">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-apropos">The engineer behind Lumantis</h2>
+            </div>
+            <div class="apropos-grille">
+                <div class="apropos-texte">
+                    <p>I am an engineering graduate of <strong>ISAE-ENSMA</strong> (mechanics, aerospace and energy engineering), with a specialised master's degree in turbulent and two-phase combustion.</p>
+                    <p>My experience was built at the University of Ottawa, on OpenFOAM simulations of hydraulic flows run alongside LIF and PIV measurements, then during my final-year internship, in research on numerical methods for compressible flows.</p>
+                    <p>Lumantis is a one-person business: you deal directly with the person who runs the simulations. I tell you what a calculation can and cannot support, and I tell you when a topic is outside my scope rather than selling you a skill I do not have.</p>
+                </div>
+                <dl class="faits">
+                    <div>
+                        <dt>Education</dt>
+                        <dd>ISAE-ENSMA engineering degree, master's in turbulent and two-phase combustion</dd>
+                    </div>
+                    <div>
+                        <dt>Experience</dt>
+                        <dd>Numerical methods for compressible flows (6-month research internship), hydraulic flows (University of Ottawa)</dd>
+                    </div>
+                    <div>
+                        <dt>Tools</dt>
+                        <dd>OpenFOAM, ParaView, Python, C++, Cantera, Linux</dd>
+                    </div>
+                    <div>
+                        <dt>Languages</dt>
+                        <dd>French, fluent English (C1)</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit" id="travaux" aria-labelledby="titre-travaux">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-travaux">Research work</h2>
+                <p>Simulations carried out in academic and research settings. They show a way of working, not commercial references.</p>
+            </div>
+            <div class="travaux-texte">
+                <div><h3>Blast wave propagation</h3>
+                        <ul class="outils"><li>OpenFOAM</li><li>Compressible</li><li>Python</li></ul>
+                        <p>3D transient simulation of a charge detonation and the propagation of the resulting wave: compressible gas dynamics, overpressure fields and thermal effects. Automated Python post-processing.</p>
+                        <p class="cadre-travail">Student engineering project, ISAE-ENSMA</p></div>
+                <div><h3>Hydrodynamics and free-surface flows</h3>
+                        <ul class="outils"><li>Free surface</li><li>Droplet</li><li>Obstacle wake</li><li>Wave impact</li><li>Fluid–structure interaction</li><li>LIF and PIV measurements</li></ul>
+                        <p>Numerical modelling of hydraulic flows: droplet dynamics, vortices in the wake of obstacles, wave impact on structures.</p>
+                        <p>An LIF and PIV measurement campaign was run in parallel on the same topic, and I supported it: working on both the numerical and the experimental side changes the way you read a simulation result.</p>
+                        <p class="cadre-travail">Research work, University of Ottawa</p></div>
+            </div>
+
+            <div class="galerie">
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image libre" href="/travaux/onde_souffle.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/onde_souffle.webp" alt="Pressure field of a blast wave simulated in 3D" width="541" height="542" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Pressure field of a blast wave simulated in 3D.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/impact_vague.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/impact_vague.webp" srcset="/travaux/impact_vague-480.webp 480w, /travaux/impact_vague-640.webp 640w, /travaux/impact_vague-800.webp 800w, /travaux/impact_vague.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Model of a wave hitting a structure" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Model of a wave hitting a structure.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/goutte.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/goutte.webp" srcset="/travaux/goutte-480.webp 480w, /travaux/goutte-640.webp 640w, /travaux/goutte-800.webp 800w, /travaux/goutte.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Droplet propagation dynamics" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Droplet propagation dynamics.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/sillage_obstacle.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/sillage_obstacle.webp" srcset="/travaux/sillage_obstacle-480.webp 480w, /travaux/sillage_obstacle-640.webp 640w, /travaux/sillage_obstacle-800.webp 800w, /travaux/sillage_obstacle.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Vortex formation in the wake of an obstacle" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Vortex formation in the wake of an obstacle.</figcaption>
+                </figure>
+            </div>
+            <p class="avertissement">This work was carried out in an academic or research setting. Studies carried out for clients under non-disclosure agreements are not shown here.</p>
+        </div>
+    </section>
+
+    <section class="section fond-blanc" id="questions" aria-labelledby="titre-questions">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-questions">Frequently asked questions</h2>
+            </div>
+            <div class="questions">
+                <details>
+                    <summary>What data do I need to provide?</summary>
+                    <p>The geometry (CAD, drawings or 3D model), the operating conditions (flow rates, pressures, temperatures, fluid properties) and, if you have them, measurements for comparison. We draw up the list together during scoping; a missing piece of data becomes a written assumption, never a guess. The details are in the note <a href="/en/notes/cfd-quote-what-to-send/">Quoting a CFD study: what to prepare</a>.</p>
+                </details>
+                <details>
+                    <summary>How long does a study take?</summary>
+                    <p>I reply quickly to every request. The lead time depends on the amount of computation and on my workload at the time; it is agreed with you in the quote. As an independent, I can organise myself to move fast, and I keep you informed of progress throughout.</p>
+                </details>
+                <details>
+                    <summary>Which software do you use?</summary>
+                    <p>For the simulations, mainly OpenFOAM: a reference code, used in industry as well as research, and open source. No licence costs are passed on, simulations are reproducible and the case files can be handed over to you. Around the simulations, I write my own tools in Python and C++ (preparation, post-processing, reports), and I use Cantera for combustion chemistry. Results are delivered in open formats, readable with ParaView. Benefits and limits are in the note <a href="/en/notes/openfoam-industrial-study/">OpenFOAM for an industrial study</a>.</p>
+                </details>
+                <details>
+                    <summary>How do I know whether a simulation result is reliable?</summary>
+                    <p>Every study checks convergence, closes the mass and energy balances and measures the effect of the mesh on the results. The report gives a numerical uncertainty for the key quantities and, where measurements exist, compares them with the simulation. You then know what comes from the model and what comes from the numerics: the validation case above is an example. The method is explained in the note <a href="/en/notes/numerical-uncertainty-gci/">Numerical uncertainty: the GCI method</a>.</p>
+                </details>
+                <details>
+                    <summary>Can you check a calculation done by someone else?</summary>
+                    <p>Yes. I go through the case setup, convergence, balances and mesh sensitivity, then give you a written opinion: what the calculation allows you to conclude, its limits, and the points to rework, if any. The questions I ask are in the note <a href="/en/notes/cfd-report-review-checklist/">Reviewing a CFD report</a>.</p>
+                </details>
+                <details>
+                    <summary>I manufacture air distribution products: can you characterise a range?</summary>
+                    <p>Yes: pressure loss versus flow rate, K coefficient, velocities, flow distribution and discharge directions, from your CAD files (STEP). The protocol is set and validated on a first model, then applied identically to the next ones so that your products remain comparable. Why the definition of K matters: <a href="/en/notes/pressure-loss-coefficient-k/">the note on the K coefficient</a>.</p>
+                </details>
+                <details>
+                    <summary>Does my data stay confidential?</summary>
+                    <p>Yes. I sign a non-disclosure agreement if you wish, your data is used only for your study, and it is deleted at the end of the project on request. If your security policy requires it, we decide together where the simulations run.</p>
+                </details>
+                <details>
+                    <summary>What language are the reports in?</summary>
+                    <p>English or French, your choice.</p>
+                </details>
+                <details>
+                    <summary>What if my problem is outside your scope?</summary>
+                    <p>I tell you at the scoping stage. A quick “this isn't for me” is better than a badly run study.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="contact-grille">
+            <div class="contact-texte">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>A project on hold, a workload peak, simulation skills to add to your team? Describe the need in a few lines: I will reply quickly, including to tell you if the topic is outside my scope.</p>
+                <div class="actions">
+                    <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
+                </div>
+            </div>
+            <div class="contact-infos">
+                <dl class="contact-direct">
+                    <div>
+                    <dt>E-mail</dt>
+                    <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copy</button></dd>
+                </div>
+                    <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:+33770290822">+33 7 70 29 08 22</a></dd>
+                </div>
+                </dl>
+                <dl class="contact-second">
+                    <div>
+                    <dt>Brochure</dt>
+                    <dd><a href="/assets/plaquette-lumantis-en.pdf" download>One-page PDF</a></dd>
+                </div>
+                    <div>
+                    <dt>Area covered</dt>
+                    <dd>Paris region and remote</dd>
+                </div>
+                    <div>
+                    <dt>Response</dt>
+                    <dd>Quick, for every request</dd>
+                </div>
+                </dl>
+                </div>
+            <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
+        </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script type="application/json" id="donnees-coupe">{"nx":120,"nz":45,"lx":12.0,"lz":4.5,"t0":10.0,"pas":0.1,"grilles":{"hiver":"UFRYXFtaWlpZWFhYWVpaXF1dXl9eXl1dXVxaWVlZWltbXV1dXl9fXl5fYmNiYmJiY2RjYmJiY2RjYmJiYmNiYV9fX2BfXl5eX2BfX19fYGJiYmJiYmNiYF9fX15eXl5eXl5dXV1eXl9eXl5eXmBgX15eX2BgXFVRWl9laGZkYmFfX19fYGFhYmNkZGRkZGRjY2NiYWFgYWFhYmJjY2RkZWVmZmdnZ2doaGhoaGhoaGhoaGhoaGhnZ2ZmZmdmZmZmZmZmZmZmZ2dnZ2dnZ2dnZmZmZmZmZmVkZGRkZGRkZGRkZGRkZWZlZWVmZmZmZF9cZWpyc3BtamhnZmZmZ2doaWlqampqampqaWloZ2dnZ2dnaGhoaWpqa2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGtra2tra2tra2tra2tra2tra2tra2xsbGxtbGlnbXJ6e3Zyb2xra2tsbG1tbm5ubm5vbm5ubW1sbGxsa2xsbGxtbW1ubm9vb29wcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9wcHBwcG9wcHBwcHBwcHBwcHBwcHBwcG9vb29vb25vb29vb29vb29vb29vcHBwcXJycnFwcnd/f3l1cnBwcHBwcXFxcnJycnJycnJxcXBwcHBwcHBwcHBxcXFxcnJyc3Nzc3N0dHR0dHRzc3Nzc3Nzc3NzcnJycnJycnJycnJzc3Nzc3Nzc3Nzc3Nzc3Nzc3NycnJycnJycnJzc3Nzc3NzdHR0dHR1dXZ2d3h5dnqBgXt2dXR0dHR1dXV1dXV2dnZ2dXV1dXV0dHRzc3N0dHR0dXV1dXV1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dXV1dXV1dXV1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXZ2dnZ1dnZ2dnZ2dnZ2dnZ3d3h5eXp7fH5/d3uBgXt3dnZ2dnd3d3h4eHh5eXl5eHh4eHd3dnZ2dnd2dnZ2d3d3eHh4eHh4eXl5eXh5eXh4eHh4eHh4eHh4eHh4eHd4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh5eXl6enl6enp7e31+f4CCeXyBgn16eXl6enp6enp6ent7e3t7e3p6enp6enp5eXp5eXp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp7e3t7e3t7e3t8fn+AgYKEe36Cg397e3t7e3t7e3x8fX19fX59fX19fHx8fHx7e3t7e3t7e3t8fHx8fHx8fHx8fHx8fHx8fHx8fHx8e3t7e3t7e3t7e3x8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fX1+f4CBgoODe36DhIF/fXx9fX5/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f35+fn5+fn5+fn+AgIGCg4OEe3+EhYOAf39/f39/f3+AgICAgICAgICAgICAgICAgICAgICAf3+AgICAgICAgICAgICAgICAgICAgICAf39/f4B/f3+AgICAgICAgICAgICAgICAf39/gIB/f39/gICAgICAgICAgIB/f39/f39/gICBgoODhISEfYGGh4WDgICAf4CAgICAgICBgYGCgoKCg4OCgoKCgoKBgYGBgYGBgYCAgICAgICAgICAgICAgICAgICAgICAgICAgIGBgYGBgYCAgICAgICAgICAgICAgICAgICAgICAgICAgIGBgYGBgYGBgYGBgYKDg4SFhYWFf4KHiYeFg4GAgICAgIGCg4SEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEg4ODg4ODg4ODg4OEhISEhISEhIOCgoKCgoKCg4OEhYaGhoaFgIOJiomGhISCgYGCg4SEhISEhISEhISFhYWFhYSFhYWFhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEg4ODg4OEhISFh4eIh4aFgYWKi4qIhYWEhISEhISEhISEhISEhISFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSEhISEhISFhYWFhYSFhYWFhYSEhISEhISEhISEhISEhISEhISEhISEhISEhISEhIWFhYWFhYWFhISEhISEhISEhYWHiYmJiYaFgoWLjYqJh4WFhISEhISEhISEhYWFhYWFhYWFhYWFhoaGhoaFhYaFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYaGhoaGhoeHh4eHiIiJiYqKioeFhIaLjouKiYeFhYSEhISEhYWFhYWFhoeHiIiIiYmJiYmJiYmJiYmIiIiIiIiIh4eHh4eHh4eIiIiIiIiIiIiIiIiHh4eHh4eHhoaGhoaGhoaGhoaGhoaGhoaGhoeHh4iIiIiJiYmJiYmJiYmJiYmJiYmJiouOjImGhYiMjo2KiYmGhYWFhYWFhYWFh4iJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJioqJiYmJioqKio2Qj4uJhYiMjo6LiomIhYWFhYWFhoeJiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqJiYmJiYmJiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKjI+SkYyKhYiNjo6MioqJiIeGhoaIiYmJiYmKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqMjpGUk46KhomNjo6Oi4qKiYmJiYmJiYmJioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4yMjY2NjY2NjY2NjIyLjI2OkJOWlI+LhomOjo6OjYqKiomJiYmJioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi4uMjI2Njo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pk5WYlpGOiIqOjo6OjoyKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4uMjIyNjY2Ojo6Ojo6Ojo6Ojo+Pjo6Ojo6Ojo6Ojo6Pj4+SlJeZl5KPiYuOjo6Ojo2KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqLi4uLjIyMjY2NjY2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj5GTlpiamJOPioyOjo6Ojo6MioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKi4yMjY2NjY2NjY2MjIyMjY2NjY2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+Pj4+QkJCQkJCQkI+Pj4+PkZOUl5mcmZSQiouOjo6Ojo6OjIqKioqKioqKioqKioqKioqKioqKioqKioqKi4yOjo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Pj4+Pjo+Pj4+Pj4+Pj4+Pj4+QkJGRkpKSk5OTk5OTk5OTk5OSkpKTk5SWmZmcmZWTioyOjo6Ojo6Ojo2LioqKioqKioqLi4uLi4qKioqKioqLjI2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+Pj4+QkJGSkpOTk5OTk5OTk5OTk5OTk5OTk5OTk5OUlJaYmZmcmZWUio2Ojo6Ojo6Ojo6Ojo2NjY2Njo6Ojo6Ojo6Ojo2NjY6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+PkJCQkZKSk5OTk5OTk5OTk5OUlJSUlJSUlJSUlJSUlJSUlJSUlZiYmZmamZWUio2Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Pj4+Pjo+Pj4+Pj4+Pj4+QkJGSkpOTk5OTk5OTk5OTlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJWWmJiZmZmZmJaUio6Oj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+Pj4+QkZGSk5OTk5OTk5OTk5SUlJSUlJSUlJSUlJSUlZWVlpaWl5eXl5eYmJiXl5eXl5iYmJiZmZmZmJaUjI6Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo+Pj4+Pj4+PkJGSkpOTk5OTk5OTlJSUlJSUlJSUlJSUlZWVlZaXl5eXl5iYmJiYmJiYmJiYmJiYmJiYmJiYmZmZmZqamZaUjo+QkZKSk5OTk5KSkpKRkZCQj4+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+Pj5CQkpKTk5OTk5OTlJSUlJSUlJSUlJWVlZaWl5eXmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmZmZmZmbnZ2dmpaUj5GTlZeYmZmZmZiXl5aVlJOSkY+Pj46Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+PkJGSk5OTk5OTk5SUlJSUlJSUlJWWlpeXl5iYmJiYmJiYmJiZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZm5ydnZ2dmpaUj5OXmp2foaGhoJ+enJuamJeVkpCPj4+Ojo6Ojo6Ojo6Ojo6Ojo6Oj4+Pj4+PkZKTk5OTk5OUlJSUlJSUlZWWlpeXmJiYmJiYmJiZmZmZmZmZmZmZmZmZmZmZmpqampqampubm5ubm5ubm5ycnJydnZ2dnZ2dm5eUkJWcoKSnqKmop6WkoqCenJqYlZGPj4+Pj4+Pj4+Pj4+Pjo6Pj4+Pj4+PkJKTk5OTlJSUlJSUlJSVlpeXmJiYmJiYmJiZmZmZmZmZmZqam5ubm5ycnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2enp6dnJeUjpmiqKyvsLCwrqyqqKWjoZ6cmJSSkZGQkJCPj4+Pj4+Pj4+Pj4+Pj5CSk5OTlJSUlJSUlZaWl5iYmJiYmZmZmZmZmpqam5ucnJydnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnp2dnZ2dnp6dnZ2dnp6enp6dnJeUk6KtsrW3uLi3tbKvraqopaOgnZmWlZWUlJSTk5KSkpGRkZGRkZGSk5OUlJSUlJWVlpeYmJiYmZmZmZmampucnJydnZ2dnZ2dnZ2dnp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6fnZeUsbe7vb+/wMC+u7e0sa+sqqeloqCenJuamZiXl5aWlpaVlZWVlZWVlZWVlpeXmJiYmZmZmpqbm5ycnZ2dnZ2enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6en6GinpeUwcLDw8PDw8PDwsC+vLm1s7Cuq6mnpqSioaCfnp2cnJuampqZmZmZmZmampqbm5ucnJ2dnZ6enp6enp+fn6CgoKCgoaGhoaGioqKioqKioqKioqKioqKioqKhoaGhoKCgoJ+fnp6enp6enp6enp6enp6foqKinpeUw8PDw8PDw8PDw8PDw8LBwL68ube0srCurKqpp6alpKOjoqKhoKCgn5+fn5+fn6CgoKChoaGhoqKjoqKio6Ojo6Ojo6Ojo6Ojo6Ojo6OjoqKioqKioqKioqKioqKioqKioqKioqKhoJ+fnp6enp6enqCioqKin5eRwsPDw8PDw8PDw8PDw8PDw8PDwsHAv727ube2tLOysa+urayrqqqpqKiop6enpqampqempqampqanpqampqenpqampqampqalpaalpKSko6Ojo6Ojo6Ojo6OjoqKioqKioqKioqKioqKioqGhoKChoqKioqKin5WPuL7AwsLDw8PDw8PDw8PDw8PDw8PDw8PDwsHAwcC/vr28urm4t7a1tLOysbGwr6+urq2traysrKurq6uqqqqqqampqaioqKiop6enp6enp6empqWko6Ojo6Ojo6KioqKioqKioqKioqKioqKioqKioqKioqKinZGKjJqnsLe8wMHCw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwsLCwcHAv728u7m4uLe2trSzs7KysrGxr66urq6urq2trKysq6mpqaioqKinp6enp6enp6Wjo6OjoqKioqKioqKhoqKioqGhoaKioqGhoaKhoZ+fmIuBa3qPnaautLi8v8HCwsPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8HBwMDAv7++vLu6ubi3tra1tLOysbGxsbCwrq2trKysrKqoqKioqKenp6empaOjo6KioqKhoaGgoJ+enp6enp2dnJycm5ubmpqYlpSTi3xyZHSKmKGnq6+zt7q9v8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwsLAvLu7u7q4t7a2trSysrGxsa+traysrKypqKiop6enpqOjo6OjoqKgn56enp6enZuampmZmZmZmJaVlZSSkY+MiYeFfGxi","ete":"cG9sbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxra2tra2tra2traGdnZ2ZmZmZmZmZmZmZmZ2dnZ2dnZ2dnZ2dnZ2dnZ2doamtra2tra2tra2tra2tra2tsbGxsbGxsbGxsbGxscHBsbGxsbGxsbGxsbGxsbGxsbGxsbGxtbWxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsa2tra2tra2tqaGdnZmZmZmZmZmZmZmZmZ2dnZ2dnZ2dnZ2hoaWlqamtra2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxscHBtbGxsbGxsbGxsbGxtbm5ubm9vb3BwcHBwb29tbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGtra2tpZ2dmZmZmZWRkZWZmZmZnZ2dnZ2doaWpqa2tra2tra2tsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxscHBubGxsbGxsbG1ub3BwcHBwcHBwcHBwcHBwcHBwbm1sbGxsbGxsbGxsbGxsbGxsbGxsbGxra2pnZ2dmZmZkYmJiZWZmZmZnZ2hpamtra2tra2xsbGxsbGxsbG1tbGxtbm5ubm5ubm1ubm5ubW1ubm5tbG1sbGxtcHBvbGxsbG1vcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9tbGxsbGxsbGxsbGxsbGxsbGxra2tra2hnZmZmZGNiYmJkZmZmZ2doamtra2xsbGxsbG1sbW5ub29vb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwb29wcHBwbm5vcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbmxsbGxsbGxsbGxsbGxsbGxra2traGdmZmRiYmJiY2VmZ2dnaGprbGxsbG1tbm9wcHBvcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sbGxsbGxsbGxsbGxsa2tra2poZ2ZlY2JiYmJiZWZmZ2hqa2tsbG5vb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBxcXFxcXFxcXFxcHBwcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbm1sbGxsbGxtbGxra2tramhnZmRiYmJiYmJkZmdnaGprbGxtb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBxcXFxcXFxcXFxcXBwcXFxcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBvb29vcHBwbWxra2tpZ2ZmY2JiYmJiYmRmZ2hqa2xtb3BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwbWxra2hnZmVjYmJiYmJiZGZoaWtrbG9wcHBwcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBubGtraWdmZWJiYmJiYmJkZmdpa2xtb3BwcXFxcXFxcXFxcXFxcXFxcXFxcXFwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sa2tpZ2ZkYmJhYWJiYmRmZ2prbG5wcHFxcXJzdHR0dHV1dXRzcnFxcXFxcXFwcHBwcHBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxcnFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG1sa2hnZWNhYWBhYWJjZWZoamxtb3BxcXJzdHV1dXV1dXV1dXV1dXV0cnFxcXFwcHBwcHBwcHBwcHBwcHBwcXFxcXFxcXFxcXFxcXFxdHJxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBvbWxqZ2ZkYWBeXV5gYmJlZ2lrbG5wcXFydHV1dXV1dXV1dXV1dnZ1dXV1dXRycXFxcXFxcXBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxdXRxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcG9sa2pnZWNhX11dXV5hYmVnaWtsbnBxcnR1dXV1dXZ1dXV1dXZ2dnZ2dnZ1dXV1dHJxcXFxcXBwcHBwcHBwcHBwcHFxcXFxcXFxcXFxcXFxdXVycXFwcHBwcXFxcXFxcXFxcXFxcXFxcXFxcHBwcHBwcHBwcHBwcGxqaWdlYmFeXV1dX2FiZWdpa21vcHJ0dXV1dXZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXVzcnFxcXFwcHBwcHBwcHBwcHBxcXFxcXFxcXBwcXFxdXVzcXFxcXFxcXFxcXFxcnJycnJycXFxcXFxcXFxcXFxcXFwcHBvbGpnZmRiYF5cXF1eYWJlaGpsbnBxc3V1dXV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXNxcXFxcXBwcHBwcHBwcHBwcHBwcHBwcHBwcHFzdXV0cXJzc3NzdHR0dHV1dXV1dXV1dXV1dHRzc3NycnFxcXBwcG9samdlYmBfXV1cXF1gYmVoa2xucHN1dXV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnV1dXV1c3FxcXFwcHBwcHBwcHBwcHBwcHBwcHBwcHJ1dnV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXRycXBwbmxqZ2RhX11dXFxcXWBjZWhrbm9xdHV2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXBwcHBwcHBwcHBwcHBwcHBvcHJ1dnV1dXV1dXZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRxcHBua2lmY2BeXFxbXF1dYGJlaGtucXN1dXZ2d3h5enp6eXh2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHJxcXFxcHBwcHBwcHBwcHBwcHBvcHJ1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXJwbm1qZ2RhX11bWVlaXF5gY2ZpbG9xdHZ2d3l6enp6enp6enp6eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV0cnFxcXFwcHBwcHBwcHBwcHBucHJ1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV1cnBvbGllYl9dW1pZWFlcXmFkZ2pucXN0dnh5enp6enp6enp6enp6enl3dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXFwcHBwcHBwcHBtcHN1dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dXRycG5raGRiX1xaWVhYWVxeYWVobG9ydHZ3eXp6enp6enp6enp6enp6enp6eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHJxcXFxcHBwcHBwcG9tcHN1eHZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHFwbWpmY2FeW1lYWFhZXF9iZmltcHN1d3l6enp6enp6enp6enp6enp6enp6enp4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXV0cnFxcXFxcHBwcG5tcHN1end2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXVycW9saWViX1xaWFhYWFldYGRna25xdHZ4enp7e3t7e3t7e3p6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dXV1dXRycXFxcXBwcG1tcHN1end2dnZ2dnZ2dnZ2d3h5enp6enh2dnV1dXNwbWpoZGBdWlhXVldYWV1hZWlscHN1eHp7e3x9fX59fHt7e3t7enp6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dXV1dHNxcXFwcGxtcHN1enl2dnZ2dnZ2dnd5enp6enp6enp2dnV1cnBtaWZjX1xZVlRTVVhaXWJmam1xdHd5e3x9fn9/f39/f399e3t7e3p6enp6enp6enp6enp6enp6enl4d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnV1dXV0cnFwcG1scHR1enp2dnZ2dnZ2d3p6enp6enp6enh2dXRxb21oZGFdWldVU1NVWVteY2dsb3J2eXt8fn9/f39/f4B/f39/fnx7e3t7e3p6enp6enp6enp6enp6enp6enp5eHh3d3Z2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ1dHJxcG5scHR1enp3dnZ2dnZ3enp6enp6enp6eHZ1c3BtamdiXltYVVNTU1VZXWFlam5ydXh7fH5/f39/f39/gICAgH9/f39+fHt7e3t7e3p6enp6enp6enp6enp6enp6enp6enp6eXl5eHh3d3d3d3Z2dnd3d3d2dnVycXBtcHR1enp3dnV1dnd6enp6enp6enp3dXRxbmtnY2BcWFZTU1NUVlpeY2hscXV4e31/f4CAgYCAgICAgICAgIB/f39/f39+fHt7e3t7e3t7e3t6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6eXd1c3FwcXV2enp4dnV1dnh6enp6enl6eXZ1c29saWVhXFlWVFNSU1VYW2Blam5zd3p9f4CBg4OEhIODg4GAgICAgICAgIB/f39/f39+fXx7e3t7e3t7e3t7e3t7e3t7e3t7e3t6enp6enp6enp6enp6enp7e3t7enp4dXJxcnZ4enl4dXRzdHV2dnZ2dXV1c3FvbGlmYl5ZVlNRUlJTVlpfY2dscXZ5fX+BgoSEhISEhISEhISCgICAgICAgICAgH9/f39/f39/f35+fX18fHx8e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3x8fHx7eHVyc3h6e3l2dHFwb29vb29vb25tbGpoZGFdWVVSUE9PUVRYXWJnbHB1eX1/goOEhYWFhYWFhYSEhISEhIKBgICAgICAgICAgIB/f39/f39/f39/f39/f39/f35+fn5+fn5+fn5+fn5+fn5+fn5+fn5/f39/f39+fHl2dnp7fXl1cW1raWhoZ2dnZ2ZmZWNgXVhUUU9OTlFTV1xgZmxxdXl9gIKEhYeHiIiIiIeGhYWFhYSEhISEhIOCgYGAgICAgICAgICAgICAgICAgICAgICAgICAgH9/f39/f39/f39/f39/f39/f3+AgICAgICAf3x5eXx+fnhybWhlY2FgYGBfX19eXl1bV1JOTk5PUVZbYGVqcHV5fYCDhYaIiYmJiYmJiYmJh4WFhYWFhYSEhISEhISEg4ODgoKCgoKCgoGBgYGBgYGBgICAgICAgICAgICAgICAgICAgICAgICAgICAgYGBgoKCgX98fH9/gHduaGJfXFtZWVhYWFhYWFdXVE9MTlFVWl9lam90eX2BhIaIiYqKiouKioqKiomJiYmHhoWFhYWFhYWFhYWFhISEhISEhISEhISEhISEhISEhISEhISEhISEhIODg4ODg4ODg4ODg4OEhISEhISEhISEhIJ/f4CBhHJmYFxYVlRSUVFRUVFRUlNUVVNSVVtgZmtxdnt/goWIiouMjY2Njo6OjYyLioqKiomJiYmIiIeHhoaGhoaGhoaGhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSCgYSEbGBZVlRRT05MS0tKS0tLTVBUWVteY2luc3h9gYWHioyNjo+Pj4+Pj4+Pjo6OjYyLioqKioqKiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiYmJiYeFhIWGT0xKSUhHRkZFRUZHSUtOUlZcYmhscHZ7f4OHioyOj5CRkpKTk5OSkZCPj4+Pjo6OjY2MjIyLi4uLi4uLioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqIh4mJR0ZFRUVFRkdISk5RVFhdYWZrcXZ7f4OHio2PkZKTlJSVlJSUlJSUk5OTkpGQj4+Pj4+Pjo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo6Ojo2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY6Ojo2KiouMSklJSUtMT1FUWFxhZmtwdXl+goeKjZCSk5WWlpeXl5iYl5eXl5eWlZSUlJSTk5OSkpKSkpGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkJCQkJCQkJCQkJCQkJCQkJGRkZGRkZGRkZCOjo+QZGFgYGJlZ2ptcXV5fYKGiYyQkpWXmZqbm5ycnJycnJybm5qamZmZmJeXlpaWlpWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWUlJWVk5CNiomIiImLjpCTlpianJ2eoKGioqKioqKioqGhoJ+fn56enZ2cnJubmpqampqampqZmZmZmZmZmZmZmZmZmZmZmpqZmZmZmpqampqampqampqampqampqampqam5uampqampqampqampqam5ubm5ubm5ubm5ycurexrKilpaWoqaqsra6vsLCwsK+vrq2sq6qpqKinp6alpaSjo6OioaGhoaGhoaKioqKioqOjo6Ojo6Ojo6Ojo6Ojo6Ojo6OkpKSkpKWlpaWlpaWlpaWlpaWlpaWlpaampqWlpaWlpaWlpqampqWlpaWlpaanpqWlw8PCwLu5ubm6vMDAwMDBwcDAvbq6t7a0sbGwrqysrKyrqqinp6enp6enp6enp6epq6urq6usrKysrKysrKysrKysrKysrKysrKysrKysrbCwsLCwsLCwsLCwsLCwsLGxsbCwsLCwsLCwsbGxsbCwsLCwsLCwsK2s"}}</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lumantis-sim.github.io/assets/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "image": "https://lumantis-sim.github.io/assets/partage-en.png",
+      "description": "CFD simulation as extra capacity for engineering firms and manufacturers: meshing, simulation, verification, reports in English or French.",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22",
+      "founder": {
+        "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Montesson",
+        "postalCode": "78360",
+        "addressRegion": "Île-de-France",
+        "addressCountry": "FR"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Île-de-France"
+        },
+        {
+          "@type": "Country",
+          "name": "France"
+        }
+      ],
+      "knowsLanguage": [
+        "fr",
+        "en"
+      ],
+      "serviceType": [
+        "CFD study",
+        "Airflow simulation of rooms and warehouses",
+        "Airflow characterisation of grilles and air diffusers",
+        "Thermal and cooling simulation",
+        "CFD subcontracting for engineering firms",
+        "Review and verification of CFD calculations"
+      ],
+      "knowsAbout": [
+        "CFD simulation",
+        "OpenFOAM",
+        "Meshing",
+        "HVAC airflow",
+        "Pressure loss",
+        "Building thermal analysis",
+        "Heat transfer",
+        "Verification and validation",
+        "Numerical uncertainty",
+        "Compressible flows",
+        "Free-surface flows",
+        "Combustion",
+        "Python",
+        "C++"
+      ],
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "SIRET",
+        "value": "10544809600013"
+      },
+      "sameAs": [
+        "https://github.com/lumantis-sim"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "jobTitle": "Independent CFD engineer",
+      "worksFor": {
+        "@id": "https://lumantis-sim.github.io/#lumantis"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "ISAE-ENSMA",
+        "url": "https://www.ensma.fr"
+      },
+      "knowsLanguage": [
+        "fr",
+        "en"
+      ],
+      "knowsAbout": [
+        "CFD",
+        "OpenFOAM",
+        "Heat transfer"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lumantis-sim.github.io/#site",
+      "url": "https://lumantis-sim.github.io/en/",
+      "name": "Lumantis",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://lumantis-sim.github.io/#lumantis"
+      }
+    }
+  ]
+}
+</script>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
