@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/hero/coupe_ete.webp" as="image" imagesrcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" imagesizes="(max-width: 1180px) 94vw, 1100px">
+<link rel="preload" href="/hero/coupe_ete.webp" as="image" imagesrcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" imagesizes="(min-width: 1024px) 56vw, 94vw">
 
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
@@ -78,6 +78,8 @@
 
     <section class="accueil" aria-labelledby="titre-accueil">
         <div class="conteneur">
+            <div class="accueil-grille">
+            <div class="accueil-texte">
             <h1 id="titre-accueil">CFD simulation, as extra capacity for your engineering team</h1>
             <p class="chapeau">I am an independent engineer, trained at ISAE-ENSMA. I run your fluid flow, heat transfer and HVAC airflow simulations, from meshing to the final report, for engineering firms and manufacturers who need to absorb a workload peak, add simulation skills to their team, or have a calculation checked.</p>
             <div class="actions">
@@ -91,6 +93,8 @@
             </ul>
             <p class="precision">Based in Montesson, near Paris. I work across the Paris region and remotely, and I reply quickly to every request.</p>
 
+            </div>
+
             <figure class="sonde" id="sonde">
                 <div class="sonde-tete">
                     <p class="sonde-titre">An example: vertical section through a storage room<span>Taken from the case study below (fictitious case): 12 m long, 4.5 m high, set point 22 ± 3 °C</span></p>
@@ -103,8 +107,8 @@
                     <div class="champ" id="champ" tabindex="0" role="img"
                          aria-label="Vertical section of the room in summer: the cold air jet supplied at high level drops towards the floor, warm air stays under the roof."
                          aria-describedby="sonde-aide">
-                        <img data-saison="ete" src="/hero/coupe_ete.webp" srcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
-                        <img data-saison="hiver" src="/hero/coupe_hiver.webp" srcset="/hero/coupe_hiver-800.webp 800w, /hero/coupe_hiver-1200.webp 1200w, /hero/coupe_hiver.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
+                        <img data-saison="ete" src="/hero/coupe_ete.webp" srcset="/hero/coupe_ete-800.webp 800w, /hero/coupe_ete-1200.webp 1200w, /hero/coupe_ete.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+                        <img data-saison="hiver" src="/hero/coupe_hiver.webp" srcset="/hero/coupe_hiver-800.webp 800w, /hero/coupe_hiver-1200.webp 1200w, /hero/coupe_hiver.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
                         <span class="bouche bouche-souf" aria-hidden="true"></span>
                         <span class="bouche bouche-rep" aria-hidden="true"></span>
                         <span class="repere repere-souf" aria-hidden="true">supply</span>
@@ -135,9 +139,11 @@
                 </figcaption>
             </figure>
         </div>
+        </div>
     </section>
 
-    <section class="section" id="prestations" aria-labelledby="titre-prestations">
+    <section class="section section-bandes" id="prestations" aria-labelledby="titre-prestations">
+        <div class="bande fond-ivoire">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-prestations">What I take on</h2>
@@ -145,7 +151,8 @@
             </div>
             <div class="blocs">
                 <article class="bloc">
-                    <h3>Preparation and meshing</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.1</span>
+                        <h3>Preparation and meshing</h3></div>
                     <p>The long part of the job, the part that does not need your domain expertise.</p>
                     <ul>
                         <li>Geometry clean-up and simplification</li>
@@ -155,7 +162,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Simulation and post-processing</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.2</span>
+                        <h3>Simulation and post-processing</h3></div>
                     <p>The full workflow, from launching the simulation to the report.</p>
                     <ul>
                         <li>Steady and transient simulations, run in parallel on compute servers</li>
@@ -165,7 +173,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Automation and development</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.3</span>
+                        <h3>Automation and development</h3></div>
                     <p>Time savings you reuse on every following project.</p>
                     <ul>
                         <li>Python post-processing pipelines</li>
@@ -175,7 +184,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Review and verification</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.4</span>
+                        <h3>Review and verification</h3></div>
                     <p>An independent look at an existing calculation, yours or a contractor's.</p>
                     <ul>
                         <li>Case setup and boundary conditions</li>
@@ -185,6 +195,11 @@
                     </ul>
                 </article>
             </div>
+        </div>
+        </div>
+
+        <div class="bande fond-brume" id="prestations-domaines">
+        <div class="conteneur">
             <dl class="domaines">
                 <div>
                     <dt>Compressible flows</dt>
@@ -237,52 +252,42 @@
                 <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
             </ul>
         </div>
+        </div>
+    
     </section>
 
-    <section class="section" id="demonstration" aria-labelledby="titre-demo">
-        <div class="conteneur">
-            <div class="section-tete">
+    <section class="section section-bandes" id="demonstration" aria-labelledby="titre-demo">
+        <div class="bande cas-bandeau fond-nuit-2">
+            <div class="conteneur">
+                <div class="section-tete">
                 <h2 id="titre-demo">Case study: a storage room, summer and winter</h2>
                 <p>To show what a study delivers, I carried out a case from start to finish, as I would for a client: a storage room where the air must stay between 19 and 25&nbsp;°C. The dimensions and conditions are illustrative; the approach, the checks and the report are those of a real study. Figures and videos are labelled in French.</p>
-                <span class="etiquette">Fictitious case, illustrative data</span>
             </div>
-            <div class="cas">
-                <dl class="fiche">
+                <p class="cas-mention">Fictitious case, illustrative data</p>
+                <dl class="cas-chiffres">
                     <div>
-                        <dt>Context</dt>
-                        <dd>Room of 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4.5&nbsp;m, two rows of racks on three levels, high-level supply, low-level return, 5&nbsp;air changes per hour. Set point: 22&nbsp;±&nbsp;3&nbsp;°C where the air meets the products.</dd>
+                        <dt>63,360</dt>
+                        <dd>cells</dd>
                     </div>
                     <div>
-                        <dt>Questions</dt>
-                        <dd>Does the air around the racks stay within range, in summer and in winter? Where should the temperature mapping probes go? How long does it take to get back within range after the air handling unit stops?</dd>
+                        <dt>0.8%</dt>
+                        <dd>energy balance closed to within this margin</dd>
                     </div>
                     <div>
-                        <dt>Method</dt>
-                        <dd>OpenFOAM, transient buoyant flow, 63,360 cells, wall and supply conditions specific to each season. Stability of 18 virtual probes checked, energy balance closed to within 0.8%.</dd>
+                        <dt>7&nbsp;°C</dt>
+                        <dd>difference between floor and ceiling, in winter</dd>
                     </div>
                     <div>
-                        <dt>Results</dt>
-                        <dd>
-                            <ul class="resultats">
-                                <li>Summer: <strong>all the air</strong> around the racks stays within range; heat builds up under the roof.</li>
-                                <li>Winter: <strong>10%</strong> of the air around the racks is out of range, with a <strong>7&nbsp;°C</strong> difference between floor and ceiling.</li>
-                                <li>The return air stays at <strong>21.9&nbsp;°C</strong>, so a controller based on the return air cannot see this gap.</li>
-                                <li>After a restart, <strong>90 to 100%</strong> of the air around the racks is back within range in 15&nbsp;min.</li>
-                            </ul>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>What the study delivers</dt>
-                        <dd>The two probe locations to watch first during temperature mapping, and options to test before any works: blowing the warm winter air downwards, limiting heat gain through the roof in summer.</dd>
-                    </div>
-                    <div>
-                        <dt>Deliverable</dt>
-                        <dd>A 9-page report, two videos and a debrief meeting.</dd>
+                        <dt>90 to 100%</dt>
+                        <dd>of the air around the racks back within range 15&nbsp;min after a restart</dd>
                     </div>
                 </dl>
+            </div>
+        </div>
 
-                <div class="cas-visuel">
-                    <div class="onglets" role="tablist" aria-label="Case study results">
+        <div class="bande cas-visuel fond-blanc">
+            <div class="conteneur">
+                <div class="onglets" role="tablist" aria-label="Case study results">
                         <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Winter</button>
                         <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Summer</button>
                         <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Out-of-range zones</button>
@@ -349,16 +354,53 @@
                             </figure>
                         </div>
                     </div>
-                </div>
             </div>
-            <div class="cas-suite">
+        </div>
+
+        <div class="bande cas-rubriques fond-blanc">
+            <div class="conteneur">
+                <dl class="fiche">
+                    <div>
+                        <dt>Context</dt>
+                        <dd>Room of 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4.5&nbsp;m, two rows of racks on three levels, high-level supply, low-level return, 5&nbsp;air changes per hour. Set point: 22&nbsp;±&nbsp;3&nbsp;°C where the air meets the products.</dd>
+                    </div>
+                    <div>
+                        <dt>Questions</dt>
+                        <dd>Does the air around the racks stay within range, in summer and in winter? Where should the temperature mapping probes go? How long does it take to get back within range after the air handling unit stops?</dd>
+                    </div>
+                    <div>
+                        <dt>Method</dt>
+                        <dd>OpenFOAM, transient buoyant flow, 63,360 cells, wall and supply conditions specific to each season. Stability of 18 virtual probes checked, energy balance closed to within 0.8%.</dd>
+                    </div>
+                    <div>
+                        <dt>Results</dt>
+                        <dd>
+                            <ul class="resultats">
+                                <li>Summer: <strong>all the air</strong> around the racks stays within range; heat builds up under the roof.</li>
+                                <li>Winter: <strong>10%</strong> of the air around the racks is out of range, with a <strong>7&nbsp;°C</strong> difference between floor and ceiling.</li>
+                                <li>The return air stays at <strong>21.9&nbsp;°C</strong>, so a controller based on the return air cannot see this gap.</li>
+                                <li>After a restart, <strong>90 to 100%</strong> of the air around the racks is back within range in 15&nbsp;min.</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>What the study delivers</dt>
+                        <dd>The two probe locations to watch first during temperature mapping, and options to test before any works: blowing the warm winter air downwards, limiting heat gain through the roof in summer.</dd>
+                    </div>
+                    <div>
+                        <dt>Deliverable</dt>
+                        <dd>A 9-page report, two videos and a debrief meeting.</dd>
+                    </div>
+                </dl>
+                <div class="cas-suite">
                 <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Case%20study%20report&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20receive%20the%20full%20report%20of%20the%20case%20study%20%28storage%20room%29.%0D%0A%0D%0ACompany%3A%0D%0APosition%3A%0D%0A">Request the full report</a>
                 <p>Assumptions, results per season, restart and quality checks: the report (in French) is sent to you by e-mail.</p>
+            </div>
             </div>
         </div>
     </section>
 
-    <section class="section" id="validation" aria-labelledby="titre-validation">
+    <section class="section fond-ivoire" id="validation" aria-labelledby="titre-validation">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-validation">Validation case: natural convection in a cavity</h2>
@@ -426,17 +468,26 @@
                     <p class="lecture-validation"><strong>How to read it.</strong> On heat transfer, the numerical uncertainty is 0.3% while the difference from the measurement is 14%: the mesh does not explain the gap, which most likely comes from the turbulence model. Only the core stratification still depends noticeably on the mesh, and the report says so. You get this level of interpretation in every one of my studies.</p>
                 </div>
             </div>
-            <figure class="figure-validation projet-media" data-vues>
-                <div class="planche-cadre projet-image libre">
-                    <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async"></picture>
-                </div>
-                <div class="vues" role="group" aria-label="Validation case figures">
-                    <button type="button" aria-pressed="true" data-src="/validation/champ.webp" data-srcset-v="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" data-wv="790" data-hv="1375" data-srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" data-w="1555" data-h="660" data-alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale">Fields</button>
-                    <button type="button" aria-pressed="false" data-src="/validation/profils.webp" data-srcset-v="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" data-wv="510" data-hv="1393" data-srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" data-w="1473" data-h="436" data-alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements">Comparison with measurements</button>
-                    <button type="button" aria-pressed="false" data-src="/validation/maillages.webp" data-srcset-v="/validation/maillages_v-480.webp 480w, /validation/maillages_v.webp 670w" data-wv="670" data-hv="1345" data-srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" data-w="1583" data-h="505" data-alt="The three meshes, refined towards the walls, and the first cell size">Meshes</button>
-                </div>
-                <figcaption class="invisible">Figures from the validation case report.</figcaption>
-            </figure>
+            <div class="validation-figures">
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="/validation/champ.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/validation/champ_v-480.webp 480w, /validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="/validation/champ.webp" srcset="/validation/champ-480.webp 480w, /validation/champ-640.webp 640w, /validation/champ-800.webp 800w, /validation/champ-1200.webp 1200w, /validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Temperature field and streamlines in the cavity, and velocity magnitude on a log scale" width="1555" height="660" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Temperature field and streamlines in the cavity, and velocity magnitude on a log scale.</figcaption>
+                </figure>
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="/validation/profils.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/validation/profils_v-480.webp 480w, /validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="/validation/profils.webp" srcset="/validation/profils-480.webp 480w, /validation/profils-640.webp 640w, /validation/profils-800.webp 800w, /validation/profils-1200.webp 1200w, /validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>Velocity and temperature at mid-height and local Nusselt number on the hot wall: three meshes compared with measurements.</figcaption>
+                </figure>
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="/validation/maillages.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <picture><source media="(max-width: 699px)" srcset="/validation/maillages_v-480.webp 480w, /validation/maillages_v.webp 670w" sizes="100vw" width="670" height="1345"><img src="/validation/maillages.webp" srcset="/validation/maillages-480.webp 480w, /validation/maillages-640.webp 640w, /validation/maillages-800.webp 800w, /validation/maillages-1200.webp 1200w, /validation/maillages.webp 1583w" sizes="(max-width: 1180px) 92vw, 1090px" alt="The three meshes, refined towards the walls, and the first cell size" width="1583" height="505" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption>The three meshes, refined towards the walls, and the first cell size.</figcaption>
+                </figure>
+            </div>
             <div class="cas-suite">
                 <a class="bouton bouton-clair" href="/en/nozzle-validation/">See a second validation case</a>
                 <p>The FDA benchmark nozzle, measured in five independent laboratories, reproduced with OpenFOAM: 3.7% difference from the measurements, against a 11.7% spread between the laboratories themselves.</p>
@@ -444,7 +495,8 @@
         </div>
     </section>
 
-    <section class="section" id="methode" aria-labelledby="titre-methode">
+    <section class="section section-bandes" id="methode" aria-labelledby="titre-methode">
+        <div class="bande fond-blanc">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-methode">How a study runs</h2>
@@ -472,6 +524,11 @@
                     <span class="engagement">Results in open formats</span>
                 </li>
             </ol>
+        </div>
+        </div>
+
+        <div class="bande fond-brume" id="methode-formats">
+        <div class="conteneur">
 
             <div class="formats">
                 <article class="format">
@@ -510,14 +567,16 @@
                 </div>
             </dl>
         </div>
+        </div>
+    
     </section>
 
-    <section class="section" id="apropos" aria-labelledby="titre-apropos">
+    <section class="section fond-ivoire" id="apropos" aria-labelledby="titre-apropos">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-apropos">The engineer behind Lumantis</h2>
             </div>
-            <div class="apropos">
+            <div class="apropos-grille">
                 <div class="apropos-texte">
                     <p>I am an engineering graduate of <strong>ISAE-ENSMA</strong> (mechanics, aerospace and energy engineering), with a specialised master's degree in turbulent and two-phase combustion.</p>
                     <p>My experience was built at the University of Ottawa, on OpenFOAM simulations of hydraulic flows run alongside LIF and PIV measurements, then during my final-year internship, in research on numerical methods for multi-material compressible flows.</p>
@@ -545,62 +604,53 @@
         </div>
     </section>
 
-    <section class="section" id="travaux" aria-labelledby="titre-travaux">
+    <section class="section fond-nuit" id="travaux" aria-labelledby="titre-travaux">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-travaux">Research work</h2>
                 <p>Simulations carried out in academic and research settings. They show a way of working, not commercial references.</p>
             </div>
-            <div class="projets">
-
-                <article class="projet">
-                    <div class="projet-media">
-                        <div class="projet-image">
-                            <img src="/travaux/onde_souffle.webp" alt="Pressure field of a blast wave simulated in 3D" width="541" height="542" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                    <div class="projet-texte">
-                        <ul class="mots">
-                            <li>OpenFOAM</li>
-                            <li>Compressible</li>
-                            <li>Python</li>
-                        </ul>
-                        <h3>Blast wave propagation</h3>
+            <div class="travaux-texte">
+                <div><h3>Blast wave propagation</h3>
                         <p>3D transient simulation of a charge detonation and the propagation of the resulting wave: compressible gas dynamics, overpressure fields and thermal effects. Automated Python post-processing.</p>
-                        <p class="cadre-travail">Student engineering project, ISAE-ENSMA</p>
-                    </div>
-                </article>
-
-                <article class="projet">
-                    <div class="projet-media" data-vues>
-                        <div class="projet-image">
-                            <img src="/travaux/impact_vague.webp" srcset="/travaux/impact_vague-480.webp 480w, /travaux/impact_vague-640.webp 640w, /travaux/impact_vague-800.webp 800w, /travaux/impact_vague.webp 1344w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 44vw, 524px" alt="Model of a wave hitting a structure" width="1344" height="773" loading="lazy" decoding="async">
-                        </div>
-                        <div class="vues" role="group" aria-label="Project images">
-                            <button type="button" aria-pressed="true" data-src="/travaux/impact_vague.webp" data-srcset="/travaux/impact_vague-480.webp 480w, /travaux/impact_vague-640.webp 640w, /travaux/impact_vague-800.webp 800w, /travaux/impact_vague.webp 1344w" data-alt="Model of a wave hitting a structure">Wave impact</button>
-                            <button type="button" aria-pressed="false" data-src="/travaux/goutte.webp" data-srcset="/travaux/goutte-480.webp 480w, /travaux/goutte-640.webp 640w, /travaux/goutte-800.webp 800w, /travaux/goutte.webp 1344w" data-alt="Droplet propagation dynamics">Droplet</button>
-                            <button type="button" aria-pressed="false" data-src="/travaux/sillage_obstacle.webp" data-srcset="/travaux/sillage_obstacle-480.webp 480w, /travaux/sillage_obstacle-640.webp 640w, /travaux/sillage_obstacle-800.webp 800w, /travaux/sillage_obstacle.webp 1344w" data-alt="Vortex formation in the wake of an obstacle">Obstacle wake</button>
-                        </div>
-                    </div>
-                    <div class="projet-texte">
-                        <ul class="mots">
-                            <li>Free surface</li>
-                            <li>Fluid–structure interaction</li>
-                            <li>LIF and PIV measurements</li>
-                        </ul>
-                        <h3>Hydrodynamics and free-surface flows</h3>
+                        <p class="cadre-travail">Student engineering project, ISAE-ENSMA</p></div>
+                <div><h3>Hydrodynamics and free-surface flows</h3>
                         <p>Numerical modelling of hydraulic flows: droplet dynamics, vortices in the wake of obstacles, wave impact on structures.</p>
                         <p>An LIF and PIV measurement campaign was run in parallel on the same topic, and I supported it: working on both the numerical and the experimental side changes the way you read a simulation result.</p>
-                        <p class="cadre-travail">Research work, University of Ottawa</p>
-                    </div>
-                </article>
+                        <p class="cadre-travail">Research work, University of Ottawa</p></div>
+            </div>
 
+            <div class="galerie">
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image libre" href="/travaux/onde_souffle.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/onde_souffle.webp" alt="Pressure field of a blast wave simulated in 3D" width="541" height="542" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Pressure field of a blast wave simulated in 3D.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/impact_vague.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/impact_vague.webp" srcset="/travaux/impact_vague-480.webp 480w, /travaux/impact_vague-640.webp 640w, /travaux/impact_vague-800.webp 800w, /travaux/impact_vague.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Model of a wave hitting a structure" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Model of a wave hitting a structure.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/goutte.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/goutte.webp" srcset="/travaux/goutte-480.webp 480w, /travaux/goutte-640.webp 640w, /travaux/goutte-800.webp 800w, /travaux/goutte.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Droplet propagation dynamics" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Droplet propagation dynamics.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="/travaux/sillage_obstacle.webp" target="_blank" rel="noopener" title="Open the full-size image">
+                        <img src="/travaux/sillage_obstacle.webp" srcset="/travaux/sillage_obstacle-480.webp 480w, /travaux/sillage_obstacle-640.webp 640w, /travaux/sillage_obstacle-800.webp 800w, /travaux/sillage_obstacle.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Vortex formation in the wake of an obstacle" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Vortex formation in the wake of an obstacle.</figcaption>
+                </figure>
             </div>
             <p class="avertissement">This work was carried out in an academic or research setting. Studies carried out for clients under non-disclosure agreements are not shown here.</p>
         </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="titre-questions">
+    <section class="section fond-blanc" id="questions" aria-labelledby="titre-questions">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-questions">Frequently asked questions</h2>
@@ -646,8 +696,9 @@
         </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="titre-contact">
-        <div class="conteneur contact">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="contact-grille">
             <div class="contact-texte">
                 <h2 id="titre-contact">Let's talk about your project</h2>
                 <p>A project on hold, a workload peak, simulation skills to add to your team? Describe the need in a few lines: I will reply quickly, including to tell you if the topic is outside my scope.</p>
@@ -655,29 +706,34 @@
                     <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=CFD%20study%20request&amp;body=Hello%2C%0D%0A%0D%0AContext%20%28installation%2C%20product%2C%20room%29%3A%0D%0A%0D%0AGoal%20of%20the%20study%3A%0D%0A%0D%0AAvailable%20data%20%28drawings%2C%20measurements%2C%20operating%20conditions%29%3A%0D%0A%0D%0ADeadline%3A%0D%0A%0D%0A">Send an e-mail</a>
                 </div>
             </div>
-            <dl class="coordonnees">
-                <div>
+            <div class="contact-infos">
+                <dl class="contact-direct">
+                    <div>
                     <dt>E-mail</dt>
                     <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copy</button></dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Phone</dt>
                     <dd><a href="tel:+33770290822">+33 7 70 29 08 22</a></dd>
                 </div>
-                <div>
+                </dl>
+                <dl class="contact-second">
+                    <div>
                     <dt>Brochure</dt>
                     <dd><a href="/assets/plaquette-lumantis-en.pdf" download>One-page PDF</a></dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Area covered</dt>
                     <dd>Paris region and remote</dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Response</dt>
                     <dd>Quick, for every request</dd>
                 </div>
-            </dl>
+                </dl>
+                </div>
             <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
+        </div>
         </div>
     </section>
 
