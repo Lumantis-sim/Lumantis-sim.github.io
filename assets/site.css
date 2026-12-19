@@ -1250,6 +1250,24 @@ figcaption a { color: inherit; }
     .autres-services { columns: 2; column-gap: clamp(32px, 4vw, 64px); }
     .autres-services li { break-inside: avoid; }
 }
+.fond-nuit .autres-services, .fond-nuit-2 .autres-services { border-top-color: var(--filet-sombre); }
+.fond-nuit .autres-services li, .fond-nuit-2 .autres-services li { border-bottom-color: var(--filet-sombre); }
+.fond-nuit .autres-services a, .fond-nuit-2 .autres-services a { color: var(--papier); }
+.fond-nuit .autres-services a:hover, .fond-nuit-2 .autres-services a:hover { color: var(--plaque); }
+.fond-nuit .autres-services a span, .fond-nuit-2 .autres-services a span { color: var(--brume); }
+.fond-nuit .services-titre, .fond-nuit-2 .services-titre { color: var(--papier); }
+.fond-nuit .index-liens, .fond-nuit-2 .index-liens { border-top-color: var(--filet-sombre); }
+.fond-nuit .index-liens li, .fond-nuit-2 .index-liens li { border-bottom-color: var(--filet-sombre); }
+.fond-nuit .index-liens a, .fond-nuit-2 .index-liens a { color: var(--papier); }
+.fond-nuit .index-liens a span, .fond-nuit-2 .index-liens a span { color: var(--brume); }
+.fond-nuit .fiche, .fond-nuit-2 .fiche { border-top-color: var(--filet-sombre); }
+.fond-nuit .fiche div, .fond-nuit-2 .fiche div { border-bottom-color: var(--filet-sombre); }
+.fond-nuit .fiche dt, .fond-nuit-2 .fiche dt { color: var(--papier); }
+.fond-nuit .fiche dd, .fond-nuit-2 .fiche dd { color: var(--brume); }
+.fond-nuit .texte, .fond-nuit-2 .texte { color: var(--brume); }
+.fond-nuit .texte strong, .fond-nuit-2 .texte strong { color: var(--papier); }
+.fond-nuit .mots, .fond-nuit-2 .mots { color: var(--brume); }
+.fond-nuit .engagement, .fond-nuit-2 .engagement { border-top-color: var(--filet-sombre); color: var(--brume); }
 
 .mots { margin: 0; padding: 0; list-style: none; color: var(--acier); font-size: 0.92rem; }
 .mots li { display: inline; }
