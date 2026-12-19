@@ -220,10 +220,10 @@
         return (1 - az) * ((1 - ax) * v(i0, k0) + ax * v(i1, k0)) + az * ((1 - ax) * v(i0, k1) + ax * v(i1, k1));
     }
     function texteTemperature(t) {
-        if (t >= 29) return '> 29 °C';
-        if (t < 15) return '< 15 °C';
+        if (t >= 29) return '> 29 °C';
+        if (t < 15) return '< 15 °C';
         var r = Math.round(t * 2) / 2;
-        return (r % 1 === 0 ? r.toFixed(0) : nb(r, 1)) + ' °C';
+        return (r % 1 === 0 ? r.toFixed(0) : nb(r, 1)) + ' °C';
     }
     function etat(t) {
         if (t < 19) return ['etat-froid', M.tropFroid];
