@@ -81,6 +81,8 @@
 
     --froid: #2c6aa3;
     --chaud: #b9412a;
+    --froid-sur-nuit: #74A8D8;   /* mêmes données, lues sur fond bleu nuit */
+    --chaud-sur-nuit: #E5744F;
     --conforme: #1d6b52;
     --soufflage: #0b6e4f;
 
@@ -674,9 +676,11 @@ figcaption a { color: inherit; }
     width: 8px; height: 8px;
     background: var(--point);
 }
-.saisons [data-saison="ete"] { --point: #e5744f; }
-.saisons [data-saison="hiver"] { --point: #74a8d8; }
+.saisons [data-saison="ete"] { --point: var(--chaud-sur-nuit); }
+.saisons [data-saison="hiver"] { --point: var(--froid-sur-nuit); }
 .saisons button[aria-pressed="true"] { background: var(--papier); color: var(--nuit); }
+.saisons button[aria-pressed="true"][data-saison="ete"] { --point: var(--chaud); }
+.saisons button[aria-pressed="true"][data-saison="hiver"] { --point: var(--froid); }
 .saisons button[aria-pressed="true"][data-saison="ete"] { --point: var(--chaud); }
 .saisons button[aria-pressed="true"][data-saison="hiver"] { --point: var(--froid); }
 
@@ -1499,6 +1503,15 @@ html[lang="en"] .note-texte .tableau caption::before { content: "Table " counter
 .lexique { margin: 0; }
 .lexique dt { margin-top: 1.3em; color: var(--nuit); font-weight: 600; }
 .lexique dd { margin: 4px 0 0; color: var(--encre); }
+
+/* Dossiers (validation de la buse, exemple de grille) : le texte garde sa
+   mesure, les figures et les tableaux prennent toute la colonne. */
+.page-dossier .note-texte { max-width: none; }
+.page-dossier .note-texte > :not(figure) { max-width: var(--mesure); }
+.page-dossier .note-texte > figure { max-width: none; }
+@media (min-width: 1100px) {
+    .page-dossier .note-grille { grid-template-columns: minmax(0, 1fr) 14rem; }
+}
 
 /* ==========================================================================
    20. Visionneuse
