@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow">
 <meta name="msvalidate.01" content="1924D94D41F4CACDEA5F4BC3D451250B">
 <meta name="author" content="Raoutsi Gueddoura">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/">
@@ -29,12 +29,13 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="hero/coupe_ete.webp" as="image" imagesrcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" imagesizes="(max-width: 1180px) 94vw, 1100px">
+<link rel="preload" href="assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hero/coupe_ete.webp" as="image" imagesrcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" imagesizes="(min-width: 1024px) 56vw, 94vw">
 
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
 </head>
-<body>
+<body class="accueil-page">
 
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
@@ -77,6 +78,8 @@
 
     <section class="accueil" aria-labelledby="titre-accueil">
         <div class="conteneur">
+            <div class="accueil-grille">
+            <div class="accueil-texte">
             <h1 id="titre-accueil">Simulation CFD, en renfort de vos équipes</h1>
             <p class="chapeau">Ingénieur ISAE-ENSMA indépendant, je prends en charge vos simulations d'écoulements, de transferts de chaleur et d'aéraulique, du maillage au rapport. Pour les bureaux d'études et les industriels qui veulent absorber un pic de charge, ajouter une compétence en simulation à leurs équipes ou faire vérifier un calcul.</p>
             <div class="actions">
@@ -90,6 +93,8 @@
             </ul>
             <p class="precision">Basé à Montesson (78), j'interviens en Île-de-France et à distance, et je réponds rapidement à chaque demande.</p>
 
+            </div>
+
             <figure class="sonde" id="sonde">
                 <div class="sonde-tete">
                     <p class="sonde-titre">Un exemple : la coupe verticale d'un local de stockage<span>Tirée de l'étude de cas ci-dessous (cas fictif) : 12 m de long, 4,5 m de haut, consigne de 22 ± 3 °C</span></p>
@@ -102,8 +107,8 @@
                     <div class="champ" id="champ" tabindex="0" role="img"
                          aria-label="Coupe verticale du local en été : le jet d'air froid soufflé en hauteur plonge vers le sol, l'air chaud reste sous la toiture."
                          aria-describedby="sonde-aide">
-                        <img data-saison="ete" src="hero/coupe_ete.webp" srcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
-                        <img data-saison="hiver" src="hero/coupe_hiver.webp" srcset="hero/coupe_hiver-800.webp 800w, hero/coupe_hiver-1200.webp 1200w, hero/coupe_hiver.webp 2400w" sizes="(max-width: 1180px) 94vw, 1100px" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
+                        <img data-saison="ete" src="hero/coupe_ete.webp" srcset="hero/coupe_ete-800.webp 800w, hero/coupe_ete-1200.webp 1200w, hero/coupe_ete.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+                        <img data-saison="hiver" src="hero/coupe_hiver.webp" srcset="hero/coupe_hiver-800.webp 800w, hero/coupe_hiver-1200.webp 1200w, hero/coupe_hiver.webp 2400w" sizes="(min-width: 1024px) 56vw, 94vw" alt="" width="2400" height="900" loading="lazy" decoding="async" hidden>
                         <span class="bouche bouche-souf" aria-hidden="true"></span>
                         <span class="bouche bouche-rep" aria-hidden="true"></span>
                         <span class="repere repere-souf" aria-hidden="true">soufflage</span>
@@ -134,9 +139,11 @@
                 </figcaption>
             </figure>
         </div>
+        </div>
     </section>
 
-    <section class="section" id="prestations" aria-labelledby="titre-prestations">
+    <section class="section section-bandes" id="prestations" aria-labelledby="titre-prestations">
+        <div class="bande fond-ivoire">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-prestations">Ce que je prends en charge</h2>
@@ -144,7 +151,8 @@
             </div>
             <div class="blocs">
                 <article class="bloc">
-                    <h3>Préparation et maillage</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.1</span>
+                        <h3>Préparation et maillage</h3></div>
                     <p>La partie longue du travail, celle qui ne mobilise pas votre expertise métier.</p>
                     <ul>
                         <li>Nettoyage et simplification de la géométrie</li>
@@ -154,7 +162,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Calcul et exploitation</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.2</span>
+                        <h3>Calcul et exploitation</h3></div>
                     <p>La chaîne complète, du lancement du calcul au rapport.</p>
                     <ul>
                         <li>Calculs stationnaires et instationnaires, en parallèle sur serveurs de calcul</li>
@@ -164,7 +173,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Automatisation et développement</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.3</span>
+                        <h3>Automatisation et développement</h3></div>
                     <p>Le gain de temps qui se réutilise sur toutes vos affaires suivantes.</p>
                     <ul>
                         <li>Chaînes de post-traitement en Python</li>
@@ -174,7 +184,8 @@
                     </ul>
                 </article>
                 <article class="bloc">
-                    <h3>Relecture et vérification</h3>
+                        <div class="bloc-tete"><span class="bloc-num">1.4</span>
+                        <h3>Relecture et vérification</h3></div>
                     <p>Un regard indépendant sur un calcul existant, le vôtre ou celui d'un prestataire.</p>
                     <ul>
                         <li>Mise en données et conditions aux limites</li>
@@ -184,6 +195,11 @@
                     </ul>
                 </article>
             </div>
+        </div>
+        </div>
+
+        <div class="bande fond-brume" id="prestations-domaines">
+        <div class="conteneur">
             <dl class="domaines">
                 <div>
                     <dt>Écoulements compressibles</dt>
@@ -236,52 +252,42 @@
                 <li><a href="simulation-combustion-bruleurs/">Combustion<span>Brûleurs, foyers, flamme et émissions</span></a></li>
             </ul>
         </div>
+        </div>
+    
     </section>
 
-    <section class="section" id="demonstration" aria-labelledby="titre-demo">
-        <div class="conteneur">
-            <div class="section-tete">
+    <section class="section section-bandes" id="demonstration" aria-labelledby="titre-demo">
+        <div class="bande cas-bandeau fond-nuit-2">
+            <div class="conteneur">
+                <div class="section-tete">
                 <h2 id="titre-demo">Étude de cas : un local de stockage, été comme hiver</h2>
                 <p>Pour montrer ce qu'apporte une étude, j'ai traité un cas de bout en bout, comme pour un client : un local de stockage dont l'air doit rester entre 19 et 25&nbsp;°C. Les dimensions et les conditions sont illustratives ; la démarche, les contrôles et le rapport sont ceux d'une vraie étude.</p>
-                <span class="etiquette">Cas fictif, données illustratives</span>
             </div>
-            <div class="cas">
-                <dl class="fiche">
+                <p class="cas-mention">Cas fictif, données illustratives</p>
+                <dl class="cas-chiffres">
                     <div>
-                        <dt>Contexte</dt>
-                        <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
+                        <dt>63&nbsp;360</dt>
+                        <dd>mailles</dd>
                     </div>
                     <div>
-                        <dt>Questions</dt>
-                        <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
+                        <dt>0,8&nbsp;%</dt>
+                        <dd>bilan d'énergie bouclé à cette précision près</dd>
                     </div>
                     <div>
-                        <dt>Méthode</dt>
-                        <dd>OpenFOAM, écoulement instationnaire avec flottabilité, 63&nbsp;360 mailles, parois et soufflage propres à chaque saison. Stabilité de 18 sondes virtuelles vérifiée, bilan d'énergie bouclé à 0,8&nbsp;% près.</dd>
+                        <dt>7&nbsp;°C</dt>
+                        <dd>d'écart entre le sol et le plafond, en hiver</dd>
                     </div>
                     <div>
-                        <dt>Résultats</dt>
-                        <dd>
-                            <ul class="resultats">
-                                <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
-                                <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
-                                <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
-                                <li>Après un redémarrage, <strong>90 à 100&nbsp;%</strong> de l'air au contact des racks est dans la plage en 15&nbsp;min.</li>
-                            </ul>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Ce que l'étude apporte</dt>
-                        <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
-                    </div>
-                    <div>
-                        <dt>Livrable</dt>
-                        <dd>Un rapport de 9 pages, deux vidéos et une réunion de restitution.</dd>
+                        <dt>90 à 100&nbsp;%</dt>
+                        <dd>de l'air au contact des racks dans la plage, 15&nbsp;min après un redémarrage</dd>
                     </div>
                 </dl>
+            </div>
+        </div>
 
-                <div class="cas-visuel">
-                    <div class="onglets" role="tablist" aria-label="Résultats de l'étude de cas">
+        <div class="bande cas-visuel fond-blanc">
+            <div class="conteneur">
+                <div class="onglets" role="tablist" aria-label="Résultats de l'étude de cas">
                         <button type="button" role="tab" id="onglet-hiver" aria-controls="panneau-hiver" aria-selected="true">Hiver</button>
                         <button type="button" role="tab" id="onglet-ete" aria-controls="panneau-ete" aria-selected="false" tabindex="-1">Été</button>
                         <button type="button" role="tab" id="onglet-zones" aria-controls="panneau-zones" aria-selected="false" tabindex="-1">Zones hors plage</button>
@@ -348,16 +354,53 @@
                             </figure>
                         </div>
                     </div>
-                </div>
             </div>
-            <div class="cas-suite">
+        </div>
+
+        <div class="bande cas-rubriques fond-blanc">
+            <div class="conteneur">
+                <dl class="fiche">
+                    <div>
+                        <dt>Contexte</dt>
+                        <dd>Local de 12&nbsp;×&nbsp;8&nbsp;×&nbsp;4,5&nbsp;m, deux rangées de racks sur trois niveaux, soufflage en hauteur, reprise en partie basse, 5&nbsp;volumes par heure. Consigne : 22&nbsp;±&nbsp;3&nbsp;°C au contact des produits.</dd>
+                    </div>
+                    <div>
+                        <dt>Questions</dt>
+                        <dd>L'air reste-t-il dans la plage autour des racks, en été comme en hiver ? Où placer les sondes de la cartographie thermique ? Combien de temps faut-il pour revenir dans la plage après un arrêt du traitement d'air ?</dd>
+                    </div>
+                    <div>
+                        <dt>Méthode</dt>
+                        <dd>OpenFOAM, écoulement instationnaire avec flottabilité, 63&nbsp;360 mailles, parois et soufflage propres à chaque saison. Stabilité de 18 sondes virtuelles vérifiée, bilan d'énergie bouclé à 0,8&nbsp;% près.</dd>
+                    </div>
+                    <div>
+                        <dt>Résultats</dt>
+                        <dd>
+                            <ul class="resultats">
+                                <li>Été : <strong>tout l'air</strong> au contact des racks reste dans la plage ; la chaleur s'accumule sous la toiture.</li>
+                                <li>Hiver : <strong>10&nbsp;%</strong> de l'air au contact des racks sort de la plage, avec <strong>7&nbsp;°C</strong> d'écart entre le sol et le plafond.</li>
+                                <li>L'air repris reste à <strong>21,9&nbsp;°C</strong> : une régulation sur la reprise ne voit pas cet écart.</li>
+                                <li>Après un redémarrage, <strong>90 à 100&nbsp;%</strong> de l'air au contact des racks est dans la plage en 15&nbsp;min.</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Ce que l'étude apporte</dt>
+                        <dd>Les deux emplacements de sondes à surveiller en priorité lors de la cartographie thermique, et les pistes à tester avant travaux : souffler l'air chaud d'hiver vers le bas, limiter l'apport de la toiture en été.</dd>
+                    </div>
+                    <div>
+                        <dt>Livrable</dt>
+                        <dd>Un rapport de 9 pages, deux vidéos et une réunion de restitution.</dd>
+                    </div>
+                </dl>
+                <div class="cas-suite">
                 <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Rapport%20de%20l%27%C3%A9tude%20de%20cas&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20rapport%20complet%20de%20l%27%C3%A9tude%20de%20cas%20(local%20de%20stockage).%0D%0A%0D%0ASoci%C3%A9t%C3%A9%20%3A%0D%0AFonction%20%3A%0D%0A">Recevoir le rapport complet</a>
                 <p>Hypothèses, résultats par saison, redémarrage et contrôles de qualité du calcul : le rapport vous est envoyé par e-mail.</p>
+            </div>
             </div>
         </div>
     </section>
 
-    <section class="section" id="validation" aria-labelledby="titre-validation">
+    <section class="section fond-ivoire" id="validation" aria-labelledby="titre-validation">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-validation">Cas de validation : convection naturelle dans une cavité</h2>
@@ -425,17 +468,27 @@
                     <p class="lecture-validation"><strong>Lecture.</strong> Sur le transfert de chaleur, l'incertitude numérique est de 0,3&nbsp;% alors que l'écart à la mesure est de 14&nbsp;% : le maillage n'explique pas l'écart, qui vient le plus vraisemblablement du modèle de turbulence. Seule la stratification du cœur dépend encore nettement du maillage, et le rapport le signale. C'est ce niveau de lecture que vous trouvez dans chacune de mes études.</p>
                 </div>
             </div>
-            <figure class="figure-validation projet-media" data-vues>
-                <div class="planche-cadre projet-image libre">
-                    <picture><source media="(max-width: 699px)" srcset="validation/champ_v-480.webp 480w, validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="validation/champ.webp" srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async"></picture>
-                </div>
-                <div class="vues" role="group" aria-label="Figures du cas de validation">
-                    <button type="button" aria-pressed="true" data-src="validation/champ.webp" data-srcset-v="validation/champ_v-480.webp 480w, validation/champ_v.webp 790w" data-wv="790" data-hv="1375" data-srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" data-w="1555" data-h="660" data-alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique">Champs</button>
-                    <button type="button" aria-pressed="false" data-src="validation/profils.webp" data-srcset-v="validation/profils_v-480.webp 480w, validation/profils_v.webp 510w" data-wv="510" data-hv="1393" data-srcset="validation/profils-480.webp 480w, validation/profils-640.webp 640w, validation/profils-800.webp 800w, validation/profils-1200.webp 1200w, validation/profils.webp 1473w" data-w="1473" data-h="436" data-alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures">Comparaison aux mesures</button>
-                    <button type="button" aria-pressed="false" data-src="validation/maillages.webp" data-srcset-v="validation/maillages_v-480.webp 480w, validation/maillages_v.webp 670w" data-wv="670" data-hv="1345" data-srcset="validation/maillages-480.webp 480w, validation/maillages-640.webp 640w, validation/maillages-800.webp 800w, validation/maillages-1200.webp 1200w, validation/maillages.webp 1583w" data-w="1583" data-h="505" data-alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille">Maillages</button>
-                </div>
-                <figcaption class="invisible">Figures du rapport du cas de validation.</figcaption>
-            </figure>
+            <p class="validation-chapeau">Figures du rapport du cas de validation.</p>
+            <div class="validation-figures">
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="validation/champ.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="validation/champ_v-480.webp 480w, validation/champ_v.webp 790w" sizes="100vw" width="790" height="1375"><img src="validation/champ.webp" srcset="validation/champ-480.webp 480w, validation/champ-640.webp 640w, validation/champ-800.webp 800w, validation/champ-1200.webp 1200w, validation/champ.webp 1555w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique" width="1555" height="660" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption><b class="fig-libelle">Champs.</b> Champ de température et lignes de courant dans la cavité, et norme de la vitesse en échelle logarithmique.</figcaption>
+                </figure>
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="validation/profils.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="validation/profils_v-480.webp 480w, validation/profils_v.webp 510w" sizes="100vw" width="510" height="1393"><img src="validation/profils.webp" srcset="validation/profils-480.webp 480w, validation/profils-640.webp 640w, validation/profils-800.webp 800w, validation/profils-1200.webp 1200w, validation/profils.webp 1473w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures" width="1473" height="436" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption><b class="fig-libelle">Comparaison aux mesures.</b> Vitesse et température à mi-hauteur et Nusselt local sur la paroi chaude : trois maillages comparés aux mesures.</figcaption>
+                </figure>
+                <figure class="figure-validation">
+                    <a class="planche-cadre" href="validation/maillages.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <picture><source media="(max-width: 699px)" srcset="validation/maillages_v-480.webp 480w, validation/maillages_v.webp 670w" sizes="100vw" width="670" height="1345"><img src="validation/maillages.webp" srcset="validation/maillages-480.webp 480w, validation/maillages-640.webp 640w, validation/maillages-800.webp 800w, validation/maillages-1200.webp 1200w, validation/maillages.webp 1583w" sizes="(max-width: 1180px) 92vw, 1090px" alt="Les trois maillages, resserrés vers les parois, et la taille de la première maille" width="1583" height="505" loading="lazy" decoding="async"></picture>
+                    </a>
+                    <figcaption><b class="fig-libelle">Maillages.</b> Les trois maillages, resserrés vers les parois, et la taille de la première maille.</figcaption>
+                </figure>
+            </div>
             <div class="cas-suite">
                 <a class="bouton bouton-clair" href="/validation-buse/">Voir un second cas de validation</a>
                 <p>La buse de référence de la FDA, mesurée dans cinq laboratoires indépendants, refaite avec OpenFOAM : écart de 3,7 % avec les mesures, pour une dispersion de 11,7 % entre les laboratoires eux-mêmes.</p>
@@ -443,7 +496,8 @@
         </div>
     </section>
 
-    <section class="section" id="methode" aria-labelledby="titre-methode">
+    <section class="section section-bandes" id="methode" aria-labelledby="titre-methode">
+        <div class="bande fond-blanc">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-methode">Comment se déroule une étude</h2>
@@ -471,6 +525,11 @@
                     <span class="engagement">Résultats dans des formats ouverts</span>
                 </li>
             </ol>
+        </div>
+        </div>
+
+        <div class="bande fond-brume" id="methode-formats">
+        <div class="conteneur">
 
             <div class="formats">
                 <article class="format">
@@ -509,14 +568,16 @@
                 </div>
             </dl>
         </div>
+        </div>
+    
     </section>
 
-    <section class="section" id="apropos" aria-labelledby="titre-apropos">
+    <section class="section fond-ivoire" id="apropos" aria-labelledby="titre-apropos">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-apropos">L'ingénieur derrière Lumantis</h2>
             </div>
-            <div class="apropos">
+            <div class="apropos-grille">
                 <div class="apropos-texte">
                     <p>Je suis ingénieur diplômé de l'<strong>ISAE-ENSMA</strong> (mécanique, aérotechnique et énergétique), avec un master spécialisé en combustion turbulente et diphasique.</p>
                     <p>Mon expérience s'est construite à l'Université d'Ottawa, sur des simulations OpenFOAM d'écoulements hydrauliques menées en parallèle de mesures LIF et PIV, puis lors de mon stage de fin d'études, en recherche sur les méthodes numériques pour les écoulements compressibles multi-matériaux.</p>
@@ -544,62 +605,55 @@
         </div>
     </section>
 
-    <section class="section" id="travaux" aria-labelledby="titre-travaux">
+    <section class="section fond-nuit" id="travaux" aria-labelledby="titre-travaux">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-travaux">Travaux de recherche</h2>
                 <p>Simulations menées en contexte académique et de recherche. Elles montrent une méthode de travail, pas des références commerciales.</p>
             </div>
-            <div class="projets">
-
-                <article class="projet">
-                    <div class="projet-media">
-                        <div class="projet-image">
-                            <img src="travaux/onde_souffle.webp" alt="Champ de pression d'une onde de souffle simulée en 3D" width="541" height="542" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                    <div class="projet-texte">
-                        <ul class="mots">
-                            <li>OpenFOAM</li>
-                            <li>Compressible</li>
-                            <li>Python</li>
-                        </ul>
-                        <h3>Propagation d'ondes de souffle</h3>
+            <div class="travaux-texte">
+                <div><h3>Propagation d'ondes de souffle</h3>
+                        <ul class="outils"><li>OpenFOAM</li><li>Compressible</li><li>Python</li></ul>
                         <p>Simulation 3D instationnaire de la détonation d'une charge et de la propagation de l'onde associée : dynamique des gaz compressibles, champs de surpression et effets thermiques. Post-traitement automatisé en Python.</p>
-                        <p class="cadre-travail">Projet de bureau d'études, ISAE-ENSMA</p>
-                    </div>
-                </article>
-
-                <article class="projet">
-                    <div class="projet-media" data-vues>
-                        <div class="projet-image">
-                            <img src="travaux/impact_vague.webp" srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 44vw, 524px" alt="Modélisation d'une vague impactant une structure" width="1344" height="773" loading="lazy" decoding="async">
-                        </div>
-                        <div class="vues" role="group" aria-label="Images du projet">
-                            <button type="button" aria-pressed="true" data-src="travaux/impact_vague.webp" data-srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" data-alt="Modélisation d'une vague impactant une structure">Impact de vague</button>
-                            <button type="button" aria-pressed="false" data-src="travaux/goutte.webp" data-srcset="travaux/goutte-480.webp 480w, travaux/goutte-640.webp 640w, travaux/goutte-800.webp 800w, travaux/goutte.webp 1344w" data-alt="Dynamique de propagation d'une goutte">Goutte</button>
-                            <button type="button" aria-pressed="false" data-src="travaux/sillage_obstacle.webp" data-srcset="travaux/sillage_obstacle-480.webp 480w, travaux/sillage_obstacle-640.webp 640w, travaux/sillage_obstacle-800.webp 800w, travaux/sillage_obstacle.webp 1344w" data-alt="Formation de tourbillons dans le sillage d'un obstacle">Sillage d'obstacle</button>
-                        </div>
-                    </div>
-                    <div class="projet-texte">
-                        <ul class="mots">
-                            <li>Surface libre</li>
-                            <li>Interaction fluide-structure</li>
-                            <li>Mesures LIF et PIV</li>
-                        </ul>
-                        <h3>Hydrodynamique et écoulements à surface libre</h3>
+                        <p class="cadre-travail">Projet de bureau d'études, ISAE-ENSMA</p></div>
+                <div><h3>Hydrodynamique et écoulements à surface libre</h3>
+                        <ul class="outils"><li>Surface libre</li><li>Goutte</li><li>Sillage d'obstacle</li><li>Impact de vague</li><li>Interaction fluide-structure</li><li>Mesures LIF et PIV</li></ul>
                         <p>Modélisation numérique d'écoulements hydrauliques : dynamique de gouttes, tourbillons dans le sillage d'obstacles, impact de vagues sur des structures.</p>
                         <p>Une campagne de mesures LIF et PIV était menée en parallèle sur le même sujet, et j'y ai apporté un appui : une double exposition, numérique et expérimentale, qui change la façon de lire un résultat de calcul.</p>
-                        <p class="cadre-travail">Travaux de recherche, Université d'Ottawa</p>
-                    </div>
-                </article>
+                        <p class="cadre-travail">Travaux de recherche, Université d'Ottawa</p></div>
+            </div>
 
+            <div class="galerie">
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image libre" href="travaux/onde_souffle.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <img src="travaux/onde_souffle.webp" alt="Champ de pression d'une onde de souffle simulée en 3D" width="541" height="542" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Champ de pression d'une onde de souffle simulée en 3D.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="travaux/impact_vague.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <img src="travaux/impact_vague.webp" srcset="travaux/impact_vague-480.webp 480w, travaux/impact_vague-640.webp 640w, travaux/impact_vague-800.webp 800w, travaux/impact_vague.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Modélisation d'une vague impactant une structure" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Modélisation d'une vague impactant une structure.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="travaux/goutte.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <img src="travaux/goutte.webp" srcset="travaux/goutte-480.webp 480w, travaux/goutte-640.webp 640w, travaux/goutte-800.webp 800w, travaux/goutte.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Dynamique de propagation d'une goutte" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Dynamique de propagation d'une goutte.</figcaption>
+                </figure>
+                <figure class="projet-fig">
+                    <a class="planche-cadre projet-image " href="travaux/sillage_obstacle.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
+                        <img src="travaux/sillage_obstacle.webp" srcset="travaux/sillage_obstacle-480.webp 480w, travaux/sillage_obstacle-640.webp 640w, travaux/sillage_obstacle-800.webp 800w, travaux/sillage_obstacle.webp 1344w" sizes="(max-width: 760px) 92vw, 44vw" alt="Formation de tourbillons dans le sillage d'un obstacle" width="1344" height="773" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Formation de tourbillons dans le sillage d'un obstacle.</figcaption>
+                </figure>
             </div>
             <p class="avertissement">Ces travaux ont été réalisés dans un cadre académique ou de recherche. Les études menées pour des clients sous accord de confidentialité ne sont pas présentées ici.</p>
         </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="titre-questions">
+    <section class="section fond-blanc" id="questions" aria-labelledby="titre-questions">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-questions">Questions fréquentes</h2>
@@ -645,8 +699,9 @@
         </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="titre-contact">
-        <div class="conteneur contact">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="contact-grille">
             <div class="contact-texte">
                 <h2 id="titre-contact">Parlons de votre projet</h2>
                 <p>Un dossier en attente, un pic de charge, une compétence en simulation à ajouter à votre équipe ? Décrivez le besoin en quelques lignes : je vous réponds rapidement, y compris pour vous dire si le sujet sort de mon périmètre.</p>
@@ -654,29 +709,34 @@
                     <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Demande%20d%27%C3%A9tude%20CFD&amp;body=Bonjour%2C%0D%0A%0D%0AContexte%20%28installation%2C%20produit%2C%20local%29%20%3A%0D%0A%0D%0AObjectif%20de%20l%27%C3%A9tude%20%3A%0D%0A%0D%0ADonn%C3%A9es%20disponibles%20%28plans%2C%20mesures%2C%20conditions%20de%20fonctionnement%29%20%3A%0D%0A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0A%0D%0A">Écrire un e-mail</a>
                 </div>
             </div>
-            <dl class="coordonnees">
-                <div>
+            <div class="contact-infos">
+                <dl class="contact-direct">
+                    <div>
                     <dt>E-mail</dt>
                     <dd><a href="mailto:contact.lumantis@gmail.com" id="adresse">contact.lumantis@gmail.com</a><button class="copier" id="copier" type="button">Copier</button></dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Téléphone</dt>
                     <dd><a href="tel:+33770290822">07 70 29 08 22</a></dd>
                 </div>
-                <div>
+                </dl>
+                <dl class="contact-second">
+                    <div>
                     <dt>Présentation</dt>
                     <dd><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette en PDF, une page</a></dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Zone d'intervention</dt>
                     <dd>Île-de-France et à distance</dd>
                 </div>
-                <div>
+                    <div>
                     <dt>Réponse</dt>
                     <dd>Rapide, à chaque demande</dd>
                 </div>
-            </dl>
+                </dl>
+                </div>
             <p class="invisible" role="status" aria-live="polite" id="copieStatut"></p>
+        </div>
         </div>
     </section>
 
@@ -686,13 +746,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Pages du site">
-            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
-            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
-            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
-            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
-            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
-            <a href="/notes/">Notes techniques</a>
-            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Mentions légales</summary>
@@ -706,7 +768,7 @@
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
                 <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
@@ -827,258 +889,7 @@
 }
 </script>
 
-<script>
-(function () {
-    'use strict';
-
-    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* --- Menu mobile ------------------------------------------------------- */
-    var boutonMenu = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrirMenu(ouvert) {
-        menu.classList.toggle('ouvert', ouvert);
-        boutonMenu.setAttribute('aria-expanded', String(ouvert));
-        boutonMenu.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    boutonMenu.addEventListener('click', function () {
-        ouvrirMenu(boutonMenu.getAttribute('aria-expanded') !== 'true');
-    });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrirMenu(false); });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && boutonMenu.getAttribute('aria-expanded') === 'true') { ouvrirMenu(false); boutonMenu.focus(); }
-    });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) ouvrirMenu(false); });
-
-    /* --- En-tête : filet dès que la page défile ----------------------------- */
-    var entete = document.getElementById('entete');
-    function surDefilement() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    surDefilement();
-    window.addEventListener('scroll', surDefilement, { passive: true });
-
-    /* --- Lien de navigation de la section visible -------------------------- */
-    var liens = document.querySelectorAll('.navigation [data-section]');
-    if ('IntersectionObserver' in window) {
-        var observateur = new IntersectionObserver(function (entrees) {
-            entrees.forEach(function (entree) {
-                if (!entree.isIntersecting) return;
-                liens.forEach(function (lien) {
-                    if (lien.getAttribute('href') === '#' + entree.target.id) lien.setAttribute('aria-current', 'true');
-                    else lien.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        document.querySelectorAll('main section[id]').forEach(function (s) { observateur.observe(s); });
-    }
-
-    /* --- Copier l'adresse e-mail ------------------------------------------- */
-    var copier = document.getElementById('copier');
-    var adresse = document.getElementById('adresse');
-    var statut = document.getElementById('copieStatut');
-    copier.addEventListener('click', function () {
-        var texte = adresse.textContent.trim();
-        function ok() {
-            copier.textContent = 'Copiée';
-            copier.classList.add('fait');
-            statut.textContent = 'Adresse e-mail copiée.';
-            setTimeout(function () { copier.textContent = 'Copier'; copier.classList.remove('fait'); }, 1800);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(texte).then(ok, function () { window.prompt('Adresse e-mail :', texte); });
-        } else {
-            window.prompt('Adresse e-mail :', texte);
-        }
-    });
-
-    /* --- Onglets de l'étude de cas -------------------------------------------- */
-    document.querySelectorAll('[role="tablist"]').forEach(function (liste) {
-        var onglets = Array.prototype.slice.call(liste.querySelectorAll('[role="tab"]'));
-        function choisir(onglet, donnerFocus) {
-            onglets.forEach(function (o) {
-                var actif = o === onglet;
-                o.setAttribute('aria-selected', String(actif));
-                o.tabIndex = actif ? 0 : -1;
-                var panneau = document.getElementById(o.getAttribute('aria-controls'));
-                panneau.hidden = !actif;
-                if (!actif) panneau.querySelectorAll('video').forEach(function (v) { v.pause(); });
-            });
-            if (donnerFocus) onglet.focus();
-        }
-        onglets.forEach(function (onglet, i) {
-            onglet.addEventListener('click', function () { choisir(onglet, false); });
-            onglet.addEventListener('keydown', function (e) {
-                var j = null;
-                if (e.key === 'ArrowRight') j = (i + 1) % onglets.length;
-                else if (e.key === 'ArrowLeft') j = (i - 1 + onglets.length) % onglets.length;
-                else if (e.key === 'Home') j = 0;
-                else if (e.key === 'End') j = onglets.length - 1;
-                if (j !== null) { e.preventDefault(); choisir(onglets[j], true); }
-            });
-        });
-    });
-
-    /* --- Images des projets ------------------------------------------------- */
-    document.querySelectorAll('[data-vues]').forEach(function (bloc) {
-        var image = bloc.querySelector('.projet-image img');
-        var source = bloc.querySelector('.projet-image source');
-        var boutons = bloc.querySelectorAll('.vues button');
-        boutons.forEach(function (b) {
-            b.addEventListener('click', function () {
-                if (source) {
-                    source.srcset = b.getAttribute('data-srcset-v') || b.getAttribute('data-srcset') || b.getAttribute('data-src');
-                    if (b.hasAttribute('data-wv')) { source.setAttribute('width', b.getAttribute('data-wv')); source.setAttribute('height', b.getAttribute('data-hv')); }
-                }
-                if (b.hasAttribute('data-srcset')) image.srcset = b.getAttribute('data-srcset');
-                else image.removeAttribute('srcset');
-                image.src = b.getAttribute('data-src');
-                image.alt = b.getAttribute('data-alt');
-                if (b.hasAttribute('data-w')) { image.width = +b.getAttribute('data-w'); image.height = +b.getAttribute('data-h'); }
-                image.parentNode.classList.toggle('entier', b.hasAttribute('data-entier'));
-                boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-            });
-        });
-    });
-
-    /* --- Sonde virtuelle ------------------------------------------------------
-       Grilles de 0,1 m (120 x 45 cellules, ligne 0 au sol), températures en
-       dixièmes de degré à partir de 10 °C, encodées en base64. */
-    var champ = document.getElementById('champ');
-    if (!champ) return;
-    var d = JSON.parse(document.getElementById('donnees-coupe').textContent);
-    function decoder(b64) {
-        var s = atob(b64), t = new Float32Array(s.length);
-        for (var i = 0; i < s.length; i++) t[i] = d.t0 + s.charCodeAt(i) * d.pas;
-        return t;
-    }
-    var grilles = { ete: decoder(d.grilles.ete), hiver: decoder(d.grilles.hiver) };
-    var descriptions = {
-        ete: "Coupe verticale du local en été : le jet d'air froid soufflé en hauteur plonge vers le sol, l'air chaud reste sous la toiture.",
-        hiver: "Coupe verticale du local en hiver : l'air chaud soufflé en hauteur reste sous la toiture, l'air est plus frais près du sol."
-    };
-    var noms = { ete: 'Été', hiver: 'Hiver' };
-    var viseur = document.getElementById('viseur');
-    var lecture = document.getElementById('lecture');
-    var lectureT = document.getElementById('lectureT');
-    var lecturePos = document.getElementById('lecturePos');
-    var lectureEtat = document.getElementById('lectureEtat');
-    var annonce = document.getElementById('sondeAnnonce');
-    var boutonsSaison = document.querySelectorAll('.saisons button');
-    var saison = 'ete';
-    var px = 3.0, pz = 3.05;        // position de la sonde, en mètres
-    var anim = null;
-
-    function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function fr(v, n) { return v.toFixed(n).replace('.', ','); }
-
-    function temperature(x, z) {
-        var fx = x / (d.lx / d.nx) - 0.5, fz = z / (d.lz / d.nz) - 0.5;
-        var i0 = borne(Math.floor(fx), 0, d.nx - 1), k0 = borne(Math.floor(fz), 0, d.nz - 1);
-        var i1 = Math.min(d.nx - 1, i0 + 1), k1 = Math.min(d.nz - 1, k0 + 1);
-        var ax = borne(fx - i0, 0, 1), az = borne(fz - k0, 0, 1);
-        var g = grilles[saison];
-        function v(i, k) { return g[k * d.nx + i]; }
-        return (1 - az) * ((1 - ax) * v(i0, k0) + ax * v(i1, k0)) + az * ((1 - ax) * v(i0, k1) + ax * v(i1, k1));
-    }
-    function texteTemperature(t) {
-        if (t >= 29) return '> 29 °C';
-        if (t < 15) return '< 15 °C';
-        var r = Math.round(t * 2) / 2;
-        return (r % 1 === 0 ? r.toFixed(0) : fr(r, 1)) + ' °C';
-    }
-    function etat(t) {
-        if (t < 19) return ['etat-froid', 'trop froid'];
-        if (t > 25) return ['etat-chaud', 'trop chaud'];
-        return ['etat-ok', 'dans la plage 19–25 °C'];
-    }
-
-    function placer(x, z, annoncer) {
-        px = borne(x, 0.05, d.lx - 0.05);
-        pz = borne(z, 0.05, d.lz - 0.05);
-        var w = champ.clientWidth, h = champ.clientHeight;
-        var gauche = px / d.lx * w, haut = (1 - pz / d.lz) * h;
-        viseur.style.left = gauche + 'px';
-        viseur.style.top = haut + 'px';
-        var t = temperature(px, pz), e = etat(t);
-        lectureT.textContent = texteTemperature(t);
-        lecturePos.textContent = 'à ' + fr(px, 1) + ' m du soufflage, ' + fr(pz, 1) + ' m du sol';
-        lectureEtat.className = 'lecture-etat ' + e[0];
-        lectureEtat.textContent = e[1];
-        if (getComputedStyle(lecture).position === 'absolute') {
-            var lw = lecture.offsetWidth, lh = lecture.offsetHeight;
-            var lx = gauche + 18;
-            if (lx + lw > w - 4) lx = gauche - 18 - lw;
-            var ly = borne(haut - lh / 2, 6, h - lh - 6);
-            lecture.style.left = lx + 'px';
-            lecture.style.top = ly + 'px';
-        } else {
-            lecture.style.left = '';
-            lecture.style.top = '';
-        }
-        if (annoncer) {
-            annonce.textContent = noms[saison] + ', ' + lecturePos.textContent + ' : ' +
-                texteTemperature(t).replace('>', 'plus de').replace('<', 'moins de') + ', ' + e[1] + '.';
-        }
-    }
-
-    var interagi = false;
-    function arreterAnimation() {
-        interagi = true;
-        if (anim) { cancelAnimationFrame(anim); anim = null; }
-    }
-
-    function depuisPointeur(e) {
-        var r = champ.getBoundingClientRect();
-        placer((e.clientX - r.left) / r.width * d.lx, (1 - (e.clientY - r.top) / r.height) * d.lz, false);
-    }
-    champ.addEventListener('pointerdown', function (e) { arreterAnimation(); depuisPointeur(e); });
-    champ.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'mouse' || e.buttons) { arreterAnimation(); depuisPointeur(e); }
-    });
-    champ.addEventListener('keydown', function (e) {
-        var pas = e.shiftKey ? 0.5 : 0.1, x = px, z = pz;
-        if (e.key === 'ArrowLeft') x -= pas;
-        else if (e.key === 'ArrowRight') x += pas;
-        else if (e.key === 'ArrowUp') z += pas;
-        else if (e.key === 'ArrowDown') z -= pas;
-        else return;
-        e.preventDefault();
-        arreterAnimation();
-        placer(x, z, true);
-    });
-
-    boutonsSaison.forEach(function (b) {
-        b.addEventListener('click', function () {
-            saison = b.getAttribute('data-saison');
-            boutonsSaison.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-            champ.querySelectorAll('img[data-saison]').forEach(function (img) {
-                img.hidden = img.getAttribute('data-saison') !== saison;
-            });
-            champ.setAttribute('aria-label', descriptions[saison]);
-            placer(px, pz, document.activeElement === champ);
-        });
-    });
-    window.addEventListener('resize', function () { placer(px, pz, false); });
-
-    /* Un seul mouvement au chargement : la sonde monte du sol jusque dans le
-       jet d'air froid, pour montrer que la lecture change avec la position. */
-    if (reduit) {
-        placer(3.0, 3.05, false);
-    } else {
-        placer(3.0, 0.3, false);
-        var debut = null, duree = 2400, z0 = 0.3, z1 = 3.05;
-        var lancer = function () {
-            anim = requestAnimationFrame(function etapeAnim(t) {
-                if (debut === null) debut = t;
-                var u = Math.min(1, (t - debut) / duree);
-                var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-                placer(3.0, z0 + (z1 - z0) * e, false);
-                anim = u < 1 ? requestAnimationFrame(etapeAnim) : null;
-            });
-        };
-        setTimeout(function () { if (!interagi) lancer(); }, 700);
-    }
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

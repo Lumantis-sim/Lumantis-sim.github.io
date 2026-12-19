@@ -6,7 +6,7 @@
 <title>OpenFOAM for engineering studies: what changes | Lumantis</title>
 <meta name="description" content="OpenFOAM is an open-source CFD code: no licence cost to pass on, case files you can rerun, but also limits worth knowing before commissioning a study.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/notes/openfoam-industrial-study/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/openfoam-etude-industrielle/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/en/#prestations">Services</a>
             <a href="/en/#demonstration">Case study</a>
             <a href="/en/#validation">Validation</a>
-            <a href="/en/notes/">Notes</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
             <a href="/en/#apropos">About</a>
             <a href="/notes/openfoam-etude-industrielle/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,12 +133,25 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-openfoam-is">What OpenFOAM is</a></li>
+                    <li><a href="#what-it-changes-for-you">What it changes for you</a></li>
+                    <li><a href="#the-limits">The limits</a></li>
+                    <li><a href="#if-your-team-uses-other-software">If your team uses other software</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>What OpenFOAM is</h2>
+<h2 id="what-openfoam-is">What OpenFOAM is</h2>
 <p>OpenFOAM is a computational fluid dynamics library written in C++ and released under the GNU GPL open-source licence. There are two main distributions: the OpenFOAM Foundation's (openfoam.org) and OpenCFD's (openfoam.com). The code is used in industry and research alike, for airflow, heat transfer, combustion, multiphase and compressible flows.</p>
 
-<h2>What it changes for you</h2>
+<h2 id="what-it-changes-for-you">What it changes for you</h2>
 <ul>
 <li><strong>No licence cost to pass on.</strong> The price of a study reflects the time spent, not a share of a software licence spread over projects.</li>
 <li><strong>Files you can keep.</strong> The complete case, mesh, conditions and settings, is a set of readable text files. You can archive it and have it rerun later, by me or by someone else, without buying software. The OpenFOAM version used is stated in the report, so the case can be rerun exactly.</li>
@@ -152,14 +166,14 @@
                 <figcaption>Validation case run in OpenFOAM: natural convection in a cavity, compared with measurements by Ampofo and Karayiannis (2003), labels in French. <a href="/en/#validation">See the case</a>.</figcaption>
             </figure>
 
-<h2>The limits</h2>
+<h2 id="the-limits">The limits</h2>
 <ul>
 <li>No built-in graphical interface: the case is set up through files and scripts. That is my job, but a team that wants to take over a case itself needs to know the tool.</li>
 <li>No vendor support included: the quality of the result rests on the engineer running it. That is why every study includes convergence and mesh checks and, where possible, a comparison with measurements.</li>
 <li>Some very specialised physical models exist in commercial codes and not in OpenFOAM. When that is the case, I tell you at the scoping stage.</li>
 </ul>
 
-<h2>If your team uses other software</h2>
+<h2 id="if-your-team-uses-other-software">If your team uses other software</h2>
 <p>An existing mesh can often be imported into OpenFOAM (Fluent, Gmsh or UNV formats, among others), and results exported as EnSight or VTK. For a review, a calculation done with another code is checked from the report, the convergence histories and the exported results, and if needed by an independent OpenFOAM simulation.</p>
 
 <div class="encadre">
@@ -167,17 +181,32 @@
 <p>OpenFOAM lowers the cost of a study and leaves you files you can use without a licence. The flip side is that quality depends entirely on the rigour of whoever runs it: always ask for the checks and the numerical uncertainty.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li><a href="https://openfoam.org">OpenFOAM Foundation, openfoam.org distribution.</a></li>
 <li><a href="https://www.openfoam.com">OpenCFD, openfoam.com distribution.</a></li>
 <li><a href="https://www.paraview.org">ParaView, open-source visualisation software.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-openfoam-is">What OpenFOAM is</a></li>
+                    <li><a href="#what-it-changes-for-you">What it changes for you</a></li>
+                    <li><a href="#the-limits">The limits</a></li>
+                    <li><a href="#if-your-team-uses-other-software">If your team uses other software</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/cfd-quote-what-to-send/"><span class="sens">Previous note</span>Quoting a CFD study: what to prepare</a>
+        <a class="suivante" href="/en/notes/cfd-report-review-checklist/"><span class="sens">Next note</span>Reviewing a CFD report: the checklist</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -207,13 +236,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -227,30 +258,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

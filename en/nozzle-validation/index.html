@@ -6,7 +6,7 @@
 <title>Validation: the FDA benchmark nozzle in OpenFOAM | Lumantis</title>
 <meta name="description" content="A public FDA benchmark reproduced with OpenFOAM: 3.7% difference from measurements in five laboratories, and a mesh uncertainty of 0.11%.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/nozzle-validation/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/validation-buse/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -79,7 +80,7 @@
 ]
 </script>
 </head>
-<body class="page-service">
+<body class="page-service page-dossier">
 
 <a class="lien-evitement" href="#contenu">Skip to content</a>
 
@@ -128,9 +129,23 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#why-this-case">Why this case</a></li>
+                    <li><a href="#the-simulation-conditions">The simulation conditions</a></li>
+                    <li><a href="#the-result">The result</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-case-does-not-show">What this case does not show</a></li>
+                    <li><a href="#reproducing-this-simulation">Reproducing this simulation</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>Why this case</h2>
+<h2 id="why-this-case">Why this case</h2>
 <p>When a company hands a study to an outside engineer, it needs a way to judge whether the simulation deserves trust. The difficulty is that every study is different, and comparing one to reality assumes measurements that the client does not always have.</p>
 <p>The FDA, the US health authority, created two benchmark models to answer exactly this need for medical devices: a nozzle and a centrifugal blood pump, measured by several independent laboratories. The geometry, the conditions and the measurements are public, and these cases underpin the ASME V&amp;V 40 standard. Reproducing them is the most direct way to show what a simulation chain is worth.</p>
 <p>I reproduced the nozzle, in its sudden-expansion orientation, at a throat Reynolds number of 500. The simulation is run with OpenFOAM, axisymmetric and laminar, which is what this Reynolds number calls for.</p>
@@ -159,7 +174,7 @@
                 <figcaption>The nozzle geometry, to scale. Flow arrives from the left, passes the throat, then opens suddenly into the wide pipe where it forms a jet.</figcaption>
             </figure>
 
-<h2>The simulation conditions</h2>
+<h2 id="the-simulation-conditions">The simulation conditions</h2>
 <ul>
 <li>Fluid: Newtonian blood analogue, density 1056 kg/m³, viscosity 3.5 mPa·s, as in the experiments.</li>
 <li>Flow rate: 5.206 mL/s, that is a mean velocity of 0.414 m/s in the throat and a Reynolds number of 500.</li>
@@ -168,7 +183,7 @@
 <li>Convergence pushed to residuals below 10⁻¹⁰ on both pressure and velocity.</li>
 </ul>
 
-<h2>The result</h2>
+<h2 id="the-result">The result</h2>
 <figure class="figure-service">
 <a class="planche-cadre" href="/validation-buse/axe_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
 <img src="/validation-buse/axe_en.webp" srcset="/validation-buse/axe_en-480.webp 480w, /validation-buse/axe_en-800.webp 800w, /validation-buse/axe_en.webp 1135w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Computed velocity along the nozzle axis compared with PIV measurements from five laboratories" width="1135" height="639" loading="lazy" decoding="async">
@@ -193,7 +208,7 @@
 <figcaption>The computed velocity field. The jet leaves the throat and spreads slowly, surrounded by a recirculation zone along the wall.</figcaption>
 </figure>
 
-<h2>Mesh uncertainty</h2>
+<h2 id="mesh-uncertainty">Mesh uncertainty</h2>
 <figure class="figure-service">
 <a class="planche-cadre" href="/validation-buse/maillage_en.webp" target="_blank" rel="noopener" title="Open the full-size image">
 <img src="/validation-buse/maillage_en.webp" srcset="/validation-buse/maillage_en-480.webp 480w, /validation-buse/maillage_en-800.webp 800w, /validation-buse/maillage_en.webp 941w" sizes="(max-width: 1180px) 92vw, 1070px" alt="Peak velocity on the axis for three meshes of increasing refinement" width="941" height="632" loading="lazy" decoding="async">
@@ -203,18 +218,30 @@
 <p>The three meshes give 0.7475, 0.7490 and 0.7497 m/s for the peak velocity on the axis. The observed order of convergence is 1.77, close to the theoretical order of the scheme, and the mesh uncertainty computed with the GCI method is 0.11%.</p>
 <p>This value is small because the case is simple and the mesh structured. On a real industrial geometry it is larger, and that is exactly why it is quantified in every report. The method is set out in the note <a href="/en/notes/numerical-uncertainty-gci/">Numerical uncertainty: the GCI method</a>.</p>
 
-<h2>What this case does not show</h2>
+<h2 id="what-this-case-does-not-show">What this case does not show</h2>
 <p>The computed pressure drop between −88 and +80 mm is 301 Pa, against a laboratory mean of 349 Pa. The gap looks large, but the laboratories themselves report between 230 and 413 Pa for the same experiment: pressure here is far less reproducible than velocity, and it cannot settle the question.</p>
 <p>This case is laminar and axisymmetric. It validates the flow solution, the meshing and the post-processing chain, not turbulence models, which are validated on other cases such as <a href="/en/#validation">the natural convection cavity</a> shown on the home page.</p>
 
-<h2>Reproducing this simulation</h2>
+<h2 id="reproducing-this-simulation">Reproducing this simulation</h2>
 <p>The geometry and the measurements come from the FDA's public repository, <a href="https://github.com/OSEL-DAM/CFD-and-Blood-Damage-Benchmarks" target="_blank" rel="noopener">CFD and Blood Damage Benchmarks</a>. The reference publications are Hariharan et al. (2011) for the PIV measurements and Stewart et al. (2012) for the interlaboratory study. The case files can be handed over if you want to reproduce it.</p>
 
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#why-this-case">Why this case</a></li>
+                    <li><a href="#the-simulation-conditions">The simulation conditions</a></li>
+                    <li><a href="#the-result">The result</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-case-does-not-show">What this case does not show</a></li>
+                    <li><a href="#reproducing-this-simulation">Reproducing this simulation</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -233,13 +260,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -253,30 +282,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

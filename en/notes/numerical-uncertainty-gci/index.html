@@ -6,7 +6,7 @@
 <title>Numerical uncertainty in CFD: the GCI method | Lumantis</title>
 <meta name="description" content="How to estimate the part of a CFD result that depends on the mesh with the GCI method: three meshes, apparent order, extrapolated value, worked example.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/notes/numerical-uncertainty-gci/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/incertitude-numerique-gci/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/en/#prestations">Services</a>
             <a href="/en/#demonstration">Case study</a>
             <a href="/en/#validation">Validation</a>
-            <a href="/en/notes/">Notes</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
             <a href="/en/#apropos">About</a>
             <a href="/notes/incertitude-numerique-gci/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,12 +133,25 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#where-the-differences-come-from">Where the differences come from</a></li>
+                    <li><a href="#the-method-in-five-steps">The method in five steps</a></li>
+                    <li><a href="#a-worked-example">A worked example</a></li>
+                    <li><a href="#when-the-method-does-not-apply-as-is">When the method does not apply as is</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>Where the differences come from</h2>
+<h2 id="where-the-differences-come-from">Where the differences come from</h2>
 <p>The gap between a simulation and reality has two sources. Modelling error comes from physical choices: turbulence model, boundary conditions, material properties. Numerical error comes from the solution itself: incomplete iterative convergence and discretisation, in other words mesh resolution. The GCI method deals only with discretisation, once iterative convergence has been checked.</p>
 
-<h2>The method in five steps</h2>
+<h2 id="the-method-in-five-steps">The method in five steps</h2>
 <ol>
 <li>Build three increasingly fine meshes, with a refinement ratio <var>r</var> of at least 1.3 between successive meshes. In 3D, between the fine and medium meshes, <var>r</var><sub>21</sub> = (<var>N</var><sub>fine</sub> / <var>N</var><sub>medium</sub>)<sup>1/3</sup>, and likewise <var>r</var><sub>32</sub> between the medium and coarse meshes, where <var>N</var> is the number of cells.</li>
 <li>Compute the quantity of interest on each: <var>φ</var><sub>1</sub> on the fine mesh, <var>φ</var><sub>2</sub> on the medium one, <var>φ</var><sub>3</sub> on the coarse one.</li>
@@ -170,7 +184,7 @@
                 <figcaption>The monitored quantity approaches a limit value as the cells get smaller; the spread between meshes gives the uncertainty.</figcaption>
             </figure>
 
-<h2>A worked example</h2>
+<h2 id="a-worked-example">A worked example</h2>
 <p>The values below are made up so that the arithmetic is easy to follow. The quantity could be a heat flux, a pressure loss or a mean temperature.</p>
 <figure class="tableau">
 <table>
@@ -190,7 +204,7 @@
 </ul>
 <p>The result is reported as <var>φ</var> = 53.4 with a discretisation uncertainty of ± 1.7%. If a measurement gives 60, the gap, 11% of the measured value, cannot come from the mesh. It has to be looked for in the physical model, the boundary conditions or the measurement uncertainty.</p>
 
-<h2>When the method does not apply as is</h2>
+<h2 id="when-the-method-does-not-apply-as-is">When the method does not apply as is</h2>
 <ul>
 <li>Oscillating convergence: the differences between meshes change sign. The apparent order then means nothing, and a cautious range is given based on the largest difference between the three meshes.</li>
 <li>Apparent order far from the order of the scheme, which is 2 for most industrial simulations: the meshes are probably not fine enough and need refining.</li>
@@ -203,16 +217,31 @@
 <p>Three meshes and a few lines of arithmetic are enough to separate what depends on the mesh from what depends on the model. On the <a href="/en/#validation">validation case published on this site</a>, the numerical uncertainty on heat transfer is 0.3% while the difference from the measurement is 14%: the mesh does not explain the gap, which most likely comes from the turbulence model, and the report can say so.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li><a href="https://doi.org/10.1115/1.2960953">I. B. Celik, U. Ghia, P. J. Roache, C. J. Freitas, H. Coleman, P. E. Raad, Procedure for Estimation and Reporting of Uncertainty Due to Discretization in CFD Applications, Journal of Fluids Engineering 130(7), 2008.</a></li>
 <li><a href="https://www.osti.gov/biblio/6817347">P. J. Roache, Perspective: A Method for Uniform Reporting of Grid Refinement Studies, Journal of Fluids Engineering 116(3), 1994.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#where-the-differences-come-from">Where the differences come from</a></li>
+                    <li><a href="#the-method-in-five-steps">The method in five steps</a></li>
+                    <li><a href="#a-worked-example">A worked example</a></li>
+                    <li><a href="#when-the-method-does-not-apply-as-is">When the method does not apply as is</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/pressure-loss-coefficient-k/"><span class="sens">Previous note</span>Pressure loss coefficient K: define it before you compare it</a>
+        <a class="suivante" href="/en/notes/warehouse-thermal-stratification/"><span class="sens">Next note</span>Winter stratification: why warm air stays under the roof</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -242,13 +271,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -262,30 +293,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

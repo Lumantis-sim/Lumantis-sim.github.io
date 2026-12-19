@@ -6,7 +6,7 @@
 <title>y+: how to size the first cell near a wall | Lumantis</title>
 <meta name="description" content="What y+ measures, wall functions or a resolved boundary layer, and how to estimate the first cell height before meshing, with a worked example.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/notes/y-plus-first-cell-height/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/y-plus-premiere-maille-paroi/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/en/#prestations">Services</a>
             <a href="/en/#demonstration">Case study</a>
             <a href="/en/#validation">Validation</a>
-            <a href="/en/notes/">Notes</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
             <a href="/en/#apropos">About</a>
             <a href="/notes/y-plus-premiere-maille-paroi/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,14 +133,28 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-y-measures">What y+ measures</a></li>
+                    <li><a href="#three-regions-near-the-wall">Three regions near the wall</a></li>
+                    <li><a href="#two-ways-of-handling-the-wall">Two ways of handling the wall</a></li>
+                    <li><a href="#estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</a></li>
+                    <li><a href="#checking-after-the-run">Checking after the run</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>What y+ measures</h2>
+<h2 id="what-y-measures">What y+ measures</h2>
 <p>Near a wall, the air velocity goes from zero to its free-stream value over a very thin layer, the boundary layer. y+ measures the distance to the wall in the unit that suits this layer:</p>
 <p class="formule"><span><var>y</var><sup>+</sup> = <var>u</var><sub>τ</sub> <var>y</var> / <var>ν</var></span> <span>with <var>u</var><sub>τ</sub> = √(<var>τ</var><sub>w</sub> / <var>ρ</var>)</span></p>
 <p><var>y</var> is the distance between the wall and the centre of the first cell, <var>ν</var> the kinematic viscosity of the fluid, <var>τ</var><sub>w</sub> the wall shear stress and <var>u</var><sub>τ</sub> the friction velocity derived from it. In OpenFOAM, as in most finite-volume codes, <var>y</var> is measured at the cell centre: the cell height is roughly twice that.</p>
 
-<h2>Three regions near the wall</h2>
+<h2 id="three-regions-near-the-wall">Three regions near the wall</h2>
 <ul>
 <li>The viscous sublayer, up to y+ ≈ 5: viscosity dominates and velocity grows linearly, u+ = y+.</li>
 <li>The buffer layer, between about 5 and 30: neither law describes the profile well.</li>
@@ -177,12 +192,12 @@
                 <figcaption>Dimensionless velocity profile near a smooth wall. The shaded bands are the two usual positions of the first cell.</figcaption>
             </figure>
 
-<h2>Two ways of handling the wall</h2>
+<h2 id="two-ways-of-handling-the-wall">Two ways of handling the wall</h2>
 <p><strong>Resolve the boundary layer.</strong> The first cell is placed near y+ ≈ 1, and at least ten or so cells describe the boundary layer, in layers parallel to the wall. This is needed when wall friction or wall heat transfer is precisely what you are after: a heat transfer coefficient, separation on a curved surface, natural convection along a heated wall. The mesh has many more cells.</p>
 <p><strong>Use wall functions.</strong> The first cell is placed in the log-law region, between y+ ≈ 30 and 300, and an empirical law bridges the gap to the wall. The mesh is much lighter. This is often enough for air distribution in a large volume, where wall friction matters little. These laws are less reliable with separation, recirculation or wall heat transfer.</p>
 <p>With standard wall functions, a first cell in the buffer layer should be avoided. Some formulations, such as Spalding's law (<code>nutUSpaldingWallFunction</code> in OpenFOAM), describe the whole profile and are more forgiving.</p>
 
-<h2>Estimating the first cell before meshing</h2>
+<h2 id="estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</h2>
 <p>The wall friction is not known before the run, but a flat-plate correlation gives its order of magnitude, which is enough:</p>
 <ol>
 <li>Reynolds number over a characteristic length <var>L</var>: <var>Re</var> = <var>U</var> <var>L</var> / <var>ν</var>;</li>
@@ -193,7 +208,7 @@
 <p>Example: air at 3 m/s along a 2 m wall, <var>ν</var> = 1.5 × 10<sup>−5</sup> m²/s. This gives <var>Re</var> = 4 × 10<sup>5</sup>, <var>C</var><sub>f</sub> ≈ 0.0043 and <var>u</var><sub>τ</sub> ≈ 0.14 m/s. For y+ = 1, <var>y</var> ≈ 0.11 mm, so a first cell of about 0.2 mm. With wall functions, y+ between 30 and 100 gives <var>y</var> between 3.2 and 11 mm, so a first cell of 6 to 22 mm. The example aims at the low end of the range: the upper limit depends on the Reynolds number, and staying around 30 to 100 keeps the first cell well inside the boundary layer.</p>
 <p>The two approaches differ by a factor of 30 to 100 on the first cell. In a warehouse with thousands of square metres of walls, that is what takes a calculation from a few million cells to many more.</p>
 
-<h2>Checking after the run</h2>
+<h2 id="checking-after-the-run">Checking after the run</h2>
 <p>The estimate is only approximate: the actual friction varies along the walls. After the run, OpenFOAM gives y+ on each wall with the command <code>simpleFoam -postProcess -func yPlus</code>, or the <code>yPlus</code> function during the run. Look at its distribution on the walls that matter, not just the average. At stagnation and separation points the friction drops to zero and y+ falls locally: this is normal and does not point to a mesh problem.</p>
 <p>A report should state the wall treatment chosen and why, the number of cell layers near the walls, and the y+ values (minimum, mean, maximum) on the important surfaces. A bare statement that "y+ is acceptable" is not enough to judge.</p>
 
@@ -202,7 +217,7 @@
 <p>y+ is chosen before meshing, according to what you want to compute: around 1 if wall friction or wall heat transfer is involved, between 30 and 300 with wall functions for air distribution in a large volume. It is then checked, wall by wall.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li>F. M. White, Fluid Mechanics, McGraw-Hill, boundary layer chapter (flat-plate skin friction correlation).</li>
 <li>S. B. Pope, Turbulent Flows, Cambridge University Press, 2000, chapter 7 (wall-bounded flows).</li>
@@ -210,10 +225,25 @@
 <li><a href="https://doc.openfoam.com/2606/tools/post-processing/function-objects/field/yPlus">OpenFOAM documentation, yPlus function object.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-y-measures">What y+ measures</a></li>
+                    <li><a href="#three-regions-near-the-wall">Three regions near the wall</a></li>
+                    <li><a href="#two-ways-of-handling-the-wall">Two ways of handling the wall</a></li>
+                    <li><a href="#estimating-the-first-cell-before-meshing">Estimating the first cell before meshing</a></li>
+                    <li><a href="#checking-after-the-run">Checking after the run</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/cfd-glossary/"><span class="sens">Previous note</span>CFD simulation glossary</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -243,13 +273,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -263,30 +295,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

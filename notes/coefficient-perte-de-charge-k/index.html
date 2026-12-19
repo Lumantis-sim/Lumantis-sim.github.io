@@ -6,7 +6,7 @@
 <title>Coefficient de perte de charge K : bien le définir | Lumantis</title>
 <meta name="description" content="Pourquoi le K d'une même grille peut presque tripler selon sa définition : section de référence, pression totale ou statique, loi de perte de charge.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/coefficient-perte-de-charge-k/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/#prestations">Prestations</a>
             <a href="/#demonstration">Étude de cas</a>
             <a href="/#validation">Validation</a>
-            <a href="/notes/">Notes</a>
+            <a href="/notes/" aria-current="page">Notes</a>
             <a href="/#apropos">À propos</a>
             <a href="/en/notes/pressure-loss-coefficient-k/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,14 +133,28 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#la-definition">La définition</a></li>
+                    <li><a href="#le-piege-de-la-section-de-reference">Le piège de la section de référence</a></li>
+                    <li><a href="#pression-totale-ou-pression-statique">Pression totale ou pression statique</a></li>
+                    <li><a href="#k-est-il-constant">K est-il constant ?</a></li>
+                    <li><a href="#ce-qu-il-faut-preciser">Ce qu'il faut préciser</a></li>
+                    <li><a href="#references">Références</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>La définition</h2>
+<h2 id="la-definition">La définition</h2>
 <p>Le coefficient de perte de charge rapporte la perte de pression totale à la pression dynamique dans une section choisie :</p>
 <p class="formule"><span><var>K</var> = Δ<var>p</var><sub>t</sub> / (½ <var>ρ</var> <var>v</var><sub>réf</sub><sup>2</sup>)</span> <span>avec <var>v</var><sub>réf</sub> = <var>Q</var> / <var>A</var><sub>réf</sub></span></p>
 <p>Δ<var>p</var><sub>t</sub> est la perte de pression totale entre l'amont et l'aval, en pascals, <var>ρ</var> la masse volumique de l'air (environ 1,2 kg/m³ à 20 °C), <var>Q</var> le débit et <var>A</var><sub>réf</sub> la section de référence. Tout se joue dans ce dernier terme.</p>
 
-<h2>Le piège de la section de référence</h2>
+<h2 id="le-piege-de-la-section-de-reference">Le piège de la section de référence</h2>
 <p>Pour une même bouche, on peut prendre comme référence la section du raccordement, la section frontale de la grille, ou sa section libre de passage, plus petite à cause des ailettes. À débit donné, la vitesse de référence varie comme l'inverse de la section, et K comme le carré de la section :</p>
 <p class="formule"><var>K</var><sub>2</sub> = <var>K</var><sub>1</sub> × (<var>A</var><sub>2</sub> / <var>A</var><sub>1</sub>)<sup>2</sup></p>
 <p>Prenons une grille dont la section libre vaut 60 % de la section frontale. Un K de 3 rapporté à la section libre devient 3 × (1 / 0,6)², soit environ 8,3, rapporté à la section frontale. Même grille, même perte de charge, et un facteur 2,8 entre les deux chiffres. Un K donné sans sa section de référence ne permet aucune comparaison.</p>
@@ -175,13 +190,13 @@
                 <figcaption>Le montage de calcul reprend celui des essais normalisés : gaine droite en amont, bouche, grand volume en aval.</figcaption>
             </figure>
 
-<h2>Pression totale ou pression statique</h2>
+<h2 id="pression-totale-ou-pression-statique">Pression totale ou pression statique</h2>
 <p>Certains documents donnent une perte de pression statique, d'autres une perte de pression totale. Entre une gaine et une pièce, la différence est la pression dynamique dans la gaine, loin d'être négligeable aux vitesses habituelles. Pour dimensionner un réseau, c'est la perte de pression totale qui s'additionne aux autres pertes de charge. Il faut donc savoir laquelle des deux on lit.</p>
 
-<h2>K est-il constant ?</h2>
+<h2 id="k-est-il-constant">K est-il constant ?</h2>
 <p>Pour une grille en écoulement turbulent, K varie peu avec le débit : la perte de charge augmente à peu près comme le carré du débit. À faible vitesse, ou pour des fentes très fines, la viscosité joue davantage et l'exposant baisse un peu. C'est pour cela qu'on calcule, ou qu'on mesure, plusieurs débits, et qu'on ajuste une loi Δ<var>p</var> = <var>C</var> · <var>Q</var><sup><var>n</var></sup> au lieu de supposer <var>n</var> = 2.</p>
 
-<h2>Ce qu'il faut préciser</h2>
+<h2 id="ce-qu-il-faut-preciser">Ce qu'il faut préciser</h2>
 <ul>
 <li>la définition de K, et la section de référence avec sa valeur en m² ;</li>
 <li>s'il s'agit d'une perte de pression totale ou statique ;</li>
@@ -198,16 +213,32 @@
 <p>Un coefficient K n'a de sens qu'avec sa section de référence et le type de pression utilisé. Pour une gamme de produits, il vaut mieux fixer ces définitions une fois pour toutes et les écrire dans chaque fiche.</p>
 </div>
 
-            <h2 class="references-titre">Références</h2>
+            <h2 id="references" class="references-titre">Références</h2>
             <ol class="references">
 <li><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-12238/ventilation-for-buildings-air-terminal-devices-aerodynamic-testing-and-rati/fa042097/19171">NF EN 12238, Ventilation des bâtiments, bouches d'air : essais aérodynamiques et évaluation pour application en diffusion par mélange, AFNOR, 2001.</a></li>
 <li>I. E. Idelchik, Handbook of Hydraulic Resistance, référence classique pour les coefficients de perte de charge.</li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#la-definition">La définition</a></li>
+                    <li><a href="#le-piege-de-la-section-de-reference">Le piège de la section de référence</a></li>
+                    <li><a href="#pression-totale-ou-pression-statique">Pression totale ou pression statique</a></li>
+                    <li><a href="#k-est-il-constant">K est-il constant ?</a></li>
+                    <li><a href="#ce-qu-il-faut-preciser">Ce qu'il faut préciser</a></li>
+                    <li><a href="#references">Références</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Note précédente et suivante">
+        <a class="precedente" href="/notes/cartographie-thermique-entrepot-sondes/"><span class="sens">Note précédente</span>Cartographie thermique d'un entrepôt : où placer les sondes</a>
+        <a class="suivante" href="/notes/incertitude-numerique-gci/"><span class="sens">Note suivante</span>Incertitude numérique : la méthode GCI en pratique</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Pour aller plus loin</h2>
@@ -237,13 +268,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Pages du site">
-            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
-            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
-            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
-            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
-            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
-            <a href="/notes/">Notes techniques</a>
-            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Mentions légales</summary>
@@ -257,30 +290,13 @@
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
                 <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

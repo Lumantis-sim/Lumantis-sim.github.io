@@ -6,7 +6,7 @@
 <title>Relire un rapport CFD : la liste de contrôle | Lumantis</title>
 <meta name="description" content="Les questions à poser à un rapport de simulation avant de s'en servir : géométrie, conditions aux limites, maillage, convergence, incertitude, conclusions.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/relire-rapport-cfd-liste-controle/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/#prestations">Prestations</a>
             <a href="/#demonstration">Étude de cas</a>
             <a href="/#validation">Validation</a>
-            <a href="/notes/">Notes</a>
+            <a href="/notes/" aria-current="page">Notes</a>
             <a href="/#apropos">À propos</a>
             <a href="/en/notes/cfd-report-review-checklist/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,15 +133,29 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#la-question-et-le-perimetre">La question et le périmètre</a></li>
+                    <li><a href="#le-modele">Le modèle</a></li>
+                    <li><a href="#le-maillage">Le maillage</a></li>
+                    <li><a href="#la-convergence">La convergence</a></li>
+                    <li><a href="#les-resultats-et-les-conclusions">Les résultats et les conclusions</a></li>
+                    <li><a href="#references">Références</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>La question et le périmètre</h2>
+<h2 id="la-question-et-le-perimetre">La question et le périmètre</h2>
 <ul>
 <li>La question à laquelle le calcul répond est-elle écrite ?</li>
 <li>Le rapport dit-il ce qui n'a pas été étudié ?</li>
 </ul>
 
-<h2>Le modèle</h2>
+<h2 id="le-modele">Le modèle</h2>
 <ul>
 <li>La géométrie simplifiée est-elle montrée, et les simplifications justifiées ?</li>
 <li>Les conditions aux limites sont-elles listées, avec leur origine : mesure, fiche technique, hypothèse ?</li>
@@ -148,7 +163,7 @@
 <li>Les propriétés physiques sont-elles données ?</li>
 </ul>
 
-<h2>Le maillage</h2>
+<h2 id="le-maillage">Le maillage</h2>
 <ul>
 <li>Le nombre de mailles et les critères de qualité sont-ils donnés ?</li>
 <li>La résolution près des parois est-elle cohérente avec le traitement de paroi choisi ?</li>
@@ -161,14 +176,14 @@
                 <figcaption>Trois maillages de finesse croissante, sur le <a href="/#validation">cas de validation</a> : le test minimal pour savoir si un résultat dépend du maillage.</figcaption>
             </figure>
 
-<h2>La convergence</h2>
+<h2 id="la-convergence">La convergence</h2>
 <ul>
 <li>Les résidus et l'évolution des grandeurs suivies sont-ils montrés ?</li>
 <li>Les bilans de masse et d'énergie sont-ils fermés, et à combien près ?</li>
 <li>Pour un calcul instationnaire, la durée simulée et le pas de temps sont-ils justifiés ?</li>
 </ul>
 
-<h2>Les résultats et les conclusions</h2>
+<h2 id="les-resultats-et-les-conclusions">Les résultats et les conclusions</h2>
 <ul>
 <li>Les grandeurs qui servent à décider sont-elles données avec une incertitude ?</li>
 <li>Le calcul est-il comparé à des mesures ou à un cas de référence ?</li>
@@ -181,16 +196,32 @@
 <p>Un rapport qui ne répond pas à ces questions n'est pas forcément faux, mais il ne permet pas de savoir s'il est juste. Pour une décision importante, une relecture indépendante coûte peu au regard du risque.</p>
 </div>
 
-            <h2 class="references-titre">Références</h2>
+            <h2 id="references" class="references-titre">Références</h2>
             <ol class="references">
 <li>ASME V&amp;V 20, Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer.</li>
 <li><a href="https://doi.org/10.1115/1.2960953">I. B. Celik et al., Procedure for Estimation and Reporting of Uncertainty Due to Discretization in CFD Applications, Journal of Fluids Engineering 130(7), 2008.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#la-question-et-le-perimetre">La question et le périmètre</a></li>
+                    <li><a href="#le-modele">Le modèle</a></li>
+                    <li><a href="#le-maillage">Le maillage</a></li>
+                    <li><a href="#la-convergence">La convergence</a></li>
+                    <li><a href="#les-resultats-et-les-conclusions">Les résultats et les conclusions</a></li>
+                    <li><a href="#references">Références</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Note précédente et suivante">
+        <a class="precedente" href="/notes/openfoam-etude-industrielle/"><span class="sens">Note précédente</span>OpenFOAM pour une étude industrielle : ce que ça change pour vous</a>
+        <a class="suivante" href="/notes/lexique-simulation-cfd/"><span class="sens">Note suivante</span>Lexique de la simulation CFD</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Pour aller plus loin</h2>
@@ -220,13 +251,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Pages du site">
-            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
-            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
-            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
-            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
-            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
-            <a href="/notes/">Notes techniques</a>
-            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Mentions légales</summary>
@@ -240,30 +273,13 @@
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
                 <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

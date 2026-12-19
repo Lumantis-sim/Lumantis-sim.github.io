@@ -6,7 +6,7 @@
 <title>Captage de polluants : sorbonnes et hottes par CFD | Lumantis</title>
 <meta name="description" content="Simulation CFD du captage des polluants : sorbonnes, hottes, bras aspirants. Efficacité réelle, exposition de l'opérateur, débit juste nécessaire.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/captage-polluants-sorbonnes/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
 <script type="application/ld+json">
@@ -263,7 +264,7 @@
         </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="titre-contact">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-contact">Parlons de votre projet</h2>
@@ -294,13 +295,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Pages du site">
-            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
-            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
-            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
-            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
-            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
-            <a href="/notes/">Notes techniques</a>
-            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Mentions légales</summary>
@@ -314,30 +317,13 @@
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
                 <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

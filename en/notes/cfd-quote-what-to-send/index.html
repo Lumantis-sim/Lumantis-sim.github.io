@@ -6,7 +6,7 @@
 <title>CFD study quote: what to prepare | Lumantis</title>
 <meta name="description" content="The question to answer, the geometry, the operating conditions, the measurements, the deliverable: what makes a CFD study quick and accurate to quote.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/notes/cfd-quote-what-to-send/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/devis-etude-cfd-informations/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/en/#prestations">Services</a>
             <a href="/en/#demonstration">Case study</a>
             <a href="/en/#validation">Validation</a>
-            <a href="/en/notes/">Notes</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
             <a href="/en/#apropos">About</a>
             <a href="/notes/devis-etude-cfd-informations/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,13 +133,26 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-question-to-answer">The question to answer</a></li>
+                    <li><a href="#the-geometry">The geometry</a></li>
+                    <li><a href="#the-operating-conditions">The operating conditions</a></li>
+                    <li><a href="#existing-measurements">Existing measurements</a></li>
+                    <li><a href="#the-deliverable-and-the-deadline">The deliverable and the deadline</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>The question to answer</h2>
+<h2 id="the-question-to-answer">The question to answer</h2>
 <p>This is the most important point, and the one most often left out. “Simulate the airflow in the room” is not enough to quote. “Find out whether the temperature stays between 15 and 25 °C where the products are, in summer and winter, with the current air supply” defines the model, the cases to run and the deliverable.</p>
 <p>A good question leads to a decision: approve a design, choose between two solutions, explain a fault, give a value to a client.</p>
 
-<h2>The geometry</h2>
+<h2 id="the-geometry">The geometry</h2>
 <ul>
 <li>For a product: the 3D model, preferably as STEP, and a dimensioned drawing.</li>
 <li>For a room: dimensioned drawings showing the equipment, or a 3D survey.</li>
@@ -146,7 +160,7 @@
 </ul>
 <p>A very detailed geometry is not necessarily useful: screws, fillets and small holes are removed before meshing. This clean-up is part of the quote, and its cost depends on the state of the file.</p>
 
-<h2>The operating conditions</h2>
+<h2 id="the-operating-conditions">The operating conditions</h2>
 <ul>
 <li>flow rates, pressures, inlet and outlet temperatures;</li>
 <li>heat dissipated and where;</li>
@@ -161,10 +175,10 @@
                 <figcaption>Who does what during a study, and the file formats exchanged.</figcaption>
             </figure>
 
-<h2>Existing measurements</h2>
+<h2 id="existing-measurements">Existing measurements</h2>
 <p>Temperature readings, a pressure loss measured on a test rig, a velocity taken with an anemometer: even partial measurements are used to check that the model reproduces the real situation before comparing options. They greatly increase confidence in the conclusions.</p>
 
-<h2>The deliverable and the deadline</h2>
+<h2 id="the-deliverable-and-the-deadline">The deliverable and the deadline</h2>
 <ul>
 <li>the expected format: report, result tables, figures to show a client, case files;</li>
 <li>the language of the report;</li>
@@ -176,13 +190,26 @@
 <h3>Key points</h3>
 <p>A few lines by e-mail are enough to start: the question, the data you have and the deadline. The rest is clarified during scoping, and the assumptions are written into the quote.</p>
 </div>
-
-
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-question-to-answer">The question to answer</a></li>
+                    <li><a href="#the-geometry">The geometry</a></li>
+                    <li><a href="#the-operating-conditions">The operating conditions</a></li>
+                    <li><a href="#existing-measurements">Existing measurements</a></li>
+                    <li><a href="#the-deliverable-and-the-deadline">The deliverable and the deadline</a></li>
+                </ol>
+            </nav>
+            </div>
         </div>
     </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="precedente" href="/en/notes/warehouse-thermal-stratification/"><span class="sens">Previous note</span>Winter stratification: why warm air stays under the roof</a>
+        <a class="suivante" href="/en/notes/openfoam-industrial-study/"><span class="sens">Next note</span>OpenFOAM for an industrial study: what it changes for you</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -212,13 +239,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -232,30 +261,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

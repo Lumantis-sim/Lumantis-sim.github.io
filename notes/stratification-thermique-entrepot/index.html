@@ -6,7 +6,7 @@
 <title>Stratification d'un entrepôt en hiver | Lumantis</title>
 <meta name="description" content="Pourquoi l'air chaud soufflé en hauteur reste sous la toiture d'un entrepôt en hiver, pourquoi la régulation ne le voit pas, et quels leviers comparer.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/stratification-thermique-entrepot/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/#prestations">Prestations</a>
             <a href="/#demonstration">Étude de cas</a>
             <a href="/#validation">Validation</a>
-            <a href="/notes/">Notes</a>
+            <a href="/notes/" aria-current="page">Notes</a>
             <a href="/#apropos">À propos</a>
             <a href="/en/notes/warehouse-thermal-stratification/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,13 +133,25 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#le-mecanisme">Le mécanisme</a></li>
+                    <li><a href="#ce-que-cela-donne-dans-un-local">Ce que cela donne dans un local</a></li>
+                    <li><a href="#les-leviers">Les leviers</a></li>
+                    <li><a href="#references">Références</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>Le mécanisme</h2>
+<h2 id="le-mecanisme">Le mécanisme</h2>
 <p>L'air chaud est plus léger que l'air ambiant : à 30 °C, sa masse volumique est inférieure d'environ 3 % à celle d'un air à 20 °C. Un jet chaud soufflé à l'horizontale en hauteur tend donc à monter et à rester sous la toiture. Il n'atteint la zone utile que si son élan suffit à vaincre la poussée d'Archimède, ce qui dépend de sa vitesse mais aussi de l'écart de température, de la hauteur de soufflage et des obstacles. Le rapport entre les deux s'exprime par le nombre d'Archimède du jet : plus il est grand, c'est-à-dire un jet lent et un fort écart de température, plus le jet reste en haut.</p>
 <p>En été, c'est l'inverse. L'air froid soufflé en hauteur est plus lourd, il tombe vers le sol et brasse bien le local. Une même installation peut donc fonctionner correctement en été et mal en hiver.</p>
 
-<h2>Ce que cela donne dans un local</h2>
+<h2 id="ce-que-cela-donne-dans-un-local">Ce que cela donne dans un local</h2>
             <figure class="figure-service">
                 <a class="planche-cadre" href="/demo/cartes_hiver.webp" target="_blank" rel="noopener" title="Ouvrir l'image en grand">
                     <picture><source media="(max-width: 699px)" srcset="/demo/cartes_hiver_v-480.webp 480w, /demo/cartes_hiver_v.webp 730w" sizes="100vw" width="730" height="2095"><img src="/demo/cartes_hiver.webp" srcset="/demo/cartes_hiver-480.webp 480w, /demo/cartes_hiver-640.webp 640w, /demo/cartes_hiver-800.webp 800w, /demo/cartes_hiver.webp 1400w" sizes="(max-width: 900px) 92vw, (max-width: 1180px) 42vw, 494px" alt="Températures en hiver à trois hauteurs de rack et coupe verticale du local" width="1400" height="1183" loading="lazy" decoding="async"></picture>
@@ -147,7 +160,7 @@
             </figure>
 <p>Dans l'étude de cas publiée sur ce site, un local fictif de 12 × 8 × 4,5 m avec une consigne de 22 ± 3 °C au contact des produits, l'hiver donne 7 °C d'écart entre le sol et le plafond. Le bas des racks est frais, le haut trop chaud, et 10 % de l'air autour des racks sort de la plage. L'air repris par la centrale est à 21,9 °C. Une régulation sur la reprise voit une température correcte et ne corrige rien.</p>
 
-<h2>Les leviers</h2>
+<h2 id="les-leviers">Les leviers</h2>
 <ul>
 <li>Souffler plus bas, ou orienter les bouches vers le bas en hiver, avec des ailettes réglables ou des bouches à jet variable.</li>
 <li>Souffler plus vite à débit égal, avec des bouches de plus petite section : le jet porte plus loin avant d'être freiné par la flottabilité. Le bruit et la vitesse d'air dans la zone occupée limitent ce levier.</li>
@@ -162,15 +175,29 @@
 <p>Un soufflage chaud en hauteur stratifie facilement, et la sonde de reprise ne le voit pas. Avant de modifier l'installation, il faut savoir où se trouve l'air hors plage, et quel levier le corrige sans créer de problème ailleurs.</p>
 </div>
 
-            <h2 class="references-titre">Références</h2>
+            <h2 id="references" class="references-titre">Références</h2>
             <ol class="references">
 <li>ASHRAE Handbook, Fundamentals, chapitre Space Air Diffusion : jets, flottabilité et diffusion de l'air dans les locaux.</li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#le-mecanisme">Le mécanisme</a></li>
+                    <li><a href="#ce-que-cela-donne-dans-un-local">Ce que cela donne dans un local</a></li>
+                    <li><a href="#les-leviers">Les leviers</a></li>
+                    <li><a href="#references">Références</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Note précédente et suivante">
+        <a class="precedente" href="/notes/incertitude-numerique-gci/"><span class="sens">Note précédente</span>Incertitude numérique : la méthode GCI en pratique</a>
+        <a class="suivante" href="/notes/devis-etude-cfd-informations/"><span class="sens">Note suivante</span>Devis d'étude CFD : les informations à préparer</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Pour aller plus loin</h2>
@@ -200,13 +227,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Pages du site">
-            <a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a>
-            <a href="/caracterisation-grilles-bouches/">Grilles et bouches</a>
-            <a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a>
-            <a href="/sous-traitance-cfd/">Sous-traitance CFD</a>
-            <a href="/verification-calcul-cfd/">Relecture de calculs</a>
-            <a href="/notes/">Notes techniques</a>
-            <a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Mentions légales</summary>
@@ -220,30 +249,13 @@
                 <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
                 <p>Les visuels de la section « Travaux » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
                 <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
-                <p>Police de caractères : Archivo, sous licence SIL Open Font License 1.1.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

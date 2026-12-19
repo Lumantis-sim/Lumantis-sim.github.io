@@ -6,7 +6,7 @@
 <title>Temperature mapping: where to put the probes | Lumantis</title>
 <meta name="description" content="What GDP and the WHO guidance say about warehouse temperature mapping, and what a CFD simulation adds when deciding where the probes go.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://lumantis-sim.github.io/en/notes/temperature-mapping-probe-placement/">
 <link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/notes/cartographie-thermique-entrepot-sondes/">
@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
 <script type="application/ld+json">
@@ -97,7 +98,7 @@
             <a href="/en/#prestations">Services</a>
             <a href="/en/#demonstration">Case study</a>
             <a href="/en/#validation">Validation</a>
-            <a href="/en/notes/">Notes</a>
+            <a href="/en/notes/" aria-current="page">Notes</a>
             <a href="/en/#apropos">About</a>
             <a href="/notes/cartographie-thermique-entrepot-sondes/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
             <a href="#contact" class="bouton bouton-clair">Contact</a>
@@ -132,13 +133,26 @@
         </div>
     </header>
     <div class="conteneur note-corps">
-        <div class="note-texte">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#what-the-guidelines-require">What the guidelines require</a></li>
+                    <li><a href="#what-the-who-guidance-recommends">What the WHO guidance recommends</a></li>
+                    <li><a href="#what-a-grid-can-miss">What a grid can miss</a></li>
+                    <li><a href="#what-a-simulation-adds">What a simulation adds</a></li>
+                    <li><a href="#references">References</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
 
-<h2>What the guidelines require</h2>
+<h2 id="what-the-guidelines-require">What the guidelines require</h2>
 <p>The EU guidelines on Good Distribution Practice of medicinal products (2013/C 343/01, section 3.2.1) require an initial temperature mapping of the storage area before use, under representative conditions. It must be repeated according to a risk assessment, or after significant changes to the building or the temperature control system. Permanent monitoring probes are then placed according to its results.</p>
 <p>The guidelines do not say how to carry out the mapping. The most detailed reference is the WHO technical supplement on temperature mapping of storage areas (supplement 8 to Technical Report Series No. 961, 2015 version).</p>
 
-<h2>What the WHO guidance recommends</h2>
+<h2 id="what-the-who-guidance-recommends">What the WHO guidance recommends</h2>
 <p>The references in brackets point to the sections of supplement 8 (May 2015 version).</p>
 <ul>
 <li>Loggers laid out in a grid, every 5 to 10 m. In very large buildings the spacing can go up to 20 or 30 m (section 2.2.6, step 5).</li>
@@ -150,11 +164,11 @@
 </ul>
 <p>The guidance also asks for the air outlets, fans and heat or cold sources to be recorded, and for zones unsuitable for storage to be identified, for example close to a cold air stream.</p>
 
-<h2>What a grid can miss</h2>
+<h2 id="what-a-grid-can-miss">What a grid can miss</h2>
 <p>A regular grid gives the temperature where the probes are. Between two probes 8 m apart, a cold air jet or a pocket of warm air can go unnoticed. The largest deviations are often where the grid is sparsest: at the top of the racks, against a sun-exposed wall, at the end of an aisle the air barely reaches.</p>
 <p>A mapping study is expensive to repeat: a week per season, installing and removing the loggers, then the report. It pays to have the probes in the right place the first time.</p>
 
-<h2>What a simulation adds</h2>
+<h2 id="what-a-simulation-adds">What a simulation adds</h2>
 <p>A simulation of the airflow (CFD) gives the temperature throughout the volume, for each season and each setting of the air handling system. It does not replace measurement, which remains the evidence the guidelines ask for. It helps prepare it:</p>
 <ul>
 <li>locate the warmest and coldest zones, and add probes there;</li>
@@ -175,16 +189,30 @@
 <p>The WHO guidance gives a starting method: a 5 to 10 m grid, several heights, seven days, two seasons. A prior simulation lets you add probes where the airflow justifies it, and put the permanent probes where they matter.</p>
 </div>
 
-            <h2 class="references-titre">References</h2>
+            <h2 id="references" class="references-titre">References</h2>
             <ol class="references">
 <li><a href="https://op.europa.eu/en/publication-detail/-/publication/b9c5c838-5415-11e3-8945-01aa75ed71a1">European Commission, Guidelines of 5 November 2013 on Good Distribution Practice of medicinal products for human use (2013/C 343/01).</a></li>
 <li><a href="https://www.who.int/publications/m/item/Annex-9-g-trs-961">WHO, Temperature mapping of storage areas, technical supplement 8 to Technical Report Series No. 961, 2015.</a></li>
             </ol>
         </div>
-    </div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#what-the-guidelines-require">What the guidelines require</a></li>
+                    <li><a href="#what-the-who-guidance-recommends">What the WHO guidance recommends</a></li>
+                    <li><a href="#what-a-grid-can-miss">What a grid can miss</a></li>
+                    <li><a href="#what-a-simulation-adds">What a simulation adds</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    <nav class="note-nav conteneur" aria-label="Previous and next note">
+        <a class="suivante" href="/en/notes/pressure-loss-coefficient-k/"><span class="sens">Next note</span>Pressure loss coefficient K: define it before you compare it</a>
+    </nav>
     </article>
 
-    <section class="section" id="contact" aria-labelledby="titre-suite">
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
         <div class="conteneur">
             <div class="section-tete">
                 <h2 id="titre-suite">Further reading</h2>
@@ -214,13 +242,15 @@
     <div class="conteneur">
         <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
         <nav class="pied-liens" aria-label="Site pages">
-            <a href="/en/warehouse-airflow-study/">Warehouse airflow</a>
-            <a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a>
-            <a href="/en/thermal-cooling-simulation/">Thermal and cooling</a>
-            <a href="/en/cfd-subcontracting/">CFD subcontracting</a>
-            <a href="/en/cfd-calculation-review/">Calculation review</a>
-            <a href="/en/notes/">Technical notes</a>
-            <a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a>
+            <ul class="pied-liste">
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
         </nav>
         <details class="mentions">
             <summary>Legal notice</summary>
@@ -234,30 +264,13 @@
                 <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
                 <p>The images in the “Research work” section illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
                 <p>This site sets no cookies and collects no personal data. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
-                <p>Typeface: Archivo, under the SIL Open Font License 1.1.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
             </div>
         </details>
     </div>
 </footer>
 
-<script>
-(function () {
-    var bouton = document.getElementById('boutonMenu');
-    var menu = document.getElementById('menuMobile');
-    function ouvrir(o) {
-        menu.classList.toggle('ouvert', o);
-        bouton.setAttribute('aria-expanded', String(o));
-        bouton.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-    }
-    bouton.addEventListener('click', function () { ouvrir(bouton.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') ouvrir(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
-    var entete = document.getElementById('entete');
-    function defile() { entete.classList.toggle('decollee', window.scrollY > 8); }
-    defile();
-    window.addEventListener('scroll', defile, { passive: true });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 <script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
