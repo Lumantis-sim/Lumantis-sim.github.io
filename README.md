@@ -12,6 +12,7 @@ Site statique en français et en anglais, publié avec GitHub Pages : des pages 
 | Validation | `/validation/` | `/en/validation/` |
 | Méthode, formules, questions | `/methode/` | `/en/method/` |
 | À propos, travaux de recherche | `/a-propos/` | `/en/about/` |
+| Exemples de calcul | `/exemple-grille-a-lames/`, `/exemple-espace-spa/` | `/en/louvred-grille-example/`, `/en/spa-airflow-example/` |
 | Notes techniques | `/notes/` | `/en/notes/` |
 
 Chaque prestation a aussi sa propre page, à la racine en français et sous `/en/` en anglais.

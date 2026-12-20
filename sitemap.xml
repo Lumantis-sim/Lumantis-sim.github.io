@@ -2,28 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://lumantis-sim.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/prestations/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/prestations/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/prestations/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/en/services/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/prestations/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/services/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/prestations/"/>
@@ -209,6 +209,34 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/data-centre-cooling/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/refroidissement-data-center/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/aeraulique-piscine-spa/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pool-spa-airflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/pool-spa-airflow/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pool-spa-airflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/exemple-espace-spa/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-espace-spa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/spa-airflow-example/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-espace-spa/"/>
+  </url>
+  <url>
+    <loc>https://lumantis-sim.github.io/en/spa-airflow-example/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-espace-spa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/spa-airflow-example/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-espace-spa/"/>
   </url>
   <url>
     <loc>https://lumantis-sim.github.io/simulation-combustion-bruleurs/</loc>

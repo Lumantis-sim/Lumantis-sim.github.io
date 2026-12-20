@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemple : la buée sur le vitrage d'un spa, par le calcul | Lumantis</title>
+<meta name="description" content="Un espace spa fictif calculé sous OpenFOAM, avec deux positions de soufflage : trajet de l'air, point de rosée sur le vitrage, humidité et incertitude de maillage.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/exemple-espace-spa/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-espace-spa/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/spa-airflow-example/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-espace-spa/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/exemple-espace-spa/">
+<meta property="og:title" content="Exemple : la buée sur le vitrage d'un spa, par le calcul | Lumantis">
+<meta property="og:description" content="Un espace spa fictif calculé sous OpenFOAM, avec deux positions de soufflage : trajet de l'air, point de rosée sur le vitrage, humidité et incertitude de maillage.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-exemple-spa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Notes techniques, Lumantis" href="/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Exemple de calcul : la buée sur le vitrage d'un spa",
+    "description": "Un espace spa fictif calculé sous OpenFOAM, avec deux positions de soufflage : trajet de l'air, point de rosée sur le vitrage, humidité et incertitude de maillage.",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/exemple-espace-spa/",
+    "url": "https://lumantis-sim.github.io/exemple-espace-spa/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/fr-exemple-spa.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://lumantis-sim.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Prestations",
+        "item": "https://lumantis-sim.github.io/prestations/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Piscines et spas",
+        "item": "https://lumantis-sim.github.io/aeraulique-piscine-spa/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Exemple de calcul",
+        "item": "https://lumantis-sim.github.io/exemple-espace-spa/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service page-dossier">
+
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/" class="marque" aria-label="Lumantis, page d'accueil">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="/prestations/" aria-current="true">Prestations</a>
+            <a href="/etude-de-cas/">Étude de cas</a>
+            <a href="/methode/">Méthode</a>
+            <a href="/a-propos/">À propos</a>
+            <a href="/notes/">Notes</a>
+            <a href="/en/spa-airflow-example/" class="langue" lang="en" hreflang="en" title="English version">EN</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/en/spa-airflow-example/" class="langue-mobile" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Appeler le 07 70 29 08 22" title="Appeler le 07 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Ouvrir le menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Navigation mobile">
+        <a href="/prestations/" aria-current="true">Prestations</a>
+        <a href="/etude-de-cas/">Étude de cas</a>
+        <a href="/methode/">Méthode</a>
+        <a href="/a-propos/">À propos</a>
+        <a href="/notes/">Notes</a>
+        <a href="/en/spa-airflow-example/" lang="en" hreflang="en" title="English version">EN</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a> › <a href="/aeraulique-piscine-spa/">Piscines et spas</a> › <span aria-current="page">Exemple de calcul</span></nav>
+            <h1>Exemple de calcul : la buée sur le vitrage d'un spa</h1>
+            <p class="note-meta">Publié le <time datetime="2026-12-20">20 décembre 2026</time></p>
+            <p class="chapeau">Un bassin à 35 °C, un grand vitrage et −5 °C dehors : j'ai inventé cet espace spa pour montrer ce qu'un calcul apporte. Je compare deux positions de soufflage, avec le même débit et la même température, pour voir laquelle garde la vitre sèche.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Sommaire</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#le-cas">Le cas</a></li>
+                    <li><a href="#le-trajet-de-l-air">Le trajet de l'air</a></li>
+                    <li><a href="#le-vitrage">Le vitrage</a></li>
+                    <li><a href="#l-incertitude-de-maillage">L'incertitude de maillage</a></li>
+                    <li><a href="#ce-que-ce-calcul-ne-dit-pas">Ce que ce calcul ne dit pas</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="le-cas">Le cas</h2>
+<ul>
+<li>Un local de 10 × 6 × 3,2 m, avec un bassin de 4 × 2,5 m à 35 °C.</li>
+<li>Une baie en double vitrage de 5,4 × 2,6 m (Uw = 1,8 W/m²K), par −5 °C dehors.</li>
+<li>960 m³/h d'air soufflé à 33,5 °C et 10,7 g d'eau par kilo d'air, soit cinq volumes du local par heure.</li>
+<li>6,1 kg d'eau évaporée par heure. C'est une estimation pour un bassin occupé, avec un coefficient de 28 m/h selon la VDI 2089.</li>
+<li>Variante A : l'air est soufflé en hauteur sur le mur opposé au vitrage, et repris en bas du même mur.</li>
+<li>Variante B : l'air est soufflé par une fente de 30 mm au pied du vitrage, et repris en hauteur sur le mur opposé.</li>
+</ul>
+<p>Le calcul est fait sous OpenFOAM, en 3D et en régime stationnaire, avec le modèle de turbulence k-ω SST. Il transporte la chaleur et la vapeur d'eau, qui allège l'air, et il donne la température du vitrage. Le local étant symétrique, une seule moitié est calculée, avec environ 264 000 mailles pour le maillage le plus fin.</p>
+
+<h2 id="le-trajet-de-l-air">Le trajet de l'air</h2>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-spa/air_fr_v-480.webp 480w, /exemple-spa/air_fr_v.webp 810w" sizes="92vw" width="810" height="843"><img src="/exemple-spa/air_fr.webp" srcset="/exemple-spa/air_fr-480.webp 480w, /exemple-spa/air_fr-800.webp 800w, /exemple-spa/air_fr.webp 1530w" sizes="(max-width: 900px) 92vw, 760px" alt="Vitesse et trajet de l'air dans une coupe du local, pour les deux positions de soufflage" width="1530" height="1287" loading="lazy" decoding="async"></picture></div>
+<figcaption>Vitesse et trajet de l'air dans une coupe verticale qui passe par le bassin, à 40 cm du milieu du local. Le vitrage est à droite.</figcaption>
+</figure>
+<p>Dans la variante A, le jet n'arrive pas jusqu'à la façade. L'air refroidi par le vitrage coule le long de la vitre, puis glisse au ras de l'eau, à 0,17 m/s en moyenne sur les vingt premiers centimètres. C'est ce mouvement qu'un baigneur peut sentir sur ses épaules mouillées.</p>
+<p>Dans la variante B, l'air chaud et sec monte contre la vitre et s'oppose à cette descente. La nappe se décolle vers deux mètres de haut, puis traverse le local sous le plafond. Au ras de l'eau, l'air circule un peu moins vite, à 0,13 m/s.</p>
+
+<h2 id="le-vitrage">Le vitrage</h2>
+<p>La buée apparaît là où la vitre est plus froide que le point de rosée de l'air qui la touche. La carte montre l'écart entre les deux : plus il est grand, plus la vitre est à l'abri.</p>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-spa/vitrage_fr_v-480.webp 480w, /exemple-spa/vitrage_fr_v.webp 661w" sizes="92vw" width="661" height="857"><img src="/exemple-spa/vitrage_fr.webp" srcset="/exemple-spa/vitrage_fr-480.webp 480w, /exemple-spa/vitrage_fr-800.webp 800w, /exemple-spa/vitrage_fr.webp 1594w" sizes="(max-width: 900px) 92vw, 760px" alt="Écart entre la température du vitrage et le point de rosée, pour les deux positions de soufflage" width="1594" height="605" loading="lazy" decoding="async"></picture></div>
+<figcaption>Température du vitrage moins point de rosée, vue depuis l'intérieur. Le trait noir marque la limite de la buée.</figcaption>
+</figure>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Grandeur</th><th scope="col">Variante A</th><th scope="col">Variante B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Température moyenne de la vitre</th><td>22,4 °C</td><td>24,6 °C</td></tr>
+<tr><th scope="row">Écart moyen avec le point de rosée</th><td>1,2 °C</td><td>7,1 °C</td></tr>
+<tr><th scope="row">Écart le plus faible</th><td>−1,0 °C</td><td>2,2 °C</td></tr>
+<tr><th scope="row">Part de la vitre à moins de 2 °C du point de rosée</th><td>94 %</td><td>0 %</td></tr>
+<tr><th scope="row">Humidité relative au-dessus du bassin</th><td>58 %</td><td>62 %</td></tr>
+<tr><th scope="row">Chaleur perdue par le vitrage</th><td>910 W</td><td>980 W</td></tr>
+</tbody>
+</table>
+<figcaption>Valeurs calculées sur le cas fictif décrit plus haut, avec le maillage le plus fin.</figcaption>
+</figure>
+<p>Dans la variante A, toute la vitre est proche du point de rosée. La buée se forme en bas, au milieu, sur environ 1 % de la surface. Un peu plus de froid dehors suffirait pour qu'elle s'étende.</p>
+<p>Dans la variante B, la vitre est bien plus chaude. Le point le plus faible n'est plus en bas : il est vers deux mètres de haut, là où la nappe d'air se décolle. C'est l'endroit à surveiller dans un vrai projet.</p>
+<p>Cette solution a un coût. La vitre étant plus chaude, elle laisse passer 8 % de chaleur en plus. L'air est aussi un peu plus humide au-dessus du bassin, parce qu'une partie de l'air sec repart sous le plafond vers la reprise.</p>
+
+<h2 id="l-incertitude-de-maillage">L'incertitude de maillage</h2>
+<p>Chaque variante a été calculée sur trois maillages, d'environ 32 000, 90 000 et 264 000 mailles. D'un maillage à l'autre, la température moyenne de la vitre change de moins de 0,3 °C et la chaleur perdue de moins de 1 %.</p>
+<p>L'écart avec le point de rosée est moins stable. Le calcul ne s'arrête pas sur une solution unique : l'air continue d'osciller d'une itération à l'autre, et les valeurs données sont des moyennes. Selon le maillage et la façon de faire cette moyenne, l'écart moyen va de 1,2 à 1,8 °C dans la variante A, et de 6,7 à 7,2 °C dans la variante B. La <a href="/notes/incertitude-numerique-gci/">méthode GCI</a> suppose une solution bien stabilisée, donc je donne ici cette fourchette.</p>
+<p>Dans tous les cas, l'écart entre les deux variantes est d'au moins 5 °C. Les bilans d'air, de chaleur et de vapeur d'eau se referment à 2 % près. Pour un vrai projet où la marge serait faible, un calcul instationnaire permettrait de trancher.</p>
+
+<h2 id="ce-que-ce-calcul-ne-dit-pas">Ce que ce calcul ne dit pas</h2>
+<ul>
+<li>Il n'a pas été comparé à une mesure. Sur un local existant, quelques relevés de température et d'humidité serviraient à vérifier le modèle.</li>
+<li>L'évaporation est imposée, et répartie de façon uniforme sur le bassin. En réalité, elle dépend de l'occupation et de la vitesse de l'air au ras de l'eau.</li>
+<li>Il dit où la buée commence, pas combien d'eau se dépose.</li>
+<li>Le cadre de la fenêtre et le bord du double vitrage ne sont pas représentés. Ils sont plus froids que le milieu de la vitre, et se couvrent de buée en premier.</li>
+<li>Le rayonnement entre les parois est simplifié, et une seule situation d'hiver a été calculée.</li>
+</ul>
+
+<div class="encadre">
+<h3>À retenir</h3>
+<p>Avec le même débit et la même température de soufflage, la position de la bouche suffit à éloigner la vitre de la buée. Le calcul donne aussi le prix de ce choix : ici, 8 % de chaleur perdue en plus par le vitrage.</p>
+</div>
+</div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Sommaire</p>
+                <ol>
+                    <li><a href="#le-cas">Le cas</a></li>
+                    <li><a href="#le-trajet-de-l-air">Le trajet de l'air</a></li>
+                    <li><a href="#le-vitrage">Le vitrage</a></li>
+                    <li><a href="#l-incertitude-de-maillage">L'incertitude de maillage</a></li>
+                    <li><a href="#ce-que-ce-calcul-ne-dit-pas">Ce que ce calcul ne dit pas</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Pour aller plus loin</h2>
+                <p>Vous concevez un espace spa, une piscine ou le traitement d'air qui va avec ?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/aeraulique-piscine-spa/">Voir la prestation : Piscines et spas</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Air%20d%27une%20piscine%20ou%20d%27un%20spa&amp;body=Bonjour%2C%0A%0AContexte%20%3A%0ACe%20que%20vous%20cherchez%20%C3%A0%20savoir%20%3A%0ADonn%C3%A9es%20disponibles%20%3A%0A%C3%89ch%C3%A9ance%20%3A%0A%0A">Écrire un e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Pages du site">
+            <ul class="pied-liste">
+                <li><a href="/caracterisation-grilles-bouches/">Grilles et bouches</a></li>
+                <li><a href="/simulation-thermique-refroidissement/">Thermique et refroidissement</a></li>
+                <li><a href="/captage-polluants-sorbonnes/">Captage des polluants</a></li>
+                <li><a href="/simulation-dispositifs-medicaux/">Dispositifs médicaux</a></li>
+                <li><a href="/simulation-combustion-bruleurs/">Combustion</a></li>
+                <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
+                <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
+                <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/aeraulique-piscine-spa/">Piscines et spas</a></li>
+                <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
+                <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
+                <li><a href="/etude-de-cas/">Étude de cas</a></li>
+                <li><a href="/validation/">Validation</a></li>
+                <li><a href="/methode/">Méthode</a></li>
+                <li><a href="/a-propos/">À propos</a></li>
+                <li><a href="/notes/">Notes techniques</a></li>
+                <li><a href="/assets/plaquette-lumantis-fr.pdf" download>Plaquette (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Mentions légales</summary>
+            <div class="mentions-corps">
+                <p><strong>Éditeur du site :</strong> Raoutsi Gueddoura, entrepreneur individuel (EI), exerçant sous le nom commercial Lumantis.</p>
+                <p><strong>Immatriculation :</strong> Registre national des entreprises (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Siège :</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact :</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">07 70 29 08 22</a></p>
+                <p><strong>Directeur de la publication :</strong> Raoutsi Gueddoura</p>
+                <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis ; contact : <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>TVA :</strong> TVA non applicable, article 293 B du CGI.</p>
+                <p>Les visuels de la page « À propos » illustrent des simulations réalisées dans un cadre académique ou de recherche et restent la propriété des établissements concernés. L'étude de cas porte sur un cas fictif. Le cas de validation reproduit une expérience publiée (Ampofo et Karayiannis, 2003) ; les points de mesure affichés en sont issus. Aucune donnée client confidentielle n'est publiée sur ce site.</p>
+                <p>Ce site ne dépose aucun cookie et je n'y collecte aucune donnée personnelle. L'hébergeur, GitHub, enregistre l'adresse IP des visiteurs pour des raisons de sécurité ; je n'y ai pas accès. La fréquentation est mesurée avec GoatCounter, un outil de statistiques sans cookie qui ne conserve pas les adresses IP et ne permet pas d'identifier les visiteurs. Les polices sont hébergées sur le site. Les messages envoyés par e-mail servent uniquement à répondre à votre demande.</p>
+                <p>Polices de caractères : STIX Two Text et Archivo, sous licence SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

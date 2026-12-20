@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CFD simulation services: airflow, heat transfer, combustion | Lumantis</title>
-<meta name="description" content="Ten simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.">
+<meta name="description" content="Eleven simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Lumantis">
 <meta property="og:url" content="https://lumantis-sim.github.io/en/services/">
 <meta property="og:title" content="CFD simulation services: airflow, heat transfer, combustion | Lumantis">
-<meta property="og:description" content="Ten simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.">
+<meta property="og:description" content="Eleven simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.">
 <meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-services.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,8 +34,8 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Ten services, depending on your situation",
-    "description": "Ten simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.",
+    "name": "Eleven services, depending on your situation",
+    "description": "Eleven simulation services sorted by situation: a product, a room or building, a calculation to run or review. What you receive and the closest published case.",
     "url": "https://lumantis-sim.github.io/en/services/",
     "inLanguage": "en",
     "isPartOf": {
@@ -106,12 +106,18 @@
         {
           "@type": "ListItem",
           "position": 9,
+          "name": "Pools and spas",
+          "url": "https://lumantis-sim.github.io/en/pool-spa-airflow/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
           "name": "CFD subcontracting",
           "url": "https://lumantis-sim.github.io/en/cfd-subcontracting/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Review and verification",
           "url": "https://lumantis-sim.github.io/en/cfd-calculation-review/"
         }
@@ -181,7 +187,7 @@
     <section class="service-intro">
         <div class="conteneur">
             <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span aria-current="page">Services</span></nav>
-            <h1>Ten services, depending on your situation</h1>
+            <h1>Eleven services, depending on your situation</h1>
             <p class="chapeau">I am an independent engineer, trained at ISAE-ENSMA. I run your fluid flow, heat transfer and HVAC airflow simulations, from meshing to the final report, for engineering firms and manufacturers who need to absorb a workload peak, add simulation skills to their team, or have a calculation checked.</p>
             <div class="actions">
                 <a class="bouton" href="#contact">Describe your project</a>
@@ -547,6 +553,43 @@
                     </div>
                     <a class="bouton bouton-clair" href="/en/data-centre-cooling/">See the service<span class="invisible">: Data centres</span></a>
                 </div>
+                <h4 class="sujet"><button type="button" id="sujet-piscine" aria-expanded="false" aria-controls="fiche-piscine">Pools and spas</button></h4>
+                <div class="sujet-fiche" id="fiche-piscine" role="group" aria-labelledby="sujet-piscine" hidden>
+                    <p class="sujet-question">Will the glass stay dry, and will bathers feel cold?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-spa-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-spa-titre">Diagram of the model: supply at the foot of the glazing, warm dry air rising against the glass, high return on the opposite wall, evaporation from the pool</title><defs><marker id="sc-spa-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-spa-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-spa-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Vertical section of the room</text>
+<rect class="contour" x="20" y="36" width="350" height="172"/>
+<rect x="20" y="52" width="7" height="22" fill="#4a5462"/>
+<text class="fort" x="34" y="92">return</text>
+<path class="fl-chaud" d="M355 200 C 360 160, 358 104, 340 78 C 322 56, 150 50, 36 62" marker-end="url(#sc-spa-chaud)"/>
+<text class="chaud" x="200" y="78" text-anchor="middle">warm dry air</text>
+<rect x="344" y="205" width="22" height="7" fill="var(--soufflage)"/>
+<text class="vert fort" x="355" y="230" text-anchor="middle">supply</text>
+<rect x="366" y="52" width="8" height="150" fill="var(--petrole)"/>
+<text class="fort" x="382" y="104">glazing</text>
+<rect class="zone-froide" x="374" y="36" width="65" height="172"/>
+<text class="froid" x="382" y="124">cold</text><text class="froid" x="382" y="140">outside</text>
+<rect x="140" y="208" width="152" height="26" fill="var(--petrole)"/>
+<text x="216" y="252" text-anchor="middle">pool</text>
+<path class="fl-froid" d="M176 196 C 167 184, 185 172, 176 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M216 196 C 207 184, 225 172, 216 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M256 196 C 247 184, 265 172, 256 158" marker-end="url(#sc-spa-froid)"/>
+<text class="froid" x="164" y="150" text-anchor="end">evaporation</text>
+<path d="M20 208 H140 V234 H292 V208 H370" fill="none" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>You receive</dt>
+                                <dd>The gap between the glazing temperature and the dew point, the humidity, and the draughts above the water.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Closest published case</dt>
+                                <dd><a href="/en/spa-airflow-example/">Worked example: a spa room</a>. Two supply positions compared, with cold glazing.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/en/pool-spa-airflow/">See the service<span class="invisible">: Pools and spas</span></a>
+                </div>
                 <h3 class="situation">You have a calculation to run or to review</h3>
                 <h4 class="sujet"><button type="button" id="sujet-soustraitance" aria-expanded="false" aria-controls="fiche-soustraitance">CFD subcontracting</button></h4>
                 <div class="sujet-fiche" id="fiche-soustraitance" role="group" aria-labelledby="sujet-soustraitance" hidden>
@@ -666,6 +709,7 @@
                 <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
                 <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
                 <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/pool-spa-airflow/">Pools and spas</a></li>
                 <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
                 <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
                 <li><a href="/en/case-study/">Case study</a></li>

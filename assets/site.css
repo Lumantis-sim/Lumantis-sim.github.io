@@ -490,6 +490,7 @@ figcaption a { color: inherit; }
 
 .figure-service, .figure-validation, .planche { margin: 0; }
 .figure-service figcaption, .figure-validation figcaption, .planche figcaption { max-width: var(--mesure); }
+.conteneur > .texte + .figure-service { margin-top: 28px; }
 
 .schema-cadre { padding: clamp(14px, 2.4vw, 26px); }
 .schema {

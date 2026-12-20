@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD for indoor pools and spas: condensation, comfort | Lumantis</title>
+<meta name="description" content="CFD of the air in an indoor pool or spa: condensation on glazing, humidity, draughts above the water. For equipment manufacturers and aquatic centre designers.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/pool-spa-airflow/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/pool-spa-airflow/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/aeraulique-piscine-spa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/pool-spa-airflow/">
+<meta property="og:title" content="CFD for indoor pools and spas: condensation, comfort | Lumantis">
+<meta property="og:description" content="CFD of the air in an indoor pool or spa: condensation on glazing, humidity, draughts above the water. For equipment manufacturers and aquatic centre designers.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-pool-spa-airflow.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Airflow simulation for indoor pools and spas",
+    "serviceType": "Airflow simulation of indoor pools and spas",
+    "description": "CFD of the air in an indoor pool or spa: condensation on glazing, humidity, draughts above the water. For equipment manufacturers and aquatic centre designers.",
+    "url": "https://lumantis-sim.github.io/en/pool-spa-airflow/",
+    "inLanguage": "en",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Île-de-France"
+      },
+      {
+        "@type": "Country",
+        "name": "France"
+      }
+    ],
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis",
+      "url": "https://lumantis-sim.github.io/en/",
+      "email": "contact.lumantis@gmail.com",
+      "telephone": "+33 7 70 29 08 22"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://lumantis-sim.github.io/en/services/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Pools and spas",
+        "item": "https://lumantis-sim.github.io/en/pool-spa-airflow/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/services/" aria-current="true">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/">Method</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/aeraulique-piscine-spa/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/aeraulique-piscine-spa/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/services/" aria-current="true">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/aeraulique-piscine-spa/" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section class="service-intro">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/services/">Services</a> › <span aria-current="page">Pools and spas</span></nav>
+            <h1>The air in indoor pools and spas</h1>
+            <p class="chapeau">You make dehumidification units or diffusers, or you design aquatic centres and spas. I calculate the air, temperature and humidity in the room with OpenFOAM, so you know before construction whether the glazing will stay dry and whether bathers will feel a draught.</p>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Air%20in%20an%20indoor%20pool%20or%20spa&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Describe your project</a>
+                <a class="bouton bouton-clair" href="/en/spa-airflow-example/">See the worked example</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s0">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s0">The problem to solve</h2></div>
+            <div class="deux-colonnes">
+            <div class="texte">
+<p>Water evaporates all day long, and the air handling unit supplies drier air to compensate. But it is the path of that air through the room that decides where humidity builds up. Cold glazing that is poorly swept will mist over even when the unit is correctly sized.</p>
+<p>I calculate the flow, the temperature and the water vapour together: supply and return flow rates, evaporation from the pools, glazing and cold walls. Humid air is lighter than dry air, and the model takes it into account.</p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre schema-cadre">
+                    <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-spa-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-spa-titre">Diagram of the model: supply at the foot of the glazing, warm dry air rising against the glass, high return on the opposite wall, evaporation from the pool</title><defs><marker id="sc-spa-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-spa-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-spa-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Vertical section of the room</text>
+<rect class="contour" x="20" y="36" width="350" height="172"/>
+<rect x="20" y="52" width="7" height="22" fill="#4a5462"/>
+<text class="fort" x="34" y="92">return</text>
+<path class="fl-chaud" d="M355 200 C 360 160, 358 104, 340 78 C 322 56, 150 50, 36 62" marker-end="url(#sc-spa-chaud)"/>
+<text class="chaud" x="200" y="78" text-anchor="middle">warm dry air</text>
+<rect x="344" y="205" width="22" height="7" fill="var(--soufflage)"/>
+<text class="vert fort" x="355" y="230" text-anchor="middle">supply</text>
+<rect x="366" y="52" width="8" height="150" fill="var(--petrole)"/>
+<text class="fort" x="382" y="104">glazing</text>
+<rect class="zone-froide" x="374" y="36" width="65" height="172"/>
+<text class="froid" x="382" y="124">cold</text><text class="froid" x="382" y="140">outside</text>
+<rect x="140" y="208" width="152" height="26" fill="var(--petrole)"/>
+<text x="216" y="252" text-anchor="middle">pool</text>
+<path class="fl-froid" d="M176 196 C 167 184, 185 172, 176 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M216 196 C 207 184, 225 172, 216 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M256 196 C 247 184, 265 172, 256 158" marker-end="url(#sc-spa-froid)"/>
+<text class="froid" x="164" y="150" text-anchor="end">evaporation</text>
+<path d="M20 208 H140 V234 H292 V208 H370" fill="none" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                </div>
+                <figcaption>An example layout: warm dry air is supplied at the foot of the glazing and extracted high up, on the other side of the pool.</figcaption>
+            </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s1">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s1">What you receive</h2></div>
+            <div class="texte">
+<ul>
+<li>The surface temperature of glazing and walls compared with the dew point: where condensation forms, and how much margin is left elsewhere.</li>
+<li>Temperature and relative humidity in the bathing area and in the rest area.</li>
+<li>Air speeds above the water and around the pool, to spot draughts.</li>
+<li>Poorly renewed areas, especially just above the water, where chloramines build up.</li>
+<li>A comparison of several solutions with the same model: position of the diffusers, flow rates, supply temperatures.</li>
+</ul>
+<p>You receive a report in English or French, the maps and the tables of results.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s2">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s2">An example</h2></div>
+            <div class="texte">
+<p>I calculated a fictitious spa room with a pool at 35 °C and a large window, at −5 °C outside. With the same supply flow rate and temperature, I compare two supply positions. When the air arrives at the foot of the glazing instead of from the opposite wall, the average gap between the glass and the dew point goes from about 1.2 to 7.1 °C.</p>
+<p><a href="/en/spa-airflow-example/">See the worked example</a></p>
+            </div>
+            <figure class="figure-service">
+                <div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-spa/vitrage_en_v-480.webp 480w, /exemple-spa/vitrage_en_v.webp 661w" sizes="92vw" width="661" height="857"><img src="/exemple-spa/vitrage_en.webp" srcset="/exemple-spa/vitrage_en-480.webp 480w, /exemple-spa/vitrage_en-800.webp 800w, /exemple-spa/vitrage_en.webp 1594w" sizes="(max-width: 1180px) 92vw, 1080px" alt="Gap between the glass temperature and the dew point, for the two supply positions" width="1594" height="605" loading="lazy" decoding="async"></picture></div>
+                <figcaption>The gap between the glass temperature and the dew point. Layout A: supply from the opposite wall. Layout B: supply at the foot of the glazing. Below zero, condensation forms.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s3">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s3">Other possible calculations</h2></div>
+            <div class="texte">
+<ul>
+<li>Water circulation in a pool: flow split between the inlets, poorly mixed areas.</li>
+<li>The temperature in a sauna cabin, from floor to ceiling, depending on the heater and the ventilation.</li>
+<li>The <a href="/en/grille-diffuser-characterisation/">pressure loss and jet of a grille or diffuser</a>, for your catalogue.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s4">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s4">What the calculation does not give</h2></div>
+            <div class="texte">
+<p>It tells you where condensation forms and with what margin. It does not give the amount of water running down the glass.</p>
+<p>Evaporation from the pools is an input. It comes from a recognised method, such as VDI 2089, and depends mostly on occupancy, which we need to estimate together. Noise levels are not calculated.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s5">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s5">The data I need</h2></div>
+            <div class="texte">
+<ul>
+<li>Plans and sections of the room, or a 3D model.</li>
+<li>The position of the diffusers, the flow rates, the supply temperature and humidity.</li>
+<li>The area, temperature and use of each pool.</li>
+<li>The make-up of the glazing and external walls, and the outdoor design temperature.</li>
+<li>Your temperature and humidity readings, if the room already exists.</li>
+</ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-s6">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-s6">Frequently asked questions</h2></div>
+            <div class="questions">
+                <details>
+                    <summary>Condensation is already there. Can the calculation help?</summary>
+                    <p>Yes. A few temperature and humidity readings make it possible to check the model against the current situation, before comparing possible corrections.</p>
+                </details>
+                <details>
+                    <summary>The unit has already been chosen. Is it too late?</summary>
+                    <p>No. The position and direction of the diffusers change the result a great deal at the same flow rate, as the example shows.</p>
+                </details>
+                <details>
+                    <summary>Do my drawings stay confidential?</summary>
+                    <p>Yes. They are only used for the study, and I sign a non-disclosure agreement if you wish.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-notes">
+        <div class="conteneur">
+            <div class="section-tete"><h2 id="titre-notes">Further reading</h2></div>
+            <ul class="liste-notes">
+                <li><a href="/en/notes/warehouse-thermal-stratification/"><span class="titre-note">Winter stratification: why warm air stays under the roof</span><span class="resume">The mechanism, what it does in a room, and the options to compare before changing an installation.</span></a></li>
+                <li><a href="/en/validation/"><span class="titre-note">Two calculations compared with published measurements</span><span class="resume">A heated cavity and the FDA nozzle: the gap with the measurement and the numerical uncertainty.</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-contact">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-contact">Let's talk about your project</h2>
+                <p>Write a few lines about the context, what you want to find out and your deadline. I will come back to you with my questions, then a quote. If the topic is outside what I do, I will tell you straight away.</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="mailto:contact.lumantis@gmail.com?subject=Air%20in%20an%20indoor%20pool%20or%20spa&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+                <a class="bouton bouton-clair" href="tel:+33770290822">+33 7 70 29 08 22</a>
+            </div>
+            <h3 class="services-titre">Other services</h3>
+            <ul class="autres-services">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and air diffusers<span>Pressure loss, K coefficient, jets</span></a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse and room airflow<span>Temperatures and airflow, summer and winter</span></a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling<span>Hot spots, ventilation, heat exchangers</span></a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting<span>Extra simulation capacity for engineering firms</span></a></li>
+                <li><a href="/en/cfd-calculation-review/">Review and verification<span>Independent review of an existing calculation</span></a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare<span>Operating rooms, patient rooms, cleanrooms</span></a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices<span>Inhalers, pumps, cold chain</span></a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture<span>Fume hoods, canopies, extraction arms</span></a></li>
+                <li><a href="/en/data-centre-cooling/">Data centre cooling<span>Hot aisles, hot spots, failure cases</span></a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion<span>Burners, furnaces, flame and emissions</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/pool-spa-airflow/">Pools and spas</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
