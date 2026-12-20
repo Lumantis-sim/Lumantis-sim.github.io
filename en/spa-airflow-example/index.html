@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: condensation on a spa window | Lumantis</title>
+<meta name="description" content="A fictitious spa room computed with OpenFOAM for two supply positions: air path, dew point on the glazing, humidity and mesh uncertainty.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F4F3EF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://lumantis-sim.github.io/en/spa-airflow-example/">
+<link rel="alternate" hreflang="fr" href="https://lumantis-sim.github.io/exemple-espace-spa/">
+<link rel="alternate" hreflang="en" href="https://lumantis-sim.github.io/en/spa-airflow-example/">
+<link rel="alternate" hreflang="x-default" href="https://lumantis-sim.github.io/exemple-espace-spa/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Lumantis">
+<meta property="og:url" content="https://lumantis-sim.github.io/en/spa-airflow-example/">
+<meta property="og:title" content="Worked example: condensation on a spa window | Lumantis">
+<meta property="og:description" content="A fictitious spa room computed with OpenFOAM for two supply positions: air path, dew point on the glazing, humidity and mesh uncertainty.">
+<meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/en-exemple-spa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/atom+xml" title="Technical notes, Lumantis" href="/en/notes/feed.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Worked example: condensation on a spa window",
+    "description": "A fictitious spa room computed with OpenFOAM for two supply positions: air path, dew point on the glazing, humidity and mesh uncertainty.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://lumantis-sim.github.io/en/spa-airflow-example/",
+    "url": "https://lumantis-sim.github.io/en/spa-airflow-example/",
+    "image": "https://lumantis-sim.github.io/assets/apercus/en-exemple-spa.png",
+    "author": {
+      "@type": "Person",
+      "@id": "https://lumantis-sim.github.io/#raoutsi-gueddoura",
+      "name": "Raoutsi Gueddoura",
+      "url": "https://lumantis-sim.github.io/en/"
+    },
+    "publisher": {
+      "@type": "ProfessionalService",
+      "@id": "https://lumantis-sim.github.io/#lumantis",
+      "name": "Lumantis"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://lumantis-sim.github.io/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://lumantis-sim.github.io/en/services/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Pools and spas",
+        "item": "https://lumantis-sim.github.io/en/pool-spa-airflow/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Worked example",
+        "item": "https://lumantis-sim.github.io/en/spa-airflow-example/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="page-service page-dossier">
+
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete" id="entete">
+    <div class="conteneur">
+        <a href="/en/" class="marque" aria-label="Lumantis, home page">
+            <img class="icone" src="/assets/lumantis-icone.webp" alt="" width="34" height="34">
+            <img class="mot" src="/assets/lumantis-mot.webp" alt="Lumantis" width="125" height="17">
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/en/services/" aria-current="true">Services</a>
+            <a href="/en/case-study/">Case study</a>
+            <a href="/en/method/">Method</a>
+            <a href="/en/about/">About</a>
+            <a href="/en/notes/">Notes</a>
+            <a href="/exemple-espace-spa/" class="langue" lang="fr" hreflang="fr" title="Version française">FR</a>
+            <a href="#contact" class="bouton bouton-clair">Contact</a>
+        </nav>
+        <a href="/exemple-espace-spa/" class="langue-mobile" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="tel:+33770290822" class="appel-mobile" aria-label="Call +33 7 70 29 08 22" title="Call +33 7 70 29 08 22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+        <button class="bouton-menu" id="boutonMenu" type="button" aria-expanded="false" aria-controls="menuMobile" aria-label="Open menu">
+            <svg class="ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <nav class="menu-mobile" id="menuMobile" aria-label="Mobile navigation">
+        <a href="/en/services/" aria-current="true">Services</a>
+        <a href="/en/case-study/">Case study</a>
+        <a href="/en/method/">Method</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/notes/">Notes</a>
+        <a href="/exemple-espace-spa/" lang="fr" hreflang="fr" title="Version française">FR</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <article>
+    <header class="service-intro note-tete">
+        <div class="conteneur">
+            <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a> › <a href="/en/services/">Services</a> › <a href="/en/pool-spa-airflow/">Pools and spas</a> › <span aria-current="page">Worked example</span></nav>
+            <h1>Worked example: condensation on a spa window</h1>
+            <p class="note-meta">Published on <time datetime="2026-12-20">20 December 2026</time></p>
+            <p class="chapeau">A pool at 35 °C, a large window and −5 °C outside: I made up this spa room to show what a calculation can bring. I compare two supply positions, with the same flow rate and the same temperature, to see which one keeps the glass dry.</p>
+        </div>
+    </header>
+    <div class="conteneur note-corps">
+            <details class="sommaire-repli">
+                <summary>Contents</summary>
+                <div class="sommaire">
+                    <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-path-of-the-air">The path of the air</a></li>
+                    <li><a href="#the-window">The window</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-say">What this calculation does not say</a></li>
+                    </ol>
+                </div>
+            </details>
+            <div class="note-grille">
+            <div class="note-texte">
+
+<h2 id="the-case">The case</h2>
+<ul>
+<li>A room of 10 × 6 × 3.2 m, with a pool of 4 × 2.5 m at 35 °C.</li>
+<li>A double-glazed window of 5.4 × 2.6 m (Uw = 1.8 W/m²K), at −5 °C outside.</li>
+<li>960 m³/h of air supplied at 33.5 °C and 10.7 g of water per kilogram of air, which is five room volumes per hour.</li>
+<li>6.1 kg of water evaporated per hour. This is an estimate for an occupied pool, with a coefficient of 28 m/h following VDI 2089.</li>
+<li>Layout A: air is supplied high on the wall opposite the window, and extracted at the bottom of the same wall.</li>
+<li>Layout B: air is supplied through a 30 mm slot at the foot of the window, and extracted high on the opposite wall.</li>
+</ul>
+<p>The calculation is done with OpenFOAM, in 3D and steady state, with the k-ω SST turbulence model. It transports heat and water vapour, which makes the air lighter, and it gives the temperature of the glass. Since the room is symmetrical, only one half is calculated, with about 264,000 cells for the finest mesh.</p>
+
+<h2 id="the-path-of-the-air">The path of the air</h2>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-spa/air_en_v-480.webp 480w, /exemple-spa/air_en_v.webp 810w" sizes="92vw" width="810" height="843"><img src="/exemple-spa/air_en.webp" srcset="/exemple-spa/air_en-480.webp 480w, /exemple-spa/air_en-800.webp 800w, /exemple-spa/air_en.webp 1530w" sizes="(max-width: 900px) 92vw, 760px" alt="Air speed and path in a section of the room, for the two supply positions" width="1530" height="1287" loading="lazy" decoding="async"></picture></div>
+<figcaption>Air speed and path in a vertical section through the pool, 40 cm from the middle of the room. The window is on the right.</figcaption>
+</figure>
+<p>In layout A, the jet does not reach the window. Air cooled by the glass flows down it, then slides just above the water, at 0.17 m/s on average over the first twenty centimetres. This is the movement a bather can feel on wet shoulders.</p>
+<p>In layout B, warm dry air rises against the glass and opposes that downward flow. The stream separates about two metres up, then crosses the room under the ceiling. Just above the water, the air moves a little more slowly, at 0.13 m/s.</p>
+
+<h2 id="the-window">The window</h2>
+<p>Condensation appears where the glass is colder than the dew point of the air touching it. The map shows the gap between the two: the larger it is, the safer the glass.</p>
+<figure class="figure-service">
+<div class="planche-cadre"><picture><source media="(max-width: 699px)" srcset="/exemple-spa/vitrage_en_v-480.webp 480w, /exemple-spa/vitrage_en_v.webp 661w" sizes="92vw" width="661" height="857"><img src="/exemple-spa/vitrage_en.webp" srcset="/exemple-spa/vitrage_en-480.webp 480w, /exemple-spa/vitrage_en-800.webp 800w, /exemple-spa/vitrage_en.webp 1594w" sizes="(max-width: 900px) 92vw, 760px" alt="Gap between the glass temperature and the dew point, for the two supply positions" width="1594" height="605" loading="lazy" decoding="async"></picture></div>
+<figcaption>Glass temperature minus dew point, seen from inside. The black line marks the limit of condensation.</figcaption>
+</figure>
+<figure class="tableau">
+<table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Layout A</th><th scope="col">Layout B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Average glass temperature</th><td>22.4 °C</td><td>24.6 °C</td></tr>
+<tr><th scope="row">Average gap to the dew point</th><td>1.2 °C</td><td>7.1 °C</td></tr>
+<tr><th scope="row">Smallest gap</th><td>−1.0 °C</td><td>2.2 °C</td></tr>
+<tr><th scope="row">Share of the glass less than 2 °C from the dew point</th><td>94%</td><td>0%</td></tr>
+<tr><th scope="row">Relative humidity above the pool</th><td>58%</td><td>62%</td></tr>
+<tr><th scope="row">Heat lost through the window</th><td>910 W</td><td>980 W</td></tr>
+</tbody>
+</table>
+<figcaption>Values calculated for the fictitious case described above, on the finest mesh.</figcaption>
+</figure>
+<p>In layout A, the whole window is close to the dew point. Condensation forms at the bottom, in the middle, on about 1% of the surface. Slightly colder weather outside would be enough for it to spread.</p>
+<p>In layout B, the glass is much warmer. The weakest point is no longer at the bottom: it is about two metres up, where the air stream separates from the glass. This is the place to watch in a real project.</p>
+<p>This solution has a cost. Since the glass is warmer, it lets 8% more heat through. The air above the pool is also slightly more humid, because part of the dry air leaves under the ceiling towards the return.</p>
+
+<h2 id="mesh-uncertainty">Mesh uncertainty</h2>
+<p>Each layout was calculated on three meshes, of about 32,000, 90,000 and 264,000 cells. From one mesh to the next, the average glass temperature changes by less than 0.3 °C and the heat loss by less than 1%.</p>
+<p>The gap to the dew point is less stable. The calculation does not settle on a single solution: the air keeps oscillating from one iteration to the next, and the values given are averages. Depending on the mesh and on how this average is taken, the average gap goes from 1.2 to 1.8 °C in layout A, and from 6.7 to 7.2 °C in layout B. The <a href="/en/notes/numerical-uncertainty-gci/">GCI method</a> assumes a well-settled solution, so I give this range here instead.</p>
+<p>In every case, the two layouts differ by at least 5 °C. The balances of air, heat and water vapour close to within 2%. For a real project where the margin is small, an unsteady calculation would settle the question.</p>
+
+<h2 id="what-this-calculation-does-not-say">What this calculation does not say</h2>
+<ul>
+<li>It has not been compared with a measurement. In an existing room, a few temperature and humidity readings would be used to check the model.</li>
+<li>Evaporation is imposed, and spread evenly over the pool. In reality it depends on occupancy and on the air speed just above the water.</li>
+<li>It tells you where condensation starts, not how much water builds up.</li>
+<li>The window frame and the edge of the double glazing are not represented. They are colder than the middle of the glass, and mist over first.</li>
+<li>Radiation between the walls is simplified, and only one winter situation was calculated.</li>
+</ul>
+
+<div class="encadre">
+<h3>Key point</h3>
+<p>With the same flow rate and the same supply temperature, the position of the diffuser is enough to move the glass away from condensation. The calculation also gives the cost of that choice: here, 8% more heat lost through the window.</p>
+</div>
+</div>
+            <nav class="sommaire sommaire-bureau" aria-labelledby="sommaire-titre">
+                <p class="sommaire-titre" id="sommaire-titre">Contents</p>
+                <ol>
+                    <li><a href="#the-case">The case</a></li>
+                    <li><a href="#the-path-of-the-air">The path of the air</a></li>
+                    <li><a href="#the-window">The window</a></li>
+                    <li><a href="#mesh-uncertainty">Mesh uncertainty</a></li>
+                    <li><a href="#what-this-calculation-does-not-say">What this calculation does not say</a></li>
+                </ol>
+            </nav>
+            </div>
+        </div>
+    </article>
+
+    <section class="section fond-nuit-2" id="contact" aria-labelledby="titre-suite">
+        <div class="conteneur">
+            <div class="section-tete">
+                <h2 id="titre-suite">Further reading</h2>
+                <p>Are you designing a spa, a pool hall or the air handling that goes with it?</p>
+            </div>
+            <div class="actions">
+                <a class="bouton" href="/en/pool-spa-airflow/">See the service: Pools and spas</a>
+                <a class="bouton bouton-clair" href="mailto:contact.lumantis@gmail.com?subject=Air%20in%20an%20indoor%20pool%20or%20spa&amp;body=Hello%2C%0A%0AContext%3A%0AWhat%20you%20want%20to%20find%20out%3A%0AAvailable%20data%3A%0ADeadline%3A%0A%0A">Send an e-mail</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="pied">
+    <div class="conteneur">
+        <p>© 2026 Lumantis, Raoutsi Gueddoura</p>
+        <nav class="pied-liens" aria-label="Site pages">
+            <ul class="pied-liste">
+                <li><a href="/en/grille-diffuser-characterisation/">Grilles and diffusers</a></li>
+                <li><a href="/en/thermal-cooling-simulation/">Thermal and cooling</a></li>
+                <li><a href="/en/pollutant-capture-fume-hoods/">Pollutant capture</a></li>
+                <li><a href="/en/medical-device-simulation/">Medical devices</a></li>
+                <li><a href="/en/combustion-burner-simulation/">Combustion</a></li>
+                <li><a href="/en/warehouse-airflow-study/">Warehouse airflow</a></li>
+                <li><a href="/en/operating-room-airflow/">Airflow in healthcare</a></li>
+                <li><a href="/en/data-centre-cooling/">Data centres</a></li>
+                <li><a href="/en/pool-spa-airflow/">Pools and spas</a></li>
+                <li><a href="/en/cfd-subcontracting/">CFD subcontracting</a></li>
+                <li><a href="/en/cfd-calculation-review/">Calculation review</a></li>
+                <li><a href="/en/case-study/">Case study</a></li>
+                <li><a href="/en/validation/">Validation</a></li>
+                <li><a href="/en/method/">Method</a></li>
+                <li><a href="/en/about/">About</a></li>
+                <li><a href="/en/notes/">Technical notes</a></li>
+                <li><a href="/assets/plaquette-lumantis-en.pdf" download>Brochure (PDF)</a></li>
+            </ul>
+        </nav>
+        <details class="mentions">
+            <summary>Legal notice</summary>
+            <div class="mentions-corps">
+                <p><strong>Site publisher:</strong> Raoutsi Gueddoura, sole trader (entrepreneur individuel, EI), trading as Lumantis.</p>
+                <p><strong>Registration:</strong> French national business register (RNE), SIREN 105 448 096, SIRET 105 448 096 00013</p>
+                <p><strong>Registered office:</strong> 46 avenue Gabriel Péri, 78360 Montesson, France</p>
+                <p><strong>Contact:</strong> contact.lumantis@gmail.com, <a href="tel:+33770290822">+33 7 70 29 08 22</a></p>
+                <p><strong>Publication director:</strong> Raoutsi Gueddoura</p>
+                <p><strong>Host:</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States; contact: <a href="https://support.github.com">support.github.com</a>.</p>
+                <p><strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+                <p>The images on the “About” page illustrate simulations carried out in an academic or research setting and remain the property of the institutions concerned. The case study is fictitious. The validation case reproduces a published experiment (Ampofo and Karayiannis, 2003); the measurement points shown come from it. No confidential client data is published on this site.</p>
+                <p>This site sets no cookies and I collect no personal data through it. The host, GitHub, logs visitors' IP addresses for security purposes; I have no access to them. Visits are counted with GoatCounter, a cookie-free statistics tool that does not store IP addresses and cannot identify visitors. Fonts are hosted on the site itself. Messages sent by e-mail are used solely to answer your request.</p>
+                <p>Typefaces: STIX Two Text and Archivo, under the SIL Open Font License 1.1.</p>
+            </div>
+        </details>
+    </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script data-goatcounter="https://lumantis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prestations de simulation CFD : aéraulique, thermique, combustion | Lumantis</title>
-<meta name="description" content="Dix prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.">
+<meta name="description" content="Onze prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Lumantis">
 <meta property="og:url" content="https://lumantis-sim.github.io/prestations/">
 <meta property="og:title" content="Prestations de simulation CFD : aéraulique, thermique, combustion | Lumantis">
-<meta property="og:description" content="Dix prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.">
+<meta property="og:description" content="Onze prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.">
 <meta property="og:image" content="https://lumantis-sim.github.io/assets/apercus/fr-prestations.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,8 +34,8 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Dix prestations, selon votre situation",
-    "description": "Dix prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.",
+    "name": "Onze prestations, selon votre situation",
+    "description": "Onze prestations de simulation rangées par situation : produit, local, calcul à faire ou à relire. Ce que vous recevez et le cas publié le plus proche.",
     "url": "https://lumantis-sim.github.io/prestations/",
     "inLanguage": "fr",
     "isPartOf": {
@@ -106,12 +106,18 @@
         {
           "@type": "ListItem",
           "position": 9,
+          "name": "Piscines et spas",
+          "url": "https://lumantis-sim.github.io/aeraulique-piscine-spa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
           "name": "Sous-traitance CFD",
           "url": "https://lumantis-sim.github.io/sous-traitance-cfd/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Relecture et vérification",
           "url": "https://lumantis-sim.github.io/verification-calcul-cfd/"
         }
@@ -181,7 +187,7 @@
     <section class="service-intro">
         <div class="conteneur">
             <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span aria-current="page">Prestations</span></nav>
-            <h1>Dix prestations, selon votre situation</h1>
+            <h1>Onze prestations, selon votre situation</h1>
             <p class="chapeau">Ingénieur ISAE-ENSMA indépendant, je prends en charge vos simulations d'écoulements, de transferts de chaleur et d'aéraulique, du maillage au rapport. Pour les bureaux d'études et les industriels qui veulent absorber un pic de charge, ajouter une compétence en simulation à leurs équipes ou faire vérifier un calcul.</p>
             <div class="actions">
                 <a class="bouton" href="#contact">Décrire votre besoin</a>
@@ -547,6 +553,43 @@
                     </div>
                     <a class="bouton bouton-clair" href="/refroidissement-data-center/">Voir la prestation<span class="invisible"> : Data centers</span></a>
                 </div>
+                <h4 class="sujet"><button type="button" id="sujet-piscine" aria-expanded="false" aria-controls="fiche-piscine">Piscines et spas</button></h4>
+                <div class="sujet-fiche" id="fiche-piscine" role="group" aria-labelledby="sujet-piscine" hidden>
+                    <p class="sujet-question">La vitre restera-t-elle sèche, et les baigneurs auront-ils froid ?</p>
+                    <div class="sujet-corps">
+                        <div class="planche-cadre schema-cadre">
+                                <svg class="schema" viewBox="0 0 440 266" role="img" aria-labelledby="sc-spa-titre" xmlns="http://www.w3.org/2000/svg"><title id="sc-spa-titre">Schéma du modèle : soufflage au pied du vitrage, air chaud et sec qui monte contre la vitre, reprise en hauteur sur le mur opposé, évaporation du bassin</title><defs><marker id="sc-spa-froid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--froid)"/></marker><marker id="sc-spa-chaud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--chaud)"/></marker><marker id="sc-spa-neutre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="var(--discret)"/></marker></defs>
+<text class="titre" x="20" y="22">Coupe verticale du local</text>
+<rect class="contour" x="20" y="36" width="350" height="172"/>
+<rect x="20" y="52" width="7" height="22" fill="#4a5462"/>
+<text class="fort" x="34" y="92">reprise</text>
+<path class="fl-chaud" d="M355 200 C 360 160, 358 104, 340 78 C 322 56, 150 50, 36 62" marker-end="url(#sc-spa-chaud)"/>
+<text class="chaud" x="200" y="78" text-anchor="middle">air chaud et sec</text>
+<rect x="344" y="205" width="22" height="7" fill="var(--soufflage)"/>
+<text class="vert fort" x="355" y="230" text-anchor="middle">soufflage</text>
+<rect x="366" y="52" width="8" height="150" fill="var(--petrole)"/>
+<text class="fort" x="382" y="104">vitrage</text>
+<rect class="zone-froide" x="374" y="36" width="65" height="172"/>
+<text class="froid" x="382" y="124">froid</text><text class="froid" x="382" y="140">dehors</text>
+<rect x="140" y="208" width="152" height="26" fill="var(--petrole)"/>
+<text x="216" y="252" text-anchor="middle">bassin</text>
+<path class="fl-froid" d="M176 196 C 167 184, 185 172, 176 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M216 196 C 207 184, 225 172, 216 158" marker-end="url(#sc-spa-froid)"/><path class="fl-froid" d="M256 196 C 247 184, 265 172, 256 158" marker-end="url(#sc-spa-froid)"/>
+<text class="froid" x="164" y="150" text-anchor="end">évaporation</text>
+<path d="M20 208 H140 V234 H292 V208 H370" fill="none" stroke="var(--encre)" stroke-width="2.6"/></svg>
+                        </div>
+                        <dl class="sujet-points">
+                            <div>
+                                <dt>Vous recevez</dt>
+                                <dd>L'écart entre la température des vitrages et le point de rosée, l'humidité, et les courants d'air au-dessus de l'eau.</dd>
+                            </div>
+                            <div class="sujet-cas">
+                                <dt>Cas publié le plus proche</dt>
+                                <dd><a href="/exemple-espace-spa/">Exemple de calcul : un espace spa</a>. Deux positions de soufflage comparées, avec un vitrage froid.</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a class="bouton bouton-clair" href="/aeraulique-piscine-spa/">Voir la prestation<span class="invisible"> : Piscines et spas</span></a>
+                </div>
                 <h3 class="situation">Vous avez un calcul à faire ou à relire</h3>
                 <h4 class="sujet"><button type="button" id="sujet-soustraitance" aria-expanded="false" aria-controls="fiche-soustraitance">Sous-traitance CFD</button></h4>
                 <div class="sujet-fiche" id="fiche-soustraitance" role="group" aria-labelledby="sujet-soustraitance" hidden>
@@ -666,6 +709,7 @@
                 <li><a href="/etude-aeraulique-entrepot/">Aéraulique d'entrepôts</a></li>
                 <li><a href="/air-bloc-operatoire/">Air en milieu de santé</a></li>
                 <li><a href="/refroidissement-data-center/">Data centers</a></li>
+                <li><a href="/aeraulique-piscine-spa/">Piscines et spas</a></li>
                 <li><a href="/sous-traitance-cfd/">Sous-traitance CFD</a></li>
                 <li><a href="/verification-calcul-cfd/">Relecture de calculs</a></li>
                 <li><a href="/etude-de-cas/">Étude de cas</a></li>
